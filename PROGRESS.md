@@ -1,6 +1,6 @@
 # Refactor progress
 
-**Current phase:** 2 (domain extraction) is complete. Phase 3 is next. The user said to continue through all phases without stopping.
+**Current phase:** 3 (store and persistence) is complete. Phase 4 (UI port) is next. The user said to continue through all phases without stopping.
 
 ## Done
 - Toolchain: typescript, vite, vite-plugin-singlefile, vitest, @playwright/test, lit-html, eslint, prettier (allowed list only).
@@ -13,6 +13,8 @@
 - `tests/unit/legacyHarness.ts` runs the real legacy script inside Vitest against a stub DOM. legacy/index.html is only read; an export hook is added to the script text in memory. Parity tests compare each domain function with its legacy counterpart on the fixtures, on 60 randomized logs (insights), and on boundary cases: RIR cap, tier edges, threshold/height cap, FFMI bands, a fire/miss pair for each insight rule, and the muscle-mapping audit list plus a full mapping snapshot.
 - Card-level aggregates that legacy computes inline in render functions (movers, effort, dist, balance, duration, report, PR table) can't be called directly in legacy. They are pinned by Vitest snapshots here, and the rendered results are compared with legacy by the e2e text snapshots.
 
+- Phase 3: `src/state/store.ts` is the single owner of `liftlog.v1/.sess/.rest/.clip` and the cloud docs. Adapters: `persistence/local.ts`, `persistence/claudeDb.ts`, `platform/runtime.ts`, `platform/downloads.ts`. `schema.ts` holds SCHEMA_VERSION=1 and add-only migrations. `tests/unit/store.test.ts` checks a lossless round trip for legacy states (byte-identical apart from `schemaVersion`) and runs the same operations on legacy and the store, expecting identical db ops and localStorage. The conflict rule is documented in the README.
+
 ## How to run
 - `npx playwright test` runs legacy (default). `APP=dist npx playwright test` runs dist.
 - `npx vitest run` runs the unit tests.
@@ -23,4 +25,4 @@
 - No ambiguous legacy behavior has come up so far.
 
 ## Next step
-Phase 3: store.ts plus persistence adapters (local.ts, claudeDb.ts), SCHEMA_VERSION and add-only migrations, a legacy round-trip test, and the conflict rule in the README.
+Phase 4: lit-html UI port (tabs and components), theme.css copied from legacy unchanged, and main.ts wiring through the store. Then Phase 5: build dist/index.html and run e2e against it.

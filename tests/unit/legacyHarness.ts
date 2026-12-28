@@ -13,6 +13,7 @@ const main = html.match(/<script>\n([\s\S]*?)<\/script>\s*<\/body>/)![1];
 const EXPORTS = `e1,rirOf,mapEx,EX,BY,GROUPS,gl,history,recent,WS,stOf,withType,statusAt,statusDays,insights,
 thresholds,scoreOf,tierName,tierCol,confOf,rankData,ffmiOf,bandOf,scoreAt,sessDur,renderE1x,whyChange,topSet,
 weeksFrom,groupSets,prevSets,rowsFor,nextUp,prefill,fmt,pctS,STD,STDBY,TIERS,FB,R0,FEATS,FDEF,FDEP,heat,
+setDay_:setDay,pushDay,saveR,saveP,saveStatus,saveFeat,persist,
 setS:v=>{S=v},getS:()=>S,setRkWin:v=>{rkWin=v},setDay:v=>{day=v},resetPend:()=>{pend={}},getPend:()=>pend,F`;
 
 // Insert the export hook just before the block's closing brace.
@@ -39,8 +40,8 @@ function hole(): any {
 
 export type Legacy = Record<string, any>;
 
-export function loadLegacy(): Legacy {
-  const store = new Map<string, string>();
+export function loadLegacy(opts: { ls?: Record<string, string>; claude?: unknown } = {}): Legacy {
+  const store = new Map<string, string>(Object.entries(opts.ls || {}));
   const localStorage = {
     getItem: (k: string) => (store.has(k) ? store.get(k)! : null),
     setItem: (k: string, v: string) => void store.set(k, String(v)),
@@ -63,6 +64,7 @@ export function loadLegacy(): Legacy {
     'document', 'window', 'localStorage', 'navigator', 'addEventListener', 'ResizeObserver', 'IntersectionObserver',
     'requestAnimationFrame', 'visualViewport', 'claude', '__out', src,
   );
-  fn(document, window, localStorage, {}, () => {}, Obs, Obs, () => 0, undefined, undefined, (o: Legacy) => (out = o));
+  fn(document, window, localStorage, {}, () => {}, Obs, Obs, () => 0, undefined, opts.claude, (o: Legacy) => (out = o));
+  out.storage = store;
   return out;
 }
