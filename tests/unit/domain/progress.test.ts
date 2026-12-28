@@ -1,7 +1,26 @@
 import { describe, expect, it } from 'vitest';
 import { statusAt, statusDays } from '../../../src/domain/status';
 import { exerciseHistory, recentExercises, setKind, withKind } from '../../../src/domain/sets';
-import { groupSets, sessionDuration, sessionRows, topSet, weeksFrom, whyChange, rangeCut, topMovers, effortWeeks, muscleDistribution, balanceSeries, durationSeries, strengthTrend, periodReport, personalRecords, exercisesByVolume, exerciseProgress, weeklySets } from '../../../src/domain/progress';
+import {
+  groupSets,
+  sessionDuration,
+  sessionRows,
+  topSet,
+  weeksFrom,
+  whyChange,
+  rangeCut,
+  topMovers,
+  effortWeeks,
+  muscleDistribution,
+  balanceSeries,
+  durationSeries,
+  strengthTrend,
+  periodReport,
+  personalRecords,
+  exercisesByVolume,
+  exerciseProgress,
+  weeklySets,
+} from '../../../src/domain/progress';
 import { nextRoutineIndex, previousSets, setTableRows, DEFAULT_ROUTINES, type Pending } from '../../../src/domain/routines';
 import { monthCells, weekStreak } from '../../../src/domain/calendar';
 import { finishSummary } from '../../../src/domain/session';
@@ -22,7 +41,8 @@ describe('status context', () => {
         const d = addDays(TODAY, i);
         expect(statusAt(st.status, d)).toEqual(L.statusAt(d));
       }
-      for (const key of ['vac', 'fast'] as const) expect(statusDays(st.status, addDays(TODAY, -60), TODAY, key)).toBe(L.statusDays(addDays(TODAY, -60), TODAY, key));
+      for (const key of ['vac', 'fast'] as const)
+        expect(statusDays(st.status, addDays(TODAY, -60), TODAY, key)).toBe(L.statusDays(addDays(TODAY, -60), TODAY, key));
     }
   });
 });
@@ -35,7 +55,8 @@ describe('sets and history', () => {
       expect(recentExercises(st.days)).toEqual(L.recent());
     }
     for (const s of [{}, { wu: true }, { st: 'd' }, { st: 'f' }, { wu: true, st: 'd' }] as never[]) expect(setKind(s)).toBe(L.stOf(s));
-    for (const k of ['n', 'w', 'd', 'f'] as const) expect(withKind({ id: 'a', wu: true, st: 'd' } as never, k)).toEqual(L.withType({ id: 'a', wu: true, st: 'd' }, k));
+    for (const k of ['n', 'w', 'd', 'f'] as const)
+      expect(withKind({ id: 'a', wu: true, st: 'd' } as never, k)).toEqual(L.withType({ id: 'a', wu: true, st: 'd' }, k));
   });
 });
 
@@ -55,14 +76,25 @@ describe('progress helpers parity', () => {
         }
       }
       for (const d of Object.keys(st.days)) expect(sessionDuration(st.days[d])).toBe(L.sessDur(d));
-      for (const [a, b] of [['2026-01-01', '2026-01-31'], ['2026-03-01', TODAY], ['0000', '9999']]) expect(groupSets(st.days, a, b)).toEqual(L.groupSets(a, b));
+      for (const [a, b] of [
+        ['2026-01-01', '2026-01-31'],
+        ['2026-03-01', TODAY],
+        ['0000', '9999'],
+      ])
+        expect(groupSets(st.days, a, b)).toEqual(L.groupSets(a, b));
     });
 
   it('whyChange covers weight, reps and RIR changes like legacy', () => {
     L.setS({ units: 'kg', days: {} });
     const sc = (s: { w: number; r: number; rir?: number | null }) => estimateOneRm(s.w, s.r, s.rir);
     const sets = [
-      { w: 100, r: 5 }, { w: 100, r: 5, rir: 2 }, { w: 102.5, r: 5, rir: 2 }, { w: 100, r: 6, rir: 1 }, { w: 100, r: 6 }, { w: 97.5, r: 4, rir: null }, { w: 100, r: 5, rir: 3 },
+      { w: 100, r: 5 },
+      { w: 100, r: 5, rir: 2 },
+      { w: 102.5, r: 5, rir: 2 },
+      { w: 100, r: 6, rir: 1 },
+      { w: 100, r: 6 },
+      { w: 97.5, r: 4, rir: null },
+      { w: 100, r: 5, rir: 3 },
     ] as never[];
     expect(whyChange(null, sets[0], sc, 'kg')).toBe(L.whyChange(null, sets[0], sc));
     for (const p of sets) for (const c of sets) expect(whyChange(p, c, sc, 'kg')).toBe(L.whyChange(p, c, sc));
@@ -127,7 +159,14 @@ describe('characterized outputs on fixtures (rendered values also covered by e2e
 
   it('plate math', () => {
     expect(plateMath(227, 45, 'lb')).toEqual({ ok: true, loaded: 225, perSide: [['45', 2]] });
-    expect(plateMath(100, 20, 'kg')).toEqual({ ok: true, loaded: 100, perSide: [['25', 1], ['15', 1]] });
+    expect(plateMath(100, 20, 'kg')).toEqual({
+      ok: true,
+      loaded: 100,
+      perSide: [
+        ['25', 1],
+        ['15', 1],
+      ],
+    });
     expect(plateMath(45, 45, 'lb')).toEqual({ ok: false, justBar: true });
     expect(plateMath(20, 45, 'lb')).toEqual({ ok: false, justBar: false });
   });

@@ -58,13 +58,38 @@ export function loadLegacy(opts: { ls?: Record<string, string>; claude?: unknown
     { get: (t, k) => (k in t ? t[k] : hole()) },
   );
   const window = new Proxy({} as any, { get: (_t, k) => (k === 'visualViewport' || k === 'AudioContext' || k === 'webkitAudioContext' ? undefined : hole()) });
-  class Obs { observe() {} disconnect() {} }
+  class Obs {
+    observe() {}
+    disconnect() {}
+  }
   let out: Legacy = {};
   const fn = new Function(
-    'document', 'window', 'localStorage', 'navigator', 'addEventListener', 'ResizeObserver', 'IntersectionObserver',
-    'requestAnimationFrame', 'visualViewport', 'claude', '__out', src,
+    'document',
+    'window',
+    'localStorage',
+    'navigator',
+    'addEventListener',
+    'ResizeObserver',
+    'IntersectionObserver',
+    'requestAnimationFrame',
+    'visualViewport',
+    'claude',
+    '__out',
+    src,
   );
-  fn(document, window, localStorage, {}, () => {}, Obs, Obs, () => 0, undefined, opts.claude, (o: Legacy) => (out = o));
+  fn(
+    document,
+    window,
+    localStorage,
+    {},
+    () => {},
+    Obs,
+    Obs,
+    () => 0,
+    undefined,
+    opts.claude,
+    (o: Legacy) => (out = o),
+  );
   out.storage = store;
   return out;
 }

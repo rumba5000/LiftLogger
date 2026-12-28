@@ -61,4 +61,54 @@ test.describe('baseline screenshots (390×844)', () => {
     await expect(page.locator('#toast')).not.toHaveClass(/show/, { timeout: 5000 });
     await expect(page).toHaveScreenshot('finish-sheet.png');
   });
+
+  for (const t of ['log', 'prog', 'body', 'rank', 'more'] as const)
+    test(`mixed fixture (kg, female): ${t}`, async ({ page }) => {
+      await load(page, { state: 'mixed' });
+      if (t !== 'log') await tab(page, t);
+      else await page.locator('#rchips [data-r="1"]').click();
+      if (t === 'prog' && (await page.locator('#insMore').count())) await page.locator('#insMore').click();
+      await pages(page, `mixed-${t}`);
+    });
+  test('routine editor', async ({ page }) => {
+    await load(page, { state: { ...steady(), feat: { rest: true } } });
+    await page.locator('#redit').click();
+    await page.locator('#rchips [data-r="0"]').click();
+    await page.locator('[data-link="0"]').click();
+    await pages(page, 'editor');
+  });
+  test('exercise page and plate sheet', async ({ page }) => {
+    await load(page, { state: 'steady' });
+    await page.locator('#rchips [data-r="0"]').click();
+    await page.locator('#rbody .exl[data-exname="Butterfly"]').click();
+    await expect(page).toHaveScreenshot('expage.png');
+    await page.locator('#sheetX').click();
+    await page.locator('#platesBtn').click();
+    await page.locator('#pt').fill('227');
+    await expect(page).toHaveScreenshot('plates.png');
+  });
+  test('progress with every insight shown, 1Y range, point picked, all sessions', async ({ page }) => {
+    await load(page, { state: 'fatigue' });
+    await tab(page, 'prog');
+    await page.locator('#insMore').click();
+    await page.locator('#rng [data-d="365"]').click();
+    await page.locator('#c1 [data-pi="2"]').dispatchEvent('click');
+    if (await page.locator('#e1all').count()) await page.locator('#e1all').click();
+    await pages(page, 'fatigue-prog');
+  });
+  test('features off: rir, types, notes, rank', async ({ page }) => {
+    await load(page, { state: { ...steady(), feat: { rir: false, types: false, notes: false, rank: false } } });
+    await page.locator('#rchips [data-r="0"]').click();
+    await pages(page, 'feats-off-log');
+    await tab(page, 'prog');
+    await pages(page, 'feats-off-prog');
+  });
+  test('add-set form picked with RIR and types', async ({ page }) => {
+    await load(page, { state: 'steady' });
+    await page.locator('#q').fill('curl');
+    await expect(page).toHaveScreenshot('search-curl.png');
+    await page.locator('#results button').first().click();
+    await page.locator('#app').evaluate(e => (e.scrollTop = 600));
+    await expect(page).toHaveScreenshot('picked.png');
+  });
 });

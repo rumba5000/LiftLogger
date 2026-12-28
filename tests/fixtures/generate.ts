@@ -57,14 +57,14 @@ export function mulberry32(seed: number): () => number {
   };
 }
 const MS_DAY = 86_400_000;
-const toUTC = (ymd: string) => {
-  const [y, m, d] = ymd.split('-').map(Number);
+const toUTC = (date: string) => {
+  const [y, m, d] = date.split('-').map(Number);
   return Date.UTC(y, m - 1, d);
 };
 const fromUTC = (ms: number) => new Date(ms).toISOString().slice(0, 10);
-export const addDays = (ymd: string, n: number) => fromUTC(toUTC(ymd) + n * MS_DAY);
+export const addDays = (date: string, n: number) => fromUTC(toUTC(date) + n * MS_DAY);
 /** 0 = Monday ... 6 = Sunday */
-export const dowMon = (ymd: string) => (new Date(toUTC(ymd)).getUTCDay() + 6) % 7;
+export const dowMon = (date: string) => (new Date(toUTC(date)).getUTCDay() + 6) % 7;
 const round = (v: number, step: number) => Math.round(v / step) * step;
 
 // ---------- plan ----------

@@ -55,11 +55,14 @@ test.describe('cloud sync via artifact runtime db', () => {
 
   test('later remote snapshot updates the open app', async ({ page }) => {
     await load(page, { state: 'empty', cloud: { remote: {} } });
-    await page.evaluate(([p, t]) => {
-      const c = (window as any).__cloud;
-      c.docs.set(`${p}/${t}`, { date: t, sets: [{ id: 'z', ex: 'Butterfly', w: 150, r: 10, t: 1 }], rt: 'Upper' });
-      c.emit(p);
-    }, [P, TODAY]);
+    await page.evaluate(
+      ([p, t]) => {
+        const c = (window as any).__cloud;
+        c.docs.set(`${p}/${t}`, { date: t, sets: [{ id: 'z', ex: 'Butterfly', w: 150, r: 10, t: 1 }], rt: 'Upper' });
+        c.emit(p);
+      },
+      [P, TODAY],
+    );
     await expect(page.locator('#daylog')).toContainText('150 × 10');
     expect((await state(page)).days[TODAY]).toEqual({ sets: [{ id: 'z', ex: 'Butterfly', w: 150, r: 10, t: 1 }], rt: 'Upper' });
   });
@@ -75,10 +78,12 @@ test.describe('cloud sync via artifact runtime db', () => {
     await page.locator('#finishBtn').click();
     await page.locator('#snote').fill('Solid');
     await page.locator('#sdone').click();
-    await expect.poll(async () => {
-      const w = (await cloudLog(page)).filter(x => x.path === `${P}/${TODAY}`).pop();
-      return w && Object.keys(w.v);
-    }).toEqual(['date', 'sets', 'rt', 'note', 'dur']);
+    await expect
+      .poll(async () => {
+        const w = (await cloudLog(page)).filter(x => x.path === `${P}/${TODAY}`).pop();
+        return w && Object.keys(w.v);
+      })
+      .toEqual(['date', 'sets', 'rt', 'note', 'dur']);
     const last = (await cloudLog(page)).filter(x => x.path === `${P}/${TODAY}`).pop()!;
     expect(last.v).toMatchObject({ date: TODAY, rt: 'Upper', note: 'Solid', dur: 30 });
     await page.locator('[data-clear]').click();
@@ -99,7 +104,9 @@ test.describe('cloud sync via artifact runtime db', () => {
     await page.locator('#pbw').fill('185');
     await page.locator('#psave').click();
     expect(await toast(page)).toBe('Saved');
-    await expect.poll(async () => (await cloudLog(page)).map(x => x.path.split('/').pop())).toEqual(expect.arrayContaining(['routines', 'features', 'status', 'profile']));
+    await expect
+      .poll(async () => (await cloudLog(page)).map(x => x.path.split('/').pop()))
+      .toEqual(expect.arrayContaining(['routines', 'features', 'status', 'profile']));
     const log = await cloudLog(page);
     const lastOf = (k: string) => log.filter(x => x.path === `${P}/${k}`).pop()!.v;
     expect(Object.keys(lastOf('routines'))).toEqual(['routines']);

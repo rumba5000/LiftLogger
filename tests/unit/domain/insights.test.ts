@@ -26,13 +26,24 @@ describe('insights parity', () => {
       const st: AppState = {
         units: rnd() < 0.5 ? 'lb' : 'kg',
         days: genDays({
-          seed: 1000 + i, weeks: 3 + Math.floor(rnd() * 12), skipChance: rnd() * 0.4,
+          seed: 1000 + i,
+          weeks: 3 + Math.floor(rnd() * 12),
+          skipChance: rnd() * 0.4,
           shape: (_e, wa) => 1 + (rnd() < 0.5 ? -1 : 1) * 0.01 * Math.max(0, 5 - wa),
           extraSets: wa => (wa < 2 && rnd() < 0.3 ? 2 : 0),
           gap: rnd() < 0.3 ? [addDays(TODAY, -35), addDays(TODAY, -22)] : undefined,
         }),
         status: [{ d: addDays(TODAY, -40), goal, vac: rnd() < 0.2, fast: rnd() < 0.2 }],
-        profile: { sex: 'm', bw: 180, h: 180, bf: 15, log: [{ d: addDays(TODAY, -30), bw: 180 + (rnd() - 0.5) * 10, bf: 15 }, { d: addDays(TODAY, -2), bw: 180, bf: 15 }] },
+        profile: {
+          sex: 'm',
+          bw: 180,
+          h: 180,
+          bf: 15,
+          log: [
+            { d: addDays(TODAY, -30), bw: 180 + (rnd() - 0.5) * 10, bf: 15 },
+            { d: addDays(TODAY, -2), bw: 180, bf: 15 },
+          ],
+        },
       };
       parity(st);
     }
@@ -55,7 +66,11 @@ function mk(entries: E[], extra: Partial<AppState> = {}): AppState {
   }
   return { units: 'lb', days, ...extra };
 }
-const FILL: E[] = [[63, 'Barbell Shrug', 100, 1], [60, 'Barbell Shrug', 100, 1], [57, 'Barbell Shrug', 100, 1]];
+const FILL: E[] = [
+  [63, 'Barbell Shrug', 100, 1],
+  [60, 'Barbell Shrug', 100, 1],
+  [57, 'Barbell Shrug', 100, 1],
+];
 const series = (ex: string, agos: number[], ws: number[], r = 1, rir?: number | null): E[] => agos.map((a, i) => [a, ex, ws[i], r, rir]);
 const LIFTS = ['Barbell Bench Press - Medium Grip', 'Barbell Squat', 'Bent Over Barbell Row', 'Barbell Curl'];
 
@@ -70,8 +85,16 @@ const CASES: { rule: string; title: RegExp; fire: AppState; miss: AppState }[] =
   {
     rule: '1b. one lift down alone',
     title: /is down while everything else holds$/,
-    fire: mk([...FILL, ...series(LIFTS[0], [27, 20, 13, 6], [100, 100, 96, 96]), ...LIFTS.slice(1).flatMap(n => series(n, [27, 20, 13, 6], [100, 100, 100, 100]))]),
-    miss: mk([...FILL, ...series(LIFTS[0], [27, 20, 13, 6], [100, 100, 96.5, 96.5]), ...LIFTS.slice(1).flatMap(n => series(n, [27, 20, 13, 6], [100, 100, 100, 100]))]),
+    fire: mk([
+      ...FILL,
+      ...series(LIFTS[0], [27, 20, 13, 6], [100, 100, 96, 96]),
+      ...LIFTS.slice(1).flatMap(n => series(n, [27, 20, 13, 6], [100, 100, 100, 100])),
+    ]),
+    miss: mk([
+      ...FILL,
+      ...series(LIFTS[0], [27, 20, 13, 6], [100, 100, 96.5, 96.5]),
+      ...LIFTS.slice(1).flatMap(n => series(n, [27, 20, 13, 6], [100, 100, 100, 100])),
+    ]),
   },
   {
     rule: '2. stale lift (|pct| < 2% over ≥5 weeks, low volume)',
@@ -121,19 +144,59 @@ CASES.push(
     rule: '6a. light week (≤60% of usual sessions)',
     title: /^Last week was light$/,
     fire: mk(weekly([[1, 1], [1, 1], [1, 1], [1, 1], [1, 1], [1, 1], [1]])),
-    miss: mk(weekly([[1, 1], [1, 1], [1, 1], [1, 1], [1, 1], [1, 1], [1, 1]])),
+    miss: mk(
+      weekly([
+        [1, 1],
+        [1, 1],
+        [1, 1],
+        [1, 1],
+        [1, 1],
+        [1, 1],
+        [1, 1],
+      ]),
+    ),
   },
   {
     rule: '6b. vacation week replaces the light-week warning (≥3 vacation days)',
     title: /^Vacation week$/,
-    fire: mk(weekly([[1, 1], [1, 1], [1, 1], [1, 1], [1, 1], [1, 1], [1]]), { status: [{ d: addDays(TODAY, -mon(1)), goal: 'none', vac: true, fast: false }, { d: addDays(TODAY, -mon(1) + 3), goal: 'none', vac: false, fast: false }] as StatusEntry[] }),
-    miss: mk(weekly([[1, 1], [1, 1], [1, 1], [1, 1], [1, 1], [1, 1], [1]]), { status: [{ d: addDays(TODAY, -mon(1)), goal: 'none', vac: true, fast: false }, { d: addDays(TODAY, -mon(1) + 2), goal: 'none', vac: false, fast: false }] as StatusEntry[] }),
+    fire: mk(weekly([[1, 1], [1, 1], [1, 1], [1, 1], [1, 1], [1, 1], [1]]), {
+      status: [
+        { d: addDays(TODAY, -mon(1)), goal: 'none', vac: true, fast: false },
+        { d: addDays(TODAY, -mon(1) + 3), goal: 'none', vac: false, fast: false },
+      ] as StatusEntry[],
+    }),
+    miss: mk(weekly([[1, 1], [1, 1], [1, 1], [1, 1], [1, 1], [1, 1], [1]]), {
+      status: [
+        { d: addDays(TODAY, -mon(1)), goal: 'none', vac: true, fast: false },
+        { d: addDays(TODAY, -mon(1) + 2), goal: 'none', vac: false, fast: false },
+      ] as StatusEntry[],
+    }),
   },
   {
     rule: '6c. volume spike (≥1.4× the 6-week mean)',
     title: /^Volume spike last week$/,
-    fire: mk(weekly([[5, 5], [5, 5], [5, 5], [5, 5], [5, 5], [5, 5], [7, 7]])),
-    miss: mk(weekly([[5, 5], [5, 5], [5, 5], [5, 5], [5, 5], [5, 5], [7, 6]])),
+    fire: mk(
+      weekly([
+        [5, 5],
+        [5, 5],
+        [5, 5],
+        [5, 5],
+        [5, 5],
+        [5, 5],
+        [7, 7],
+      ]),
+    ),
+    miss: mk(
+      weekly([
+        [5, 5],
+        [5, 5],
+        [5, 5],
+        [5, 5],
+        [5, 5],
+        [5, 5],
+        [7, 6],
+      ]),
+    ),
   },
   {
     rule: '7. consistency streak (≥2 sessions for ≥4 weeks)',
@@ -144,7 +207,8 @@ CASES.push(
 );
 
 // balance: bench = 2 push credits/set (chest 1 + front delts .5 + triceps .5); pulldown = 2.5 pull (lats 1 + 3 × .5)
-const BENCH = 'Barbell Bench Press - Medium Grip', PULLDOWN = 'Wide-Grip Lat Pulldown';
+const BENCH = 'Barbell Bench Press - Medium Grip',
+  PULLDOWN = 'Wide-Grip Lat Pulldown';
 const W6 = (n: number) => [[n], [n], [n], [n], [n], [n]];
 const twoLifts = (a: string, na: number, b: string, nb: number) => [...weekly(W6(na), a), ...weekly(W6(nb), b)];
 CASES.push(
@@ -162,7 +226,18 @@ CASES.push(
   },
 );
 
-const bwLog = (a: number, b: number) => ({ profile: { sex: 'm' as const, bw: b, h: 180, bf: 15, log: [{ d: addDays(TODAY, -30), bw: a, bf: 15 }, { d: addDays(TODAY, -2), bw: b, bf: 15 }] } });
+const bwLog = (a: number, b: number) => ({
+  profile: {
+    sex: 'm' as const,
+    bw: b,
+    h: 180,
+    bf: 15,
+    log: [
+      { d: addDays(TODAY, -30), bw: a, bf: 15 },
+      { d: addDays(TODAY, -2), bw: b, bf: 15 },
+    ],
+  },
+});
 const base6 = series(LIFTS[0], [40, 33, 26, 19, 12, 5], [100, 100, 100, 100, 100, 100]);
 CASES.push(
   {
@@ -202,8 +277,14 @@ describe('insight rule thresholds (each case also checked against legacy)', () =
   });
   for (const c of CASES)
     it(c.rule, () => {
-      expect(titles(c.fire).some(t => c.title.test(t)), 'fires at threshold: ' + titles(c.fire).join(' | ')).toBe(true);
-      expect(titles(c.miss).some(t => c.title.test(t)), 'misses below threshold: ' + titles(c.miss).join(' | ')).toBe(false);
+      expect(
+        titles(c.fire).some(t => c.title.test(t)),
+        'fires at threshold: ' + titles(c.fire).join(' | '),
+      ).toBe(true);
+      expect(
+        titles(c.miss).some(t => c.title.test(t)),
+        'misses below threshold: ' + titles(c.miss).join(' | '),
+      ).toBe(false);
     });
 
   it('needs 21 days and 6 sessions before insights unlock', () => {
