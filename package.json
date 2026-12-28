@@ -4,19 +4,23 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "test:e2e": "playwright test",
+    "build": "tsc -p . && vite build",
+    "test": "npm run test:unit && npm run build && npm run test:e2e:dist",
+    "test:unit": "vitest run",
     "test:e2e:legacy": "APP=legacy playwright test",
     "test:e2e:dist": "APP=dist playwright test",
-    "test:unit": "vitest run"
+    "typecheck": "tsc -p ."
   },
   "devDependencies": {
     "@playwright/test": "^1.66.1",
     "eslint": "^10.17.0",
-    "lit-html": "^3.3.3",
     "prettier": "^3.10.3",
     "typescript": "^7.1.2",
     "vite": "^8.4.6",
     "vite-plugin-singlefile": "^2.3.4",
     "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "lit-html": "^3.3.3"
   }
 }

@@ -1,6 +1,6 @@
 # Refactor progress
 
-**Current phase:** 4 (UI port) is complete. Phase 5 (build + e2e on dist) is next. The user said to continue through all phases without stopping.
+**Current phase:** 5 (build) is complete. Phase 6 (hygiene: ESLint/Prettier, README, CHANGELOG) is next. The user said to continue through all phases without stopping.
 
 ## Done
 - Toolchain: typescript, vite, vite-plugin-singlefile, vitest, @playwright/test, lit-html, eslint, prettier (allowed list only).
@@ -20,6 +20,8 @@
   1. lit inserts comment markers and sets bound attributes after static ones. This is invisible, so the SVG snapshot helper now compares canonical markup (comments dropped, attributes sorted). The SVG baselines were re-recorded from legacy; the text and PNG baselines are unchanged.
   2. Several adjacent text nodes are shaped differently from one node (sub-pixel glyph shifts, 3–56 px). Fixed in the source: every element whose text was a single node in legacy is rendered from one string expression.
 - One test race was found and fixed: the exercise-page chart draws on the next animation frame in both legacy and dist. The test now waits for it.
+
+- Phase 5: `npm run build` (tsc, then vite with vite-plugin-singlefile) produces one self-contained `dist/index.html` (~189 kB, 62 kB gzip). The modulepreload polyfill is disabled, so the bundle contains no fetch/XHR/WebSocket and no URLs. The only network APIs are `claude.use('db'|'user'|'downloads')`, reached through src/platform/runtime.ts. `tests/e2e/network.spec.ts` asserts no requests besides the page. The full e2e suite passes on dist.
 
 ## How to run
 - `npx playwright test` runs legacy (default). `APP=dist npx playwright test` runs dist.
