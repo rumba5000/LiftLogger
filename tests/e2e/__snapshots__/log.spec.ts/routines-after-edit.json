@@ -1,0 +1,119 @@
+[
+ {
+  "name": "Push",
+  "items": [
+   {
+    "ex": "Incline Dumbbell Press",
+    "sets": 3,
+    "w": 70,
+    "r": 5,
+    "note": "Incline chest press",
+    "rest": 120,
+    "ss": true
+   },
+   {
+    "ex": "Butterfly",
+    "sets": 2,
+    "w": 190,
+    "r": 5,
+    "note": "Seat 4"
+   },
+   {
+    "ex": "Pullups",
+    "sets": 2,
+    "w": 155,
+    "r": 7,
+    "note": ""
+   },
+   {
+    "ex": "T-Bar Row with Handle",
+    "sets": 2,
+    "w": 90,
+    "r": 7,
+    "note": "2 plates"
+   },
+   {
+    "ex": "Hammer Curls",
+    "sets": 2,
+    "w": 35,
+    "r": 5,
+    "note": ""
+   },
+   {
+    "ex": "Dumbbell Bicep Curl",
+    "sets": 2,
+    "w": 45,
+    "r": 5,
+    "note": ""
+   },
+   {
+    "ex": "Cable Rope Overhead Triceps Extension",
+    "sets": 2,
+    "w": 65,
+    "r": 7,
+    "note": "Tricep ext"
+   },
+   {
+    "ex": "Triceps Pushdown",
+    "sets": 2,
+    "w": 65,
+    "r": 7,
+    "note": ""
+   },
+   {
+    "ex": "Machine Shoulder (Military) Press",
+    "sets": 2,
+    "w": 125,
+    "r": 6,
+    "note": ""
+   },
+   {
+    "ex": "Face Pull",
+    "sets": 2,
+    "w": "",
+    "r": "",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "Lower",
+  "items": [
+   {
+    "ex": "Leg Press",
+    "sets": 2,
+    "w": 230,
+    "r": 6,
+    "note": "2 plates + 25 per side"
+   },
+   {
+    "ex": "Seated Leg Curl",
+    "sets": 2,
+    "w": 175,
+    "r": 7,
+    "note": ""
+   },
+   {
+    "ex": "Single-Leg Leg Extension",
+    "sets": 2,
+    "w": 130,
+    "r": 9,
+    "note": "Increase weight"
+   },
+   {
+    "ex": "Standing Calf Raises",
+    "sets": 2,
+    "w": 230,
+    "r": 10,
+    "note": "Calf raise machine"
+   },
+   {
+    "ex": "Thigh Abductor",
+    "sets": 2,
+    "w": 170,
+    "r": 8,
+    "note": ""
+   }
+  ]
+ }
+]

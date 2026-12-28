@@ -1,0 +1,111 @@
+{
+ "from": "2026-03-17",
+ "rt": "Lower",
+ "sets": [
+  {
+   "ex": "Barbell Squat",
+   "w": 130,
+   "r": 10,
+   "rir": null,
+   "wu": true
+  },
+  {
+   "ex": "Barbell Squat",
+   "w": 255,
+   "r": 4,
+   "rir": 1
+  },
+  {
+   "ex": "Barbell Squat",
+   "w": 255,
+   "r": 6,
+   "rir": 1
+  },
+  {
+   "ex": "Barbell Squat",
+   "w": 255,
+   "r": 6,
+   "rir": null
+  },
+  {
+   "ex": "Barbell Deadlift",
+   "w": 310,
+   "r": 5,
+   "rir": 0
+  },
+  {
+   "ex": "Barbell Deadlift",
+   "w": 310,
+   "r": 3,
+   "rir": 0,
+   "st": "f"
+  },
+  {
+   "ex": "Leg Press",
+   "w": 350,
+   "r": 8,
+   "rir": 1
+  },
+  {
+   "ex": "Leg Press",
+   "w": 350,
+   "r": 11,
+   "rir": 1
+  },
+  {
+   "ex": "Seated Leg Curl",
+   "w": 170,
+   "r": 10,
+   "rir": 0
+  },
+  {
+   "ex": "Seated Leg Curl",
+   "w": 120,
+   "r": 12,
+   "rir": 1,
+   "st": "d"
+  },
+  {
+   "ex": "Single-Leg Leg Extension",
+   "w": 125,
+   "r": 13,
+   "rir": 2
+  },
+  {
+   "ex": "Single-Leg Leg Extension",
+   "w": 125,
+   "r": 12,
+   "rir": 0
+  },
+  {
+   "ex": "Standing Calf Raises",
+   "w": 220,
+   "r": 12,
+   "rir": 2
+  },
+  {
+   "ex": "Standing Calf Raises",
+   "w": 220,
+   "r": 11,
+   "rir": 3
+  },
+  {
+   "ex": "Thigh Abductor",
+   "w": 160,
+   "r": 11,
+   "rir": 1
+  },
+  {
+   "ex": "Thigh Abductor",
+   "w": 160,
+   "r": 13,
+   "rir": 2
+  },
+  {
+   "ex": "Hip Flexor Cable March",
+   "w": 20,
+   "r": 12,
+   "rir": 1
+  }
+ ]
+}

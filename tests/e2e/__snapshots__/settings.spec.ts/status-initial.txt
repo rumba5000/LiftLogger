@@ -1,0 +1,13 @@
+Status
+Context for Insights. Each change is saved with a date, so old patterns are read against what applied at the time.
+Eating
+Bulking
+Cutting
+Maintaining
+Not tracking calories
+On vacation
+Missed sessions won’t be flagged as inconsistency.
+Fasting
+For example religious or intermittent fasting. Explains dips from training low on fuel or fluids.
+Changes apply from
+History: Feb 26: Maintaining ✕ · Dec 24: Bulking ✕

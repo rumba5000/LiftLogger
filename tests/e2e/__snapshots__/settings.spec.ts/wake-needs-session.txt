@@ -1,0 +1,2 @@
+Keep screen awake
+Asks the phone to keep the screen on during a session. Needs Workout session on.

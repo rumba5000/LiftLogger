@@ -1,0 +1,125 @@
+<line x1="34" x2="314" y1="176" y2="176" stroke="var(--line)">
+</line>
+<text x="29" y="180" text-anchor="end">0</text>
+<line x1="34" x2="314" y1="120.67" y2="120.67" stroke="var(--line)">
+</line>
+<text x="29" y="124.67" text-anchor="end">26</text>
+<line x1="34" x2="314" y1="65.33" y2="65.33" stroke="var(--line)">
+</line>
+<text x="29" y="69.33" text-anchor="end">52</text>
+<line x1="34" x2="314" y1="10" y2="10" stroke="var(--line)">
+</line>
+<text x="29" y="14" text-anchor="end">78</text>
+<rect x="77" y="82.36" width="14" height="93.64" fill="var(--grn)">
+<title>Hard (RIR 0–3): 44</title>
+</rect>
+<rect x="77" y="52.56" width="14" height="29.79" fill="#48484a">
+<title>No RIR: 14</title>
+</rect>
+<rect x="77" y="46.18" width="14" height="6.38" fill="#6e6e73">
+<title>Warmup: 3</title>
+</rect>
+<rect x="97" y="39.79" width="14" height="136.21" fill="var(--grn)">
+<title>Hard (RIR 0–3): 64</title>
+</rect>
+<rect x="97" y="18.51" width="14" height="21.28" fill="#48484a">
+<title>No RIR: 10</title>
+</rect>
+<rect x="97" y="10" width="14" height="8.51" fill="#6e6e73">
+<title>Warmup: 4</title>
+</rect>
+<rect x="117" y="52.56" width="14" height="123.44" fill="var(--grn)">
+<title>Hard (RIR 0–3): 58</title>
+</rect>
+<rect x="117" y="18.51" width="14" height="34.05" fill="#48484a">
+<title>No RIR: 16</title>
+</rect>
+<rect x="117" y="10" width="14" height="8.51" fill="#6e6e73">
+<title>Warmup: 4</title>
+</rect>
+<rect x="137" y="95.13" width="14" height="80.87" fill="var(--grn)">
+<title>Hard (RIR 0–3): 38</title>
+</rect>
+<rect x="137" y="63.21" width="14" height="31.92" fill="#48484a">
+<title>No RIR: 15</title>
+</rect>
+<rect x="137" y="56.82" width="14" height="6.38" fill="#6e6e73">
+<title>Warmup: 3</title>
+</rect>
+<rect x="157" y="58.95" width="14" height="117.05" fill="var(--grn)">
+<title>Hard (RIR 0–3): 55</title>
+</rect>
+<rect x="157" y="18.51" width="14" height="40.44" fill="#48484a">
+<title>No RIR: 19</title>
+</rect>
+<rect x="157" y="10" width="14" height="8.51" fill="#6e6e73">
+<title>Warmup: 4</title>
+</rect>
+<rect x="177" y="71.72" width="14" height="104.28" fill="var(--grn)">
+<title>Hard (RIR 0–3): 49</title>
+</rect>
+<rect x="177" y="52.56" width="14" height="19.15" fill="#48484a">
+<title>No RIR: 9</title>
+</rect>
+<rect x="177" y="46.18" width="14" height="6.38" fill="#6e6e73">
+<title>Warmup: 3</title>
+</rect>
+<rect x="197" y="54.69" width="14" height="121.31" fill="var(--grn)">
+<title>Hard (RIR 0–3): 57</title>
+</rect>
+<rect x="197" y="18.51" width="14" height="36.18" fill="#48484a">
+<title>No RIR: 17</title>
+</rect>
+<rect x="197" y="10" width="14" height="8.51" fill="#6e6e73">
+<title>Warmup: 4</title>
+</rect>
+<rect x="217" y="41.92" width="14" height="134.08" fill="var(--grn)">
+<title>Hard (RIR 0–3): 63</title>
+</rect>
+<rect x="217" y="18.51" width="14" height="23.41" fill="#48484a">
+<title>No RIR: 11</title>
+</rect>
+<rect x="217" y="10" width="14" height="8.51" fill="#6e6e73">
+<title>Warmup: 4</title>
+</rect>
+<rect x="237" y="50.44" width="14" height="125.56" fill="var(--grn)">
+<title>Hard (RIR 0–3): 59</title>
+</rect>
+<rect x="237" y="18.51" width="14" height="31.92" fill="#48484a">
+<title>No RIR: 15</title>
+</rect>
+<rect x="237" y="10" width="14" height="8.51" fill="#6e6e73">
+<title>Warmup: 4</title>
+</rect>
+<rect x="257" y="58.95" width="14" height="117.05" fill="var(--grn)">
+<title>Hard (RIR 0–3): 55</title>
+</rect>
+<rect x="257" y="18.51" width="14" height="40.44" fill="#48484a">
+<title>No RIR: 19</title>
+</rect>
+<rect x="257" y="10" width="14" height="8.51" fill="#6e6e73">
+<title>Warmup: 4</title>
+</rect>
+<rect x="277" y="95.13" width="14" height="80.87" fill="var(--grn)">
+<title>Hard (RIR 0–3): 38</title>
+</rect>
+<rect x="277" y="63.21" width="14" height="31.92" fill="#48484a">
+<title>No RIR: 15</title>
+</rect>
+<rect x="277" y="56.82" width="14" height="6.38" fill="#6e6e73">
+<title>Warmup: 3</title>
+</rect>
+<rect x="297" y="107.90" width="14" height="68.10" fill="var(--grn)">
+<title>Hard (RIR 0–3): 32</title>
+</rect>
+<rect x="297" y="97.26" width="14" height="10.64" fill="#48484a">
+<title>No RIR: 5</title>
+</rect>
+<rect x="297" y="93" width="14" height="4.26" fill="#6e6e73">
+<title>Warmup: 2</title>
+</rect>
+<text x="44" y="194" text-anchor="middle">Dec 15</text>
+<text x="104" y="194" text-anchor="middle">Jan 5</text>
+<text x="164" y="194" text-anchor="middle">Jan 26</text>
+<text x="224" y="194" text-anchor="middle">Feb 16</text>
+<text x="284" y="194" text-anchor="middle">Mar 9</text>

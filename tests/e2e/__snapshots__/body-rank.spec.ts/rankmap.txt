@@ -1,0 +1,27 @@
+rfront abductors #0a84ff
+rfront abs var(--mz)
+rfront adductors var(--mz)
+rfront biceps #bf5af2
+rfront calves #0a84ff
+rfront chest #bf5af2
+rfront forearms var(--mz)
+rfront front delts #0a84ff
+rfront neck var(--mz)
+rfront obliques var(--mz)
+rfront quads #bf5af2
+rfront side delts #30d158
+rfront traps var(--mz)
+rfront triceps #30d158
+rback abductors #0a84ff
+rback adductors var(--mz)
+rback calves #0a84ff
+rback forearms var(--mz)
+rback glutes var(--mz)
+rback hamstrings #0a84ff
+rback lats #0a84ff
+rback lower back #0a84ff
+rback rear delts var(--mz)
+rback side delts #30d158
+rback traps var(--mz)
+rback triceps #30d158
+rback upper back #30d158

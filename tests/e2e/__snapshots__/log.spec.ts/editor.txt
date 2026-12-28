@@ -1,0 +1,86 @@
+Routines
+Done
+Upper
+Lower
++ New
+Delete routine
+Butterfly
+2 sets
+Move up
+Swap
+2 sets
+Rest 90s
+Superset with next
+Remove
+Incline Dumbbell Press
+2 sets
+Move up
+Swap
+2 sets
+Rest 90s
+Superset with next
+Remove
+Wide-Grip Lat Pulldown
+2 sets
+Move up
+Swap
+2 sets
+Rest 90s
+Superset with next
+Remove
+T-Bar Row with Handle
+2 sets
+Move up
+Swap
+2 sets
+Rest 90s
+Superset with next
+Remove
+Hammer Curls
+2 sets
+Move up
+Swap
+2 sets
+Rest 90s
+Superset with next
+Remove
+Dumbbell Bicep Curl
+2 sets
+Move up
+Swap
+2 sets
+Rest 90s
+Superset with next
+Remove
+Cable Rope Overhead Triceps Extension
+2 sets
+Move up
+Swap
+2 sets
+Rest 90s
+Superset with next
+Remove
+Triceps Pushdown
+2 sets
+Move up
+Swap
+2 sets
+Rest 90s
+Superset with next
+Remove
+Machine Shoulder (Military) Press
+2 sets
+Move up
+Swap
+2 sets
+Rest 90s
+Superset with next
+Remove
+Lateral Raise Machine
+2 sets
+Move up
+Swap
+2 sets
+Rest 90s
+Remove
++ Add exercise

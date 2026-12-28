@@ -1,0 +1,40 @@
+Quads
+14.9
+Chest
+13.1
+Biceps
+11.2
+Front delts
+10.3
+Triceps
+10.3
+Hamstrings
+10.3
+Calves
+10.3
+Glutes
+8.4
+Lats
+7.5
+Upper back
+7.5
+Lower back
+6.5
+Side delts
+5.6
+Forearms
+5.6
+Adductors
+4.7
+Rear delts
+3.7
+Traps
+3.7
+Abductors
+3.7
+Neck
+0
+Abs
+0
+Obliques
+0

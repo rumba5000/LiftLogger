@@ -1,0 +1,204 @@
+<line x1="44" x2="312" y1="194" y2="194" stroke="var(--line)">
+</line>
+<text x="38" y="198" text-anchor="end">176</text>
+<line x1="44" x2="312" y1="148.5" y2="148.5" stroke="var(--line)">
+</line>
+<text x="38" y="152.5" text-anchor="end">204</text>
+<line x1="44" x2="312" y1="103" y2="103" stroke="var(--line)">
+</line>
+<text x="38" y="107" text-anchor="end">233</text>
+<line x1="44" x2="312" y1="57.5" y2="57.5" stroke="var(--line)">
+</line>
+<text x="38" y="61.5" text-anchor="end">261</text>
+<line x1="44" x2="312" y1="12" y2="12" stroke="var(--line)">
+</line>
+<text x="38" y="16" text-anchor="end">290</text>
+<text x="44" y="214" text-anchor="start">Dec 29</text>
+<text x="178" y="214" text-anchor="middle">Feb 5</text>
+<text x="312" y="214" text-anchor="end">Mar 16</text>
+<polyline fill="none" stroke="var(--acc2)" stroke-width="2.5" stroke-linejoin="round" points="44,178.83 54.45,170.85 71.86,178.83 82.31,170.85 96.24,170.85 106.68,170.85 120.61,170.85 141.51,162.87 151.95,162.87 165.88,162.87 179.81,162.87 193.74,162.87 204.19,154.89 218.12,146.90 228.57,146.90 242.50,146.90 252.94,146.90 266.87,138.92 277.32,138.92 298.07,138.92 312,138.92">
+</polyline>
+<circle cx="44" cy="178.83" r="3.5" fill="var(--acc2)">
+<title>12/29/2025: 185</title>
+</circle>
+<circle cx="54.45" cy="170.85" r="3.5" fill="var(--acc2)">
+<title>1/1/2026: 190</title>
+</circle>
+<circle cx="71.86" cy="178.83" r="3.5" fill="var(--acc2)">
+<title>1/6/2026: 185</title>
+</circle>
+<circle cx="82.31" cy="170.85" r="3.5" fill="var(--acc2)">
+<title>1/9/2026: 190</title>
+</circle>
+<circle cx="96.24" cy="170.85" r="3.5" fill="var(--acc2)">
+<title>1/13/2026: 190</title>
+</circle>
+<circle cx="106.68" cy="170.85" r="3.5" fill="var(--acc2)">
+<title>1/16/2026: 190</title>
+</circle>
+<circle cx="120.61" cy="170.85" r="3.5" fill="var(--acc2)">
+<title>1/20/2026: 190</title>
+</circle>
+<circle cx="141.51" cy="162.87" r="3.5" fill="var(--acc2)">
+<title>1/26/2026: 195</title>
+</circle>
+<circle cx="151.95" cy="162.87" r="3.5" fill="var(--acc2)">
+<title>1/29/2026: 195</title>
+</circle>
+<circle cx="165.88" cy="162.87" r="3.5" fill="var(--acc2)">
+<title>2/2/2026: 195</title>
+</circle>
+<circle cx="179.81" cy="162.87" r="3.5" fill="var(--acc2)">
+<title>2/6/2026: 195</title>
+</circle>
+<circle cx="193.74" cy="162.87" r="3.5" fill="var(--acc2)">
+<title>2/10/2026: 195</title>
+</circle>
+<circle cx="204.19" cy="154.89" r="3.5" fill="var(--acc2)">
+<title>2/13/2026: 200</title>
+</circle>
+<circle cx="218.12" cy="146.90" r="3.5" fill="var(--acc2)">
+<title>2/17/2026: 205</title>
+</circle>
+<circle cx="228.57" cy="146.90" r="3.5" fill="var(--acc2)">
+<title>2/20/2026: 205</title>
+</circle>
+<circle cx="242.50" cy="146.90" r="3.5" fill="var(--acc2)">
+<title>2/24/2026: 205</title>
+</circle>
+<circle cx="252.94" cy="146.90" r="3.5" fill="var(--acc2)">
+<title>2/27/2026: 205</title>
+</circle>
+<circle cx="266.87" cy="138.92" r="3.5" fill="var(--acc2)">
+<title>3/3/2026: 210</title>
+</circle>
+<circle cx="277.32" cy="138.92" r="3.5" fill="var(--acc2)">
+<title>3/6/2026: 210</title>
+</circle>
+<circle cx="298.07" cy="138.92" r="3.5" fill="var(--acc2)">
+<title>3/12/2026: 210</title>
+</circle>
+<circle cx="312" cy="138.92" r="3.5" fill="var(--acc2)">
+<title>3/16/2026: 210</title>
+</circle>
+<polyline fill="none" stroke="#fff" stroke-width="1.6" stroke-dasharray="5 4" opacity=".8" stroke-linejoin="round" points="44,109.92 54.45,94.88 71.86,96.61 82.31,93.33 96.24,86.59 106.68,79.85 120.61,79.85 141.51,83.13 151.95,86.59 165.88,86.77 179.81,93.69 193.74,86.77 204.19,76.48 218.12,66.28 228.57,55.73 242.50,48.72 252.94,41.45 266.87,45.35 277.32,38.16 298.07,38.34 312,38.34">
+</polyline>
+<polyline fill="none" stroke="var(--acc)" stroke-width="2.5" stroke-linejoin="round" points="44,109.92 54.45,79.85 71.86,100.07 82.31,100.07 96.24,59.63 106.68,79.85 120.61,100.07 141.51,69.47 151.95,90.23 165.88,100.61 179.81,90.23 193.74,69.47 204.19,69.74 218.12,59.63 228.57,37.81 242.50,48.72 252.94,37.81 266.87,49.52 277.32,27.17 298.07,38.34 312,49.52">
+</polyline>
+<circle cx="44" cy="109.92" r="3.5" fill="var(--acc)">
+<title>12/29/2025: 228.2</title>
+</circle>
+<circle data-pi="0" cx="44" cy="109.92" r="14" fill="transparent" style="cursor:pointer">
+</circle>
+<circle cx="54.45" cy="79.85" r="7" fill="none" stroke="var(--org)" stroke-width="2">
+</circle>
+<line x1="54.45" x2="54.45" y1="12" y2="194" stroke="#fff" stroke-opacity=".35">
+</line>
+<circle cx="54.45" cy="79.85" r="6" fill="#fff">
+</circle>
+<circle cx="54.45" cy="79.85" r="3.5" fill="var(--acc)">
+<title>1/1/2026: 247</title>
+</circle>
+<circle data-pi="1" cx="54.45" cy="79.85" r="14" fill="transparent" style="cursor:pointer">
+</circle>
+<circle cx="71.86" cy="100.07" r="3.5" fill="var(--acc)">
+<title>1/6/2026: 234.3</title>
+</circle>
+<circle data-pi="2" cx="71.86" cy="100.07" r="14" fill="transparent" style="cursor:pointer">
+</circle>
+<circle cx="82.31" cy="100.07" r="3.5" fill="var(--acc)">
+<title>1/9/2026: 234.3</title>
+</circle>
+<circle data-pi="3" cx="82.31" cy="100.07" r="14" fill="transparent" style="cursor:pointer">
+</circle>
+<circle cx="96.24" cy="59.63" r="7" fill="none" stroke="var(--org)" stroke-width="2">
+</circle>
+<circle cx="96.24" cy="59.63" r="3.5" fill="var(--acc)">
+<title>1/13/2026: 259.7</title>
+</circle>
+<circle data-pi="4" cx="96.24" cy="59.63" r="14" fill="transparent" style="cursor:pointer">
+</circle>
+<circle cx="106.68" cy="79.85" r="3.5" fill="var(--acc)">
+<title>1/16/2026: 247</title>
+</circle>
+<circle data-pi="5" cx="106.68" cy="79.85" r="14" fill="transparent" style="cursor:pointer">
+</circle>
+<circle cx="120.61" cy="100.07" r="3.5" fill="var(--acc)">
+<title>1/20/2026: 234.3</title>
+</circle>
+<circle data-pi="6" cx="120.61" cy="100.07" r="14" fill="transparent" style="cursor:pointer">
+</circle>
+<circle cx="141.51" cy="69.47" r="3.5" fill="var(--acc)">
+<title>1/26/2026: 253.5</title>
+</circle>
+<circle data-pi="7" cx="141.51" cy="69.47" r="14" fill="transparent" style="cursor:pointer">
+</circle>
+<circle cx="151.95" cy="90.23" r="3.5" fill="var(--acc)">
+<title>1/29/2026: 240.5</title>
+</circle>
+<circle data-pi="8" cx="151.95" cy="90.23" r="14" fill="transparent" style="cursor:pointer">
+</circle>
+<circle cx="165.88" cy="100.61" r="3.5" fill="var(--acc)">
+<title>2/2/2026: 234</title>
+</circle>
+<circle data-pi="9" cx="165.88" cy="100.61" r="14" fill="transparent" style="cursor:pointer">
+</circle>
+<circle cx="179.81" cy="90.23" r="3.5" fill="var(--acc)">
+<title>2/6/2026: 240.5</title>
+</circle>
+<circle data-pi="10" cx="179.81" cy="90.23" r="14" fill="transparent" style="cursor:pointer">
+</circle>
+<circle cx="193.74" cy="69.47" r="3.5" fill="var(--acc)">
+<title>2/10/2026: 253.5</title>
+</circle>
+<circle data-pi="11" cx="193.74" cy="69.47" r="14" fill="transparent" style="cursor:pointer">
+</circle>
+<circle cx="204.19" cy="69.74" r="3.5" fill="var(--acc)">
+<title>2/13/2026: 253.3</title>
+</circle>
+<circle data-pi="12" cx="204.19" cy="69.74" r="14" fill="transparent" style="cursor:pointer">
+</circle>
+<circle cx="218.12" cy="59.63" r="3.5" fill="var(--acc)">
+<title>2/17/2026: 259.7</title>
+</circle>
+<circle data-pi="13" cx="218.12" cy="59.63" r="14" fill="transparent" style="cursor:pointer">
+</circle>
+<circle cx="228.57" cy="37.81" r="7" fill="none" stroke="var(--org)" stroke-width="2">
+</circle>
+<circle cx="228.57" cy="37.81" r="3.5" fill="var(--acc)">
+<title>2/20/2026: 273.3</title>
+</circle>
+<circle data-pi="14" cx="228.57" cy="37.81" r="14" fill="transparent" style="cursor:pointer">
+</circle>
+<circle cx="242.50" cy="48.72" r="3.5" fill="var(--acc)">
+<title>2/24/2026: 266.5</title>
+</circle>
+<circle data-pi="15" cx="242.50" cy="48.72" r="14" fill="transparent" style="cursor:pointer">
+</circle>
+<circle cx="252.94" cy="37.81" r="3.5" fill="var(--acc)">
+<title>2/27/2026: 273.3</title>
+</circle>
+<circle data-pi="16" cx="252.94" cy="37.81" r="14" fill="transparent" style="cursor:pointer">
+</circle>
+<circle cx="266.87" cy="49.52" r="3.5" fill="var(--acc)">
+<title>3/3/2026: 266</title>
+</circle>
+<circle data-pi="17" cx="266.87" cy="49.52" r="14" fill="transparent" style="cursor:pointer">
+</circle>
+<circle cx="277.32" cy="27.17" r="7" fill="none" stroke="var(--org)" stroke-width="2">
+</circle>
+<circle cx="277.32" cy="27.17" r="3.5" fill="var(--acc)">
+<title>3/6/2026: 280</title>
+</circle>
+<circle data-pi="18" cx="277.32" cy="27.17" r="14" fill="transparent" style="cursor:pointer">
+</circle>
+<circle cx="298.07" cy="38.34" r="3.5" fill="var(--acc)">
+<title>3/12/2026: 273</title>
+</circle>
+<circle data-pi="19" cx="298.07" cy="38.34" r="14" fill="transparent" style="cursor:pointer">
+</circle>
+<circle cx="312" cy="49.52" r="3.5" fill="var(--acc)">
+<title>3/16/2026: 266</title>
+</circle>
+<circle data-pi="20" cx="312" cy="49.52" r="14" fill="transparent" style="cursor:pointer">
+</circle>

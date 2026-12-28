@@ -1,0 +1,68 @@
+Dumbbell Bicep Curl
+Advanced III
+Est. 1RM 60 lb per dumbbell · 0.33× bodyweight · Elite at 64.4
+Low confidence estimated standard · from a 12-rep set
+Single-Leg Leg Extension
+Advanced I
+Est. 1RM 187.5 lb · 1.03× bodyweight · Advanced II at 195.9, Elite at 238
+Low confidence machine (brand-dependent) · estimated standard · from a 13-rep set
+Butterfly
+Advanced I
+Est. 1RM 285 lb · 1.57× bodyweight · Advanced II at 317.6, Elite at 385.8
+Low confidence machine (brand-dependent) · checked standard · from a 12-rep set
+Barbell Bench Press - Medium Grip
+Intermediate III
+Est. 1RM 280 lb · 1.54× bodyweight · Advanced at 287.7
+High confidence checked standard · from a 8-rep set
+Seated Leg Curl
+Intermediate III
+Est. 1RM 247.5 lb · 1.36× bodyweight · Advanced at 257.1
+Low confidence machine (brand-dependent) · checked standard · from a 12-rep set
+Wide-Grip Lat Pulldown
+Intermediate II
+Est. 1RM 217 lb · 1.19× bodyweight · Intermediate III at 236.8, Advanced at 265
+Low confidence machine (brand-dependent) · checked standard · from a 9-rep set
+Barbell Squat
+Intermediate II
+Est. 1RM 331.5 lb · 1.82× bodyweight · Intermediate III at 356.3, Advanced at 388.4
+High confidence checked standard · from a 6-rep set
+Standing Calf Raises
+Intermediate II
+Est. 1RM 352 lb · 1.93× bodyweight · Intermediate III at 390.7, Advanced at 437.3
+Low confidence machine (brand-dependent) · checked standard · from a 15-rep set
+Thigh Abductor
+Intermediate II
+Est. 1RM 250.7 lb · 1.38× bodyweight · Intermediate III at 284.1, Advanced at 318
+Low confidence machine (brand-dependent) · checked standard · from a 14-rep set
+Incline Dumbbell Press
+Intermediate I
+Est. 1RM 93.2 lb per dumbbell · 0.51× bodyweight · Intermediate II at 94.1, Advanced at 112.7
+Medium confidence checked standard · from a 10-rep set
+Hammer Curls
+Intermediate I
+Est. 1RM 43 lb per dumbbell · 0.24× bodyweight · Intermediate II at 44, Advanced at 52.8
+Low confidence estimated standard · from a 12-rep set
+Barbell Deadlift
+Intermediate I
+Est. 1RM 363.8 lb · 2.00× bodyweight · Intermediate II at 378.2, Advanced at 453.2
+High confidence checked standard
+Machine Shoulder (Military) Press
+Intermediate I
+Est. 1RM 168 lb · 0.92× bodyweight · Intermediate II at 191.8, Advanced at 243.8
+Low confidence machine (brand-dependent) · checked standard · from a 9-rep set
+Leg Press
+Novice III
+Est. 1RM 495 lb · 2.72× bodyweight · Intermediate at 495.8
+Low confidence machine (brand-dependent) · checked standard · from a 12-rep set
+Lateral Raise Machine
+Novice III
+Est. 1RM 122.7 lb · 0.67× bodyweight · Intermediate at 126.2
+Low confidence machine (brand-dependent) · checked standard · from a 14-rep set
+Triceps Pushdown
+Novice III
+Est. 1RM 88 lb · 0.48× bodyweight · Intermediate at 99.2
+Low confidence machine (brand-dependent) · estimated standard · from a 11-rep set
+T-Bar Row with Handle
+Novice II
+Est. 1RM 129 lb · 0.71× bodyweight · Novice III at 131.2, Intermediate at 144.2
+Low confidence estimated standard · from a 10-rep set

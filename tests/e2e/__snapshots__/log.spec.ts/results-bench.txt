@@ -1,0 +1,82 @@
+Bench Dips
+body only · triceps
+Bench Jump
+body only · quads
+Bench Sprint
+other · quads
+Bench Press with Chains
+barbell · triceps
+Bench Press - With Bands
+bands · chest
+Bench Press - Powerlifting
+barbell · triceps
+Incline Bench Pull
+barbell · upper back
+Weighted Bench Dip
+other · triceps
+Machine Bench Press
+machine · chest
+Dumbbell Bench Press
+dumbbell · chest
+Flat Bench Cable Flyes
+cable · chest
+Flat Bench Leg Pull-In
+body only · abs
+Barbell Squat To A Bench
+barbell · quads
+Reverse Band Bench Press
+barbell · triceps
+Dumbbell Squat To A Bench
+dumbbell · quads
+Smith Machine Bench Press
+machine · chest
+Barbell Rollout from Bench
+barbell · abs
+Flat Bench Lying Leg Raise
+body only · abs
+Decline Barbell Bench Press
+barbell · chest
+Reverse Triceps Bench Press
+barbell · triceps
+Straight Bar Bench Mid Rows
+barbell · upper back
+Decline Dumbbell Bench Press
+dumbbell · chest
+One Arm Dumbbell Bench Press
+dumbbell · chest
+Lying High Bench Barbell Curl
+barbell · biceps
+Seated Flat Bench Leg Pull-In
+body only · abs
+Wide-Grip Barbell Bench Press
+barbell · chest
+Barbell Guillotine Bench Press
+barbell · chest
+Close-Grip Barbell Bench Press
+barbell · triceps
+Front Barbell Squat To A Bench
+barbell · quads
+One-Arm Flat Bench Dumbbell Flye
+dumbbell · chest
+Straight Raises on Incline Bench
+barbell · front delts
+Barbell Bench Press - Medium Grip
+barbell · chest
+Smith Machine Incline Bench Press
+machine · chest
+Hammer Grip Incline DB Bench Press
+dumbbell · chest
+Palms-Down Wrist Curl Over A Bench
+barbell · forearms
+Smith Machine Close-Grip Bench Press
+machine · triceps
+Wide-Grip Decline Barbell Bench Press
+barbell · chest
+Dumbbell Bench Press with Neutral Grip
+dumbbell · chest
+Palms-Up Barbell Wrist Curl Over A Bench
+barbell · forearms
+Barbell Incline Bench Press - Medium Grip
+barbell · chest
+Add “bench” as custom
+no muscle tags
