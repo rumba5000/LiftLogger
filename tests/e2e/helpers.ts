@@ -116,7 +116,7 @@ export async function toast(page: Page) {
 }
 
 /**
- * Canonical SVG markup: comments dropped and attributes sorted, so DOM-equivalent output compares equal
+ * Canonical SVG markup: comments dropped, attributes sorted and inline styles in CSSOM form, so DOM-equivalent output compares equal
  * whatever renderer produced it (lit adds comment markers and sets bound attributes last). Numbers are
  * rounded so tiny float noise can't flake.
  */
@@ -133,7 +133,7 @@ export async function svg(page: Page, sel: string) {
       if (n.nodeType !== 1) return '';
       const e = n as Element;
       const attrs = [...e.attributes]
-        .map(a => `${a.name}="${esc(a.value, true)}"`)
+        .map(a => `${a.name}="${esc(a.name === 'style' ? (e as HTMLElement).style.cssText : a.value, true)}"`)
         .sort()
         .join(' ');
       return `<${e.tagName}${attrs ? ' ' + attrs : ''}>${[...e.childNodes].map(ser).join('')}</${e.tagName}>`;

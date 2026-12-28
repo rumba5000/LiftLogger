@@ -88,110 +88,110 @@
 <circle cx="44" cy="109.92" fill="var(--acc)" r="3.5">
 <title>12/29/2025: 228.2</title>
 </circle>
-<circle cx="44" cy="109.92" data-pi="0" fill="transparent" r="14" style="cursor:pointer">
+<circle cx="44" cy="109.92" data-pi="0" fill="transparent" r="14" style="cursor: pointer;">
 </circle>
 <circle cx="54.45" cy="79.85" fill="none" r="7" stroke-width="2" stroke="var(--org)">
 </circle>
 <circle cx="54.45" cy="79.85" fill="var(--acc)" r="3.5">
 <title>1/1/2026: 247</title>
 </circle>
-<circle cx="54.45" cy="79.85" data-pi="1" fill="transparent" r="14" style="cursor:pointer">
+<circle cx="54.45" cy="79.85" data-pi="1" fill="transparent" r="14" style="cursor: pointer;">
 </circle>
 <circle cx="71.86" cy="100.07" fill="var(--acc)" r="3.5">
 <title>1/6/2026: 234.3</title>
 </circle>
-<circle cx="71.86" cy="100.07" data-pi="2" fill="transparent" r="14" style="cursor:pointer">
+<circle cx="71.86" cy="100.07" data-pi="2" fill="transparent" r="14" style="cursor: pointer;">
 </circle>
 <circle cx="82.31" cy="100.07" fill="var(--acc)" r="3.5">
 <title>1/9/2026: 234.3</title>
 </circle>
-<circle cx="82.31" cy="100.07" data-pi="3" fill="transparent" r="14" style="cursor:pointer">
+<circle cx="82.31" cy="100.07" data-pi="3" fill="transparent" r="14" style="cursor: pointer;">
 </circle>
 <circle cx="96.24" cy="59.63" fill="none" r="7" stroke-width="2" stroke="var(--org)">
 </circle>
 <circle cx="96.24" cy="59.63" fill="var(--acc)" r="3.5">
 <title>1/13/2026: 259.7</title>
 </circle>
-<circle cx="96.24" cy="59.63" data-pi="4" fill="transparent" r="14" style="cursor:pointer">
+<circle cx="96.24" cy="59.63" data-pi="4" fill="transparent" r="14" style="cursor: pointer;">
 </circle>
 <circle cx="106.68" cy="79.85" fill="var(--acc)" r="3.5">
 <title>1/16/2026: 247</title>
 </circle>
-<circle cx="106.68" cy="79.85" data-pi="5" fill="transparent" r="14" style="cursor:pointer">
+<circle cx="106.68" cy="79.85" data-pi="5" fill="transparent" r="14" style="cursor: pointer;">
 </circle>
 <circle cx="120.61" cy="100.07" fill="var(--acc)" r="3.5">
 <title>1/20/2026: 234.3</title>
 </circle>
-<circle cx="120.61" cy="100.07" data-pi="6" fill="transparent" r="14" style="cursor:pointer">
+<circle cx="120.61" cy="100.07" data-pi="6" fill="transparent" r="14" style="cursor: pointer;">
 </circle>
 <circle cx="141.51" cy="69.47" fill="var(--acc)" r="3.5">
 <title>1/26/2026: 253.5</title>
 </circle>
-<circle cx="141.51" cy="69.47" data-pi="7" fill="transparent" r="14" style="cursor:pointer">
+<circle cx="141.51" cy="69.47" data-pi="7" fill="transparent" r="14" style="cursor: pointer;">
 </circle>
 <circle cx="151.95" cy="90.23" fill="var(--acc)" r="3.5">
 <title>1/29/2026: 240.5</title>
 </circle>
-<circle cx="151.95" cy="90.23" data-pi="8" fill="transparent" r="14" style="cursor:pointer">
+<circle cx="151.95" cy="90.23" data-pi="8" fill="transparent" r="14" style="cursor: pointer;">
 </circle>
 <circle cx="165.88" cy="100.61" fill="var(--acc)" r="3.5">
 <title>2/2/2026: 234</title>
 </circle>
-<circle cx="165.88" cy="100.61" data-pi="9" fill="transparent" r="14" style="cursor:pointer">
+<circle cx="165.88" cy="100.61" data-pi="9" fill="transparent" r="14" style="cursor: pointer;">
 </circle>
 <circle cx="179.81" cy="90.23" fill="var(--acc)" r="3.5">
 <title>2/6/2026: 240.5</title>
 </circle>
-<circle cx="179.81" cy="90.23" data-pi="10" fill="transparent" r="14" style="cursor:pointer">
+<circle cx="179.81" cy="90.23" data-pi="10" fill="transparent" r="14" style="cursor: pointer;">
 </circle>
 <circle cx="193.74" cy="69.47" fill="var(--acc)" r="3.5">
 <title>2/10/2026: 253.5</title>
 </circle>
-<circle cx="193.74" cy="69.47" data-pi="11" fill="transparent" r="14" style="cursor:pointer">
+<circle cx="193.74" cy="69.47" data-pi="11" fill="transparent" r="14" style="cursor: pointer;">
 </circle>
 <circle cx="204.19" cy="69.74" fill="var(--acc)" r="3.5">
 <title>2/13/2026: 253.3</title>
 </circle>
-<circle cx="204.19" cy="69.74" data-pi="12" fill="transparent" r="14" style="cursor:pointer">
+<circle cx="204.19" cy="69.74" data-pi="12" fill="transparent" r="14" style="cursor: pointer;">
 </circle>
 <circle cx="218.12" cy="59.63" fill="var(--acc)" r="3.5">
 <title>2/17/2026: 259.7</title>
 </circle>
-<circle cx="218.12" cy="59.63" data-pi="13" fill="transparent" r="14" style="cursor:pointer">
+<circle cx="218.12" cy="59.63" data-pi="13" fill="transparent" r="14" style="cursor: pointer;">
 </circle>
 <circle cx="228.57" cy="37.81" fill="none" r="7" stroke-width="2" stroke="var(--org)">
 </circle>
 <circle cx="228.57" cy="37.81" fill="var(--acc)" r="3.5">
 <title>2/20/2026: 273.3</title>
 </circle>
-<circle cx="228.57" cy="37.81" data-pi="14" fill="transparent" r="14" style="cursor:pointer">
+<circle cx="228.57" cy="37.81" data-pi="14" fill="transparent" r="14" style="cursor: pointer;">
 </circle>
 <circle cx="242.50" cy="48.72" fill="var(--acc)" r="3.5">
 <title>2/24/2026: 266.5</title>
 </circle>
-<circle cx="242.50" cy="48.72" data-pi="15" fill="transparent" r="14" style="cursor:pointer">
+<circle cx="242.50" cy="48.72" data-pi="15" fill="transparent" r="14" style="cursor: pointer;">
 </circle>
 <circle cx="252.94" cy="37.81" fill="var(--acc)" r="3.5">
 <title>2/27/2026: 273.3</title>
 </circle>
-<circle cx="252.94" cy="37.81" data-pi="16" fill="transparent" r="14" style="cursor:pointer">
+<circle cx="252.94" cy="37.81" data-pi="16" fill="transparent" r="14" style="cursor: pointer;">
 </circle>
 <circle cx="266.87" cy="49.52" fill="var(--acc)" r="3.5">
 <title>3/3/2026: 266</title>
 </circle>
-<circle cx="266.87" cy="49.52" data-pi="17" fill="transparent" r="14" style="cursor:pointer">
+<circle cx="266.87" cy="49.52" data-pi="17" fill="transparent" r="14" style="cursor: pointer;">
 </circle>
 <circle cx="277.32" cy="27.17" fill="none" r="7" stroke-width="2" stroke="var(--org)">
 </circle>
 <circle cx="277.32" cy="27.17" fill="var(--acc)" r="3.5">
 <title>3/6/2026: 280</title>
 </circle>
-<circle cx="277.32" cy="27.17" data-pi="18" fill="transparent" r="14" style="cursor:pointer">
+<circle cx="277.32" cy="27.17" data-pi="18" fill="transparent" r="14" style="cursor: pointer;">
 </circle>
 <circle cx="298.07" cy="38.34" fill="var(--acc)" r="3.5">
 <title>3/12/2026: 273</title>
 </circle>
-<circle cx="298.07" cy="38.34" data-pi="19" fill="transparent" r="14" style="cursor:pointer">
+<circle cx="298.07" cy="38.34" data-pi="19" fill="transparent" r="14" style="cursor: pointer;">
 </circle>
 <line stroke-opacity=".35" stroke="#fff" x1="312" x2="312" y1="12" y2="194">
 </line>
@@ -200,5 +200,5 @@
 <circle cx="312" cy="49.52" fill="var(--acc)" r="3.5">
 <title>3/16/2026: 266</title>
 </circle>
-<circle cx="312" cy="49.52" data-pi="20" fill="transparent" r="14" style="cursor:pointer">
+<circle cx="312" cy="49.52" data-pi="20" fill="transparent" r="14" style="cursor: pointer;">
 </circle>

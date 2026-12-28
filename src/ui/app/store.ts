@@ -35,6 +35,8 @@ export const ui = {
   editingRoutines: false,
   editingSet: null as string | null,
   pickMode: null as { i: number | null } | null,
+  /** Rank window in days (0 = all time); the strength-trend chart uses it too */
+  rankWindow: 180,
   /** unsaved set-table edits by "day|exercise" */
   pending: {} as Record<string, Pending>,
 };
