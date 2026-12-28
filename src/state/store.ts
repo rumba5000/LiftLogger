@@ -73,6 +73,61 @@ export function createStore(storage?: StorageLike | null, now: () => number = Da
       persist();
     },
 
+    /** Tag a day with a routine name ('' = none). */
+    setDayTag(d: string, rt: string) {
+      S.days[d].rt = rt;
+      store.pushDay(d);
+    },
+    setDayDuration(d: string, minutes: number) {
+      S.days[d].dur = minutes;
+      store.pushDay(d);
+    },
+    /** Empty note removes the field. */
+    setDayNote(d: string, note: string) {
+      if (note) S.days[d].note = note;
+      else delete S.days[d].note;
+      store.pushDay(d);
+    },
+
+    // ---------- preferences (local only, as legacy) ----------
+    setUnits(units: AppState['units']) {
+      S.units = units;
+      persist();
+    },
+    setPrevMode(mode: 'same' | 'any') {
+      S.prevMode = mode;
+      persist();
+    },
+    setBar(bar: number) {
+      S.pbar = bar;
+      persist();
+    },
+    toggleRankMachines() {
+      S.rkM = S.rkM === false;
+      persist();
+    },
+    toggleRankHeight() {
+      S.rkH = S.rkH === false;
+      persist();
+    },
+    /** Replace the dated status list and sync it. */
+    setStatusList(list: NonNullable<AppState['status']>) {
+      S.status = list;
+      persist();
+      store.saveStatus();
+    },
+    setUnitsFromBackup(units: AppState['units']) {
+      S.units = units;
+    },
+    setFeatures(features: Record<string, boolean>) {
+      S.feat = features;
+      store.saveFeatures();
+    },
+    setStatusFromBackup(status: NonNullable<AppState['status']>) {
+      S.status = status;
+      store.saveStatus();
+    },
+
     // ---------- singleton docs ----------
     saveRoutines(rs: Routine[]) {
       S.routines = rs;

@@ -1,4 +1,4 @@
-import { test, expect, load, state, lsGet, text, toast } from './helpers';
+import { test, expect, load, state, lsGet, text, toast, svg } from './helpers';
 import { TODAY, NOW_ISO, steady } from '../fixtures/generate';
 
 const NOW = new Date(NOW_ISO).getTime();
@@ -142,7 +142,10 @@ test.describe('plates and exercise pages', () => {
     await load(page, { state: 'steady' });
     await page.locator('#rchips [data-r="0"]').click();
     await page.locator('#rbody .exl[data-exname="Butterfly"]').click();
+    // the chart is drawn on the next animation frame
+    await expect(page.locator('#exc line').first()).toBeAttached();
     expect(await text(page, '#sheetIn')).toMatchSnapshot('expage-butterfly.txt');
+    expect(await svg(page, '#exc')).toMatchSnapshot('expage-chart.svg.txt');
     const first = page.locator('#sheetIn .hrow').first();
     const d = await first.getAttribute('data-day');
     await first.click();

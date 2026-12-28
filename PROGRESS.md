@@ -1,6 +1,6 @@
 # Refactor progress
 
-**Current phase:** 3 (store and persistence) is complete. Phase 4 (UI port) is next. The user said to continue through all phases without stopping.
+**Current phase:** 4 (UI port) is complete. Phase 5 (build + e2e on dist) is next. The user said to continue through all phases without stopping.
 
 ## Done
 - Toolchain: typescript, vite, vite-plugin-singlefile, vitest, @playwright/test, lit-html, eslint, prettier (allowed list only).
@@ -14,6 +14,12 @@
 - Card-level aggregates that legacy computes inline in render functions (movers, effort, dist, balance, duration, report, PR table) can't be called directly in legacy. They are pinned by Vitest snapshots here, and the rendered results are compared with legacy by the e2e text snapshots.
 
 - Phase 3: `src/state/store.ts` is the single owner of `liftlog.v1/.sess/.rest/.clip` and the cloud docs. Adapters: `persistence/local.ts`, `persistence/claudeDb.ts`, `platform/runtime.ts`, `platform/downloads.ts`. `schema.ts` holds SCHEMA_VERSION=1 and add-only migrations. `tests/unit/store.test.ts` checks a lossless round trip for legacy states (byte-identical apart from `schemaVersion`) and runs the same operations on legacy and the store, expecting identical db ops and localStorage. The conflict rule is documented in the README.
+
+- Phase 4: the UI is rebuilt with lit-html. `src/ui/tabs/{log,routine,progress,body,rank,settings}.ts` hold the tabs. `src/ui/components/{SetTable,Chart,Sheet,Toggle,BodyMap}.ts` hold the components. `theme.css` is the 9 legacy style blocks, unchanged and in order. `tabs/markup.ts` holds the static markup, copied verbatim by script. `paint()` renders fresh DOM each time, keeping legacy's innerHTML semantics. Events are delegated through the same data-* attributes.
+- Pixel parity: 19 screenshot tests (102 PNG pages) are pixel-identical (maxDiffPixels 0) between legacy and dist. Two renderer differences were found and resolved, both explained:
+  1. lit inserts comment markers and sets bound attributes after static ones. This is invisible, so the SVG snapshot helper now compares canonical markup (comments dropped, attributes sorted). The SVG baselines were re-recorded from legacy; the text and PNG baselines are unchanged.
+  2. Several adjacent text nodes are shaped differently from one node (sub-pixel glyph shifts, 3–56 px). Fixed in the source: every element whose text was a single node in legacy is rendered from one string expression.
+- One test race was found and fixed: the exercise-page chart draws on the next animation frame in both legacy and dist. The test now waits for it.
 
 ## How to run
 - `npx playwright test` runs legacy (default). `APP=dist npx playwright test` runs dist.

@@ -89,9 +89,23 @@ export async function toast(page: Page) {
   return (await t.innerText()).replace(/\s*Undo$/, '').trim();
 }
 
-/** innerHTML of an SVG with numbers rounded so tiny float noise can't flake. */
+/**
+ * Canonical SVG markup: comments dropped and attributes sorted, so DOM-equivalent output compares equal
+ * whatever renderer produced it (lit adds comment markers and sets bound attributes last). Numbers are
+ * rounded so tiny float noise can't flake.
+ */
 export async function svg(page: Page, sel: string) {
-  const h = await page.locator(sel).evaluate(e => e.innerHTML);
+  const h = await page.locator(sel).evaluate(root => {
+    const esc = (v: string, q = false) => v.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, q ? '&quot;' : '"');
+    const ser = (n: Node): string => {
+      if (n.nodeType === 3) return esc(n.textContent || '');
+      if (n.nodeType !== 1) return '';
+      const e = n as Element;
+      const attrs = [...e.attributes].map(a => `${a.name}="${esc(a.value, true)}"`).sort().join(' ');
+      return `<${e.tagName}${attrs ? ' ' + attrs : ''}>${[...e.childNodes].map(ser).join('')}</${e.tagName}>`;
+    };
+    return [...root.childNodes].map(ser).join('');
+  });
   return h.replace(/-?\d+\.\d{3,}/g, m => (+m).toFixed(2)).replace(/></g, '>\n<') + '\n';
 }
 
