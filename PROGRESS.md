@@ -3,7 +3,7 @@
 Spec: React + TS + Vite refactor of `legacy/index.html`, with a repository data layer ready for Supabase (no Supabase code), export/import, and a later design pass (Phase 7) from `design/`.
 Branch: `refactor/react`. It is cut from the lit-html branch's Phase 3 commit (`3012a3a`), so no lit UI files ever exist here, and the improved tests/configs were copied from `refactor/typescript`.
 
-**Current phase:** 4 (screens) is complete. Phase 5 (Supabase readiness docs) is next.
+**Current phase:** 5 (Supabase readiness) is complete. Phase 6 (build + hygiene) is next.
 
 ## Done
 
@@ -18,6 +18,7 @@ Branch: `refactor/react`. It is cut from the lit-html branch's Phase 3 commit (`
 - Phase 4 / Rank: hero, ladder, focus/expiring, ranked lifts, rank map, window/machine/height toggles, profile form, FFMI (chart in a Slot). The rank window moved into shared view state (`ui.rankWindow`), so Progress doesn't import Rank. Body/Rank e2e 7/7 on dist; 3 Rank screenshot tests pixel-identical.
 - Phase 4 / Settings: status, features, previous column, units, backup/restore, clear/demo, plus the new export/import card (`src/ui/settings/exportImport.tsx`) at the end of the section. Screenshot tests hide `#xcard` so every legacy pixel stays comparable, and the card has its own dist-only screenshot. `tests/e2e/exportImport.spec.ts` (dist only, 6 tests) covers export, validation, preview, merge, replace with confirm/cancel, the automatic export before writing, and the file picker. Markup generator moved into the repo: `src/ui/tools/generate-markup.py`.
 - Phase 4 totals: dist e2e 120/120 (113 characterization + 7 new); legacy 113/113 (7 new-feature tests skipped); unit 131/131.
+- Phase 5: `supabase/schema.sql` is a draft. It has the users, days, sets, routines, profile, profile_log, features and status tables; id/user_id/created_at/updated_at on every user table; tombstones; updated_at triggers; incremental-sync indexes; and RLS so every row is limited to auth.uid(). `docs/supabase-migration.md` covers the field mapping, the offline-first outbox, last-write-wins per set id, tombstones, and the remaining steps. No SDK installed, no code connects.
 
 ## Open issues / notes
 
