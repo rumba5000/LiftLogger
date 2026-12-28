@@ -10,7 +10,9 @@ export const FFMI_BANDS: Record<Sex, [number, string?][]> = {
 export const FFMI_COLORS = ['#8e8e93', '#30d158', '#0a84ff', '#bf5af2', '#ff9f0a', '#fa114f'];
 
 export function ffmiOf(bodyweight: number, bodyFatPct: number, heightCm: number, units: Units) {
-  const kg = toKg(bodyweight, units), m = heightCm / 100, lean = kg * (1 - bodyFatPct / 100);
+  const kg = toKg(bodyweight, units),
+    m = heightCm / 100,
+    lean = kg * (1 - bodyFatPct / 100);
   const raw = lean / (m * m);
   return { lean, raw, norm: raw + FFMI_HEIGHT_COEFFICIENT * (1.8 - m), fat: kg - lean };
 }
@@ -19,7 +21,8 @@ export function bandOf(value: number, sex: Sex) {
   const b = FFMI_BANDS[sex];
   let k = 0;
   for (let i = 0; i < 6; i++) if (value >= b[i][0]) k = i;
-  const lo = k ? b[k][0] : b[1][0] - 2, hi = b[k + 1][0];
+  const lo = k ? b[k][0] : b[1][0] - 2,
+    hi = b[k + 1][0];
   return { k, frac: Math.max(0, Math.min(1, (value - lo) / (hi - lo))) };
 }
 

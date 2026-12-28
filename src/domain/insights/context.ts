@@ -71,8 +71,10 @@ export function buildContext(state: AppState, now: number, dates: string[]): Ins
   const sessions = (n: string) => Object.values(byExercise[n]).sort((a, b) => (a.d < b.d ? -1 : 1));
   const trend = (list: ExerciseSession[]): Trend | null => {
     if (list.length < 3) return null;
-    const f = list.slice(0, 2), l = list.slice(-2);
-    const a = f.reduce((x, y) => x + y.top, 0) / f.length, b = l.reduce((x, y) => x + y.top, 0) / l.length;
+    const f = list.slice(0, 2),
+      l = list.slice(-2);
+    const a = f.reduce((x, y) => x + y.top, 0) / f.length,
+      b = l.reduce((x, y) => x + y.top, 0) / l.length;
     return { pct: a ? (b - a) / a : 0, weeks: daysBetween(list[0].d, list[list.length - 1].d) / 7, n: list.length };
   };
   // weekly fractional sets per muscle group (completed weeks only)
@@ -118,8 +120,23 @@ export function buildContext(state: AppState, now: number, dates: string[]): Ins
     }
   }
   return {
-    state, now, today, dates, ago, byExercise, sessions, trend, weekTotals, weeks, avgGroup,
-    last4: weeks.slice(-4), last3: weeks.slice(-3), prev3: weeks.slice(-6, -3), groupOf, recent, recentNames,
+    state,
+    now,
+    today,
+    dates,
+    ago,
+    byExercise,
+    sessions,
+    trend,
+    weekTotals,
+    weeks,
+    avgGroup,
+    last4: weeks.slice(-4),
+    last3: weeks.slice(-3),
+    prev3: weeks.slice(-6, -3),
+    groupOf,
+    recent,
+    recentNames,
     down: recentNames.filter(n => recent[n].pct <= STRENGTH_DOWN),
     up: recentNames.filter(n => recent[n].pct >= STRENGTH_UP),
     statusNow: statusAt(state.status, today),

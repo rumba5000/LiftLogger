@@ -12,15 +12,15 @@ export type { Insight, Tone } from './rules';
 export const MIN_SPAN_DAYS = 21;
 export const MIN_SESSIONS = 6;
 
-export type InsightsResult =
-  | { need: string; prog?: number; early?: string; list?: undefined }
-  | { list: Insight[]; need?: undefined };
+export type InsightsResult = { need: string; prog?: number; early?: string; list?: undefined } | { list: Insight[]; need?: undefined };
 
 /** Multi-week pattern insights, sorted by priority (stable). */
 export function insights(state: AppState, now: number): InsightsResult {
   const days = state.days;
   const today = todayOf(now);
-  const dates = Object.keys(days).filter(d => d <= today && days[d].sets.length).sort();
+  const dates = Object.keys(days)
+    .filter(d => d <= today && days[d].sets.length)
+    .sort();
   if (!dates.length) return { need: 'Log a few weeks of training and patterns will show up here.' };
   const span = daysBetween(dates[0], today);
   if (span < MIN_SPAN_DAYS || dates.length < MIN_SESSIONS) {

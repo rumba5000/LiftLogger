@@ -4,7 +4,14 @@ import { exerciseHistory } from './sets';
 import { STANDARD_BY_EXERCISE, thresholds, type LiftKind, type Standard } from './standards';
 import type { AppState, DatedSet } from './types';
 
-export const TIERS: [string, string][] = [['Beginner', '#8e8e93'], ['Novice', '#30d158'], ['Intermediate', '#0a84ff'], ['Advanced', '#bf5af2'], ['Elite', '#ff9f0a'], ['World Class', '#fa114f']];
+export const TIERS: [string, string][] = [
+  ['Beginner', '#8e8e93'],
+  ['Novice', '#30d158'],
+  ['Intermediate', '#0a84ff'],
+  ['Advanced', '#bf5af2'],
+  ['Elite', '#ff9f0a'],
+  ['World Class', '#fa114f'],
+];
 export const ROMAN = ['I', 'II', 'III'];
 /** 6 tiers × 3 levels */
 export const STEPS = 18;
@@ -27,11 +34,22 @@ export function confidenceOf(std: Standard, best: Pick<DatedSet, 'r' | 'rir'>): 
   let points = std.kind === 'm' ? 1.5 : std.kind === 'd' ? 2.5 : 3;
   const why: string[] = [];
   if (std.kind === 'm') why.push('machine (brand-dependent)');
-  if (std.source === 'e') { points -= 1; why.push('estimated standard'); } else why.push('checked standard');
+  if (std.source === 'e') {
+    points -= 1;
+    why.push('estimated standard');
+  } else why.push('checked standard');
   const toFailure = best.r + (best.rir != null ? Math.min(best.rir, RIR_CAP) : 0);
-  if (toFailure > 12) { points -= 1; why.push(`from a ${best.r}-rep set`); }
-  else if (toFailure > 8) { points -= 0.5; why.push(`from a ${best.r}-rep set`); }
-  if (best.rir == null && toFailure > 3) { points -= 0.25; why.push('no RIR'); }
+  if (toFailure > 12) {
+    points -= 1;
+    why.push(`from a ${best.r}-rep set`);
+  } else if (toFailure > 8) {
+    points -= 0.5;
+    why.push(`from a ${best.r}-rep set`);
+  }
+  if (best.rir == null && toFailure > 3) {
+    points -= 0.25;
+    why.push('no RIR');
+  }
   return { level: points >= 2.5 ? 'High' : points >= 1.5 ? 'Medium' : 'Low', why };
 }
 
@@ -71,8 +89,21 @@ export function rankData(state: AppState, windowDays: number, now: number): Rank
     let best: DatedSet | null = null;
     for (const x of h[name]) if (x.d >= cut && x.w > 0 && (!best || e1(x) > e1(best))) best = x;
     if (!best) continue;
-    const v = e1(best), bounds = thresholds(std, p, state.units, state.rkH !== false), score = scoreOf(v, bounds);
-    lifts.push({ name, e1rm: v, bounds, score, group: std.group, kind: std.kind, source: std.source, date: best.d, reps: best.r, confidence: confidenceOf(std, best) });
+    const v = e1(best),
+      bounds = thresholds(std, p, state.units, state.rkH !== false),
+      score = scoreOf(v, bounds);
+    lifts.push({
+      name,
+      e1rm: v,
+      bounds,
+      score,
+      group: std.group,
+      kind: std.kind,
+      source: std.source,
+      date: best.d,
+      reps: best.r,
+      confidence: confidenceOf(std, best),
+    });
   }
   const byGroup: Record<string, RankedLift> = {};
   for (const l of lifts) if (!byGroup[l.group] || l.score > byGroup[l.group].score) byGroup[l.group] = l;

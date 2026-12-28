@@ -8,7 +8,10 @@ import { exerciseHistory, workingSets } from './sets';
 import type { AppState, DatedSet, DayLog, Days, LoggedSet, Units } from './types';
 import { PUSH, PULL } from './insights/rules';
 
-export interface Point { x: number; y: number }
+export interface Point {
+  x: number;
+  y: number;
+}
 type ScoreFn = (s: LoggedSet) => number;
 const e1 = (s: Pick<LoggedSet, 'w' | 'r' | 'rir'>) => estimateOneRm(s.w, s.r, s.rir);
 
@@ -59,14 +62,23 @@ export function whyChange(p: LoggedSet | null, c: LoggedSet, score: ScoreFn, uni
   return s || 'Same top set';
 }
 
-export interface SessionRow { d: string; t: DatedSet; v: number; pr: boolean; delta: number | null; why: string; n: number }
+export interface SessionRow {
+  d: string;
+  t: DatedSet;
+  v: number;
+  pr: boolean;
+  delta: number | null;
+  why: string;
+  n: number;
+}
 
 /** One row per session of `name`: top set, its score, PR flag, change vs previous session. */
 export function sessionRows(history: Record<string, DatedSet[]>, name: string, cut: string, score: ScoreFn, units: Units): SessionRow[] {
   const sess: Record<string, DatedSet[]> = {};
   for (const s of history[name]) (sess[s.d] = sess[s.d] || []).push(s);
   const rows: SessionRow[] = [];
-  let prevTop: DatedSet | null = null, best = 0;
+  let prevTop: DatedSet | null = null,
+    best = 0;
   for (const d of Object.keys(sess).sort()) {
     const t = topSet(sess[d], score);
     const v = score(t);
@@ -80,11 +92,15 @@ export function sessionRows(history: Record<string, DatedSet[]>, name: string, c
 
 /** Start/now/change and least-squares weekly trend (% of start per week). */
 export function rowsSummary(rows: SessionRow[]) {
-  const a = rows[0], b = rows[rows.length - 1];
+  const a = rows[0],
+    b = rows[rows.length - 1];
   const change = b.v - a.v;
-  const xs = rows.map(r => (parseYmd(r.d).getTime() - parseYmd(a.d).getTime()) / 864e5 / 7), ys = rows.map(r => r.v);
-  const mx = xs.reduce((p, q) => p + q, 0) / xs.length, my = ys.reduce((p, q) => p + q, 0) / ys.length;
-  let num = 0, den = 0;
+  const xs = rows.map(r => (parseYmd(r.d).getTime() - parseYmd(a.d).getTime()) / 864e5 / 7),
+    ys = rows.map(r => r.v);
+  const mx = xs.reduce((p, q) => p + q, 0) / xs.length,
+    my = ys.reduce((p, q) => p + q, 0) / ys.length;
+  let num = 0,
+    den = 0;
   xs.forEach((x, i) => {
     num += (x - mx) * (ys[i] - my);
     den += (x - mx) ** 2;
@@ -122,7 +138,12 @@ export function exerciseProgress(history: Record<string, DatedSet[]>, name: stri
   const score: ScoreFn = s => (bodyweight ? s.r : e1(s));
   const best = inRange.map(d => pt(d, Math.max(...sess[d].map(score))));
   const top = inRange.map(d => pt(d, Math.max(...sess[d].map(s => s.w))));
-  const volume = inRange.map(d => pt(d, sess[d].reduce((a, s) => a + s.w * s.r, 0)));
+  const volume = inRange.map(d =>
+    pt(
+      d,
+      sess[d].reduce((a, s) => a + s.w * s.r, 0),
+    ),
+  );
   const rows = sessionRows(history, name, cut, score, units);
   const average = rows.map((r, i) => {
     const w = rows.slice(Math.max(0, i - 2), i + 1);
@@ -130,7 +151,20 @@ export function exerciseProgress(history: Record<string, DatedSet[]>, name: stri
   });
   const change = best.length > 1 ? best[best.length - 1].y - best[0].y : 0;
   const changePct = best.length > 1 ? (change / best[0].y) * 100 : 0;
-  return { bodyweight, score, inRange, best, top, volume, rows, average, allTimeBest: Math.max(...list.map(score)), heaviest: Math.max(...list.map(s => s.w)), change, changePct };
+  return {
+    bodyweight,
+    score,
+    inRange,
+    best,
+    top,
+    volume,
+    rows,
+    average,
+    allTimeBest: Math.max(...list.map(score)),
+    heaviest: Math.max(...list.map(s => s.w)),
+    change,
+    changePct,
+  };
 }
 
 /** Working sets per week (keys are week-start timestamps, sorted as strings like legacy). */
@@ -141,7 +175,9 @@ export function weeklySets(days: Days, cut: string): Point[] {
     const k = weekStart(d).getTime();
     wk[k] = (wk[k] || 0) + workingSets(days, d).length;
   }
-  return Object.keys(wk).sort().map(k => ({ x: +k, y: wk[k] }));
+  return Object.keys(wk)
+    .sort()
+    .map(k => ({ x: +k, y: wk[k] }));
 }
 
 /** Heaviest weight per rep count (1–12 reps). */
@@ -158,22 +194,37 @@ export const TYPICAL_REPS: Record<number, number> = { 95: 2, 90: 3, 85: 5, 80: 7
 export const trainingWeight = (best: number, pct: number) => Math.round((best * pct) / 100 / 2.5) * 2.5;
 
 // ---------- top movers ----------
-export interface Mover { n: string; ch: number; bn: number; bt: number }
+export interface Mover {
+  n: string;
+  ch: number;
+  bn: number;
+  bt: number;
+}
 /** Best e1RM in the last 4 weeks vs the 4 weeks before. */
 export function topMovers(days: Days, now: number): { all: Mover[]; up: Mover[]; down: Mover[] } {
   const h = exerciseHistory(days);
-  const a4 = toYmd(new Date(now - 27 * DAY_MS)), a8 = toYmd(new Date(now - 55 * DAY_MS));
+  const a4 = toYmd(new Date(now - 27 * DAY_MS)),
+    a8 = toYmd(new Date(now - 55 * DAY_MS));
   const out: Mover[] = [];
   for (const n in h) {
     const l = h[n];
     if (!Math.max(...l.map(s => s.w))) continue;
-    const cur = l.filter(s => s.d >= a4), then = l.filter(s => s.d >= a8 && s.d < a4);
+    const cur = l.filter(s => s.d >= a4),
+      then = l.filter(s => s.d >= a8 && s.d < a4);
     if (!cur.length || !then.length) continue;
-    const bn = Math.max(...cur.map(e1)), bt = Math.max(...then.map(e1));
+    const bn = Math.max(...cur.map(e1)),
+      bt = Math.max(...then.map(e1));
     out.push({ n, ch: bn / bt - 1, bn, bt });
   }
   out.sort((x, y) => y.ch - x.ch);
-  return { all: out, up: out.filter(x => x.ch > 0.005).slice(0, 3), down: out.filter(x => x.ch < -0.005).slice(-3).reverse() };
+  return {
+    all: out,
+    up: out.filter(x => x.ch > 0.005).slice(0, 3),
+    down: out
+      .filter(x => x.ch < -0.005)
+      .slice(-3)
+      .reverse(),
+  };
 }
 
 // ---------- effort mix ----------
@@ -197,8 +248,12 @@ export function effortWeeks(days: Days, cut: string, now: number): EffortWeek[] 
 // ---------- muscle distribution ----------
 export function muscleDistribution(days: Days, rangeDays: number, now: number) {
   const n = rangeDays || 28;
-  const t = todayOf(now), a = toYmd(new Date(now - (n - 1) * DAY_MS)), pa = toYmd(new Date(now - (2 * n - 1) * DAY_MS)), pb = toYmd(new Date(now - n * DAY_MS));
-  const cur = groupSets(days, a, t), then = groupSets(days, pa, pb);
+  const t = todayOf(now),
+    a = toYmd(new Date(now - (n - 1) * DAY_MS)),
+    pa = toYmd(new Date(now - (2 * n - 1) * DAY_MS)),
+    pb = toYmd(new Date(now - n * DAY_MS));
+  const cur = groupSets(days, a, t),
+    then = groupSets(days, pa, pb);
   const perWeek = 7 / n;
   const groups = MUSCLE_GROUPS.filter(g => cur[g] || then[g]).sort((x, y) => (cur[y] || 0) - (cur[x] || 0));
   const max = Math.max(1, ...groups.map(g => Math.max(cur[g] || 0, then[g] || 0) * perWeek));
@@ -208,7 +263,8 @@ export function muscleDistribution(days: Days, rangeDays: number, now: number) {
 // ---------- balance over time ----------
 export function balanceSeries(days: Days, cut: string, now: number) {
   const ks = weeksFrom(days, cut, now).slice(-16);
-  const pushPull: Point[] = [], quadsHams: Point[] = [];
+  const pushPull: Point[] = [],
+    quadsHams: Point[] = [];
   for (const k of ks) {
     const e = toYmd(new Date(parseYmd(k).getTime() + 6 * 864e5));
     const g = groupSets(days, k, e);
@@ -218,7 +274,12 @@ export function balanceSeries(days: Days, cut: string, now: number) {
     if ((g.quads || 0) + (g.hamstrings || 0) >= 2) quadsHams.push({ x, y: +((g.quads || 0) / Math.max(0.5, g.hamstrings || 0)).toFixed(2) });
   }
   const all = [...pushPull, ...quadsHams];
-  const even: Point[] = all.length ? [{ x: Math.min(...all.map(p => p.x)), y: 1 }, { x: Math.max(...all.map(p => p.x)), y: 1 }] : [];
+  const even: Point[] = all.length
+    ? [
+        { x: Math.min(...all.map(p => p.x)), y: 1 },
+        { x: Math.max(...all.map(p => p.x)), y: 1 },
+      ]
+    : [];
   return { pushPull, quadsHams, even };
 }
 
@@ -232,7 +293,8 @@ export function sessionDuration(day: DayLog): number | null {
   return m >= 8 && m <= 240 ? Math.round(m) : null;
 }
 export function durationSeries(days: Days, cut: string) {
-  const points: Point[] = [], density: number[] = [];
+  const points: Point[] = [],
+    density: number[] = [];
   for (const d of Object.keys(days).sort()) {
     if (d < cut) continue;
     const m = sessionDuration(days[d]);
@@ -260,35 +322,55 @@ export function periodReport(days: Days, mode: 'm' | 'y', offset: number, now: n
   const n = new Date(now);
   let a: string, b: string, pa: string, pb: string, label: string;
   if (mode === 'm') {
-    const s = new Date(n.getFullYear(), n.getMonth() - offset, 1), e = new Date(n.getFullYear(), n.getMonth() - offset + 1, 0);
-    const ps = new Date(n.getFullYear(), n.getMonth() - offset - 1, 1), pe = new Date(n.getFullYear(), n.getMonth() - offset, 0);
-    a = toYmd(s); b = toYmd(e); pa = toYmd(ps); pb = toYmd(pe);
+    const s = new Date(n.getFullYear(), n.getMonth() - offset, 1),
+      e = new Date(n.getFullYear(), n.getMonth() - offset + 1, 0);
+    const ps = new Date(n.getFullYear(), n.getMonth() - offset - 1, 1),
+      pe = new Date(n.getFullYear(), n.getMonth() - offset, 0);
+    a = toYmd(s);
+    b = toYmd(e);
+    pa = toYmd(ps);
+    pb = toYmd(pe);
     label = s.toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
   } else {
     const y = n.getFullYear() - offset;
-    a = y + '-01-01'; b = y + '-12-31'; pa = y - 1 + '-01-01'; pb = y - 1 + '-12-31';
+    a = y + '-01-01';
+    b = y + '-12-31';
+    pa = y - 1 + '-01-01';
+    pb = y - 1 + '-12-31';
     label = String(y);
   }
   const stat = (x: string, y: string) => {
     const ds = Object.keys(days).filter(d => d >= x && d <= y && workingSets(days, d).length);
-    let sets = 0, vol = 0;
-    for (const d of ds) for (const s of workingSets(days, d)) { sets++; vol += s.w * s.r; }
+    let sets = 0,
+      vol = 0;
+    for (const d of ds)
+      for (const s of workingSets(days, d)) {
+        sets++;
+        vol += s.w * s.r;
+      }
     return { n: ds.length, sets, vol };
   };
-  const cur = stat(a, b), prev = stat(pa, pb);
+  const cur = stat(a, b),
+    prev = stat(pa, pb);
   let prs = 0;
-  const gain: Record<string, number> = {}, best: Record<string, number> = {};
+  const gain: Record<string, number> = {},
+    best: Record<string, number> = {};
   for (const d of Object.keys(days).sort()) {
     if (d > b) break;
     for (const s of workingSets(days, d)) {
       const v = e1(s);
-      if (d >= a && best[s.ex] && v > best[s.ex] + 1e-9) { prs++; gain[s.ex] = (gain[s.ex] || 0) + (v - best[s.ex]); }
+      if (d >= a && best[s.ex] && v > best[s.ex] + 1e-9) {
+        prs++;
+        gain[s.ex] = (gain[s.ex] || 0) + (v - best[s.ex]);
+      }
       if (!best[s.ex] || v > best[s.ex]) best[s.ex] = v;
     }
   }
   const g = groupSets(days, a, b);
   const topMuscle = Object.entries(g).sort((x, y) => y[1] - x[1])[0] as [string, number] | undefined;
-  const topGains = Object.entries(gain).sort((x, y) => y[1] - x[1]).slice(0, 3);
+  const topGains = Object.entries(gain)
+    .sort((x, y) => y[1] - x[1])
+    .slice(0, 3);
   return { label, cur, prev, prs, topGains, topMuscle };
 }
 

@@ -40,7 +40,10 @@ export function muscleWeek(days: Days, m: string, offset: number, now: number) {
       const e = EXERCISE_BY_NAME[s.ex];
       if (!e) continue;
       const a = e.primary.includes(m) ? PRIMARY_CREDIT : e.secondary.includes(m) ? SECONDARY_CREDIT : 0;
-      if (a) { v += a; by[s.ex] = (by[s.ex] || 0) + a; }
+      if (a) {
+        v += a;
+        by[s.ex] = (by[s.ex] || 0) + a;
+      }
     }
   }
   return { v, by };
