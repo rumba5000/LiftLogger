@@ -1,0 +1,884 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`muscle mapping > full mapping is pinned (review diffs here when the mapping changes) 1`] = `
+"3/4 Sit-Up | abs | 
+Ab Crunch Machine | abs | 
+Ab Roller | abs | front delts
+Advanced Kettlebell Windmill | obliques | glutes,hamstrings,front delts
+Air Bike | abs | 
+Alternate Hammer Curl | biceps | forearms
+Alternate Heel Touchers | abs | 
+Alternate Incline Dumbbell Curl | biceps | forearms
+Alternate Leg Diagonal Bound | quads | abductors,adductors,calves,glutes,hamstrings
+Alternating Cable Shoulder Press | front delts | side delts,triceps
+Alternating Deltoid Raise | front delts | side delts
+Alternating Floor Press | chest | abs,front delts,triceps
+Alternating Hang Clean | hamstrings | biceps,calves,forearms,glutes,lower back,traps
+Alternating Kettlebell Press | front delts | side delts,triceps
+Alternating Kettlebell Row | upper back | biceps,lats,rear delts
+Alternating Renegade Row | upper back | abs,biceps,chest,lats,triceps,rear delts
+Anti-Gravity Press | front delts | side delts,upper back,traps,triceps
+Aqua Jogging | quads | hamstrings,calves
+Arnold Dumbbell Press | front delts | side delts,triceps
+Around The Worlds | chest | front delts
+Atlas Stone Trainer | lower back | biceps,forearms,glutes,hamstrings,quads
+Atlas Stones | lower back | abs,adductors,biceps,calves,forearms,glutes,hamstrings,upper back,quads,traps
+Axle Deadlift | lower back | forearms,glutes,hamstrings,upper back,quads,traps
+Back Flyes - With Bands | front delts | side delts,upper back,triceps
+Backward Drag | quads | calves,forearms,glutes,hamstrings,lower back
+Backward Medicine Ball Throw | front delts | side delts
+Balance Board | calves | hamstrings,quads
+Ball Leg Curl | hamstrings | calves,glutes
+Band Assisted Pull-Up | lats | abs,forearms,upper back,biceps
+Band Good Morning | hamstrings | glutes,lower back
+Band Good Morning (Pull Through) | hamstrings | glutes,lower back
+Band Hip Adductions | adductors | 
+Band Pull Apart | front delts | side delts,upper back,traps
+Band Skull Crusher | triceps | 
+Barbell Ab Rollout | abs | lower back,front delts
+Barbell Ab Rollout - On Knees | abs | lower back,front delts
+Barbell Bench Press - Medium Grip | chest | front delts,triceps
+Barbell Curl | biceps | forearms
+Barbell Curls Lying Against An Incline | biceps | 
+Barbell Deadlift | lower back | calves,forearms,glutes,hamstrings,lats,upper back,quads,traps
+Barbell Full Squat | quads | calves,glutes,hamstrings,lower back,adductors
+Barbell Glute Bridge | glutes | calves,hamstrings
+Barbell Guillotine Bench Press | chest | front delts,triceps
+Barbell Hack Squat | quads | calves,forearms,hamstrings,glutes,adductors
+Barbell Hip Thrust | glutes | calves,hamstrings
+Barbell Incline Bench Press - Medium Grip | chest | front delts,triceps
+Barbell Incline Shoulder Raise | front delts | side delts,chest
+Barbell Lunge | quads | calves,glutes,hamstrings,adductors
+Barbell Rear Delt Row | rear delts,upper back | biceps,lats
+Barbell Rollout from Bench | abs | glutes,hamstrings,lats,front delts
+Barbell Seated Calf Raise | calves | 
+Barbell Shoulder Press | front delts | side delts,chest,triceps
+Barbell Shrug | traps | 
+Barbell Shrug Behind The Back | traps | forearms,upper back
+Barbell Side Bend | obliques | lower back
+Barbell Side Split Squat | quads | calves,hamstrings,lower back,glutes,adductors
+Barbell Squat | quads | calves,glutes,hamstrings,lower back,adductors
+Barbell Squat To A Bench | quads | calves,glutes,hamstrings,lower back,adductors
+Barbell Step Ups | quads | calves,glutes,hamstrings,adductors
+Barbell Walking Lunge | quads | calves,glutes,hamstrings,adductors
+Battling Ropes | front delts | side delts,chest,forearms
+Bear Crawl Sled Drags | quads | calves,glutes,hamstrings
+Bench Dips | triceps | chest,front delts
+Bench Jump | quads | calves,glutes,hamstrings
+Bench Press - Powerlifting | triceps | chest,forearms,lats,front delts
+Bench Press - With Bands | chest | front delts,triceps
+Bench Press with Chains | triceps | chest,lats,front delts
+Bench Sprint | quads | calves,glutes,hamstrings
+Bent Over Barbell Row | upper back | biceps,lats,rear delts
+Bent Over Dumbbell Rear Delt Raise With Head On Bench | rear delts | 
+Bent Over Low-Pulley Side Lateral | rear delts | lower back,upper back,traps
+Bent Over One-Arm Long Bar Row | upper back | biceps,lats,lower back,traps,rear delts
+Bent Over Two-Arm Long Bar Row | upper back | biceps,lats,rear delts
+Bent Over Two-Dumbbell Row | upper back | biceps,lats,rear delts
+Bent Over Two-Dumbbell Row With Palms In | upper back | biceps,lats,rear delts
+Bent Press | abs | glutes,hamstrings,lower back,quads,front delts,triceps
+Bent-Arm Barbell Pullover | lats | chest,rear delts,triceps
+Bent-Arm Dumbbell Pullover | chest,lats | front delts,triceps
+Bent-Knee Hip Raise | abs | 
+Bicycling | quads | calves,glutes,hamstrings
+Bicycling, Stationary | quads | calves,glutes,hamstrings
+Board Press | triceps | chest,forearms,lats,front delts
+Body Tricep Press | triceps | 
+Body-Up | triceps | abs,forearms
+Bodyweight Flyes | chest | abs,front delts,triceps
+Bodyweight Mid Row | upper back | biceps,lats,rear delts
+Bodyweight Squat | quads | glutes,hamstrings,adductors
+Bodyweight Walking Lunge | quads | calves,glutes,hamstrings,adductors
+Bosu Ball Cable Crunch With Side Bends | obliques | 
+Bottoms Up | abs | 
+Bottoms-Up Clean From The Hang Position | forearms | biceps,front delts
+Box Jump (Multiple Response) | hamstrings | abductors,adductors,calves,glutes,quads
+Box Skip | hamstrings | abductors,adductors,calves,glutes,quads
+Box Squat | quads | adductors,calves,glutes,hamstrings,lower back
+Box Squat with Bands | quads | abductors,adductors,calves,glutes,hamstrings,lower back
+Box Squat with Chains | quads | abductors,adductors,calves,glutes,hamstrings,lower back
+Bradford/Rocky Presses | front delts | side delts,triceps
+Burpees | quads | chest,front delts,abs,hamstrings,calves
+Butt Lift (Bridge) | glutes | hamstrings
+Butt-Ups | abs | 
+Butterfly | chest | front delts
+Cable Chest Press | chest | front delts,triceps
+Cable Crossover | chest | front delts
+Cable Crunch | abs | 
+Cable Deadlifts | quads | forearms,glutes,hamstrings,lower back,traps
+Cable Hammer Curls - Rope Attachment | biceps | forearms
+Cable Hip Adduction | quads,adductors | 
+Cable Incline Pushdown | lats,triceps | 
+Cable Incline Triceps Extension | triceps | 
+Cable Internal Rotation | front delts | side delts
+Cable Iron Cross | chest | 
+Cable Judo Flip | abs | 
+Cable Lying Triceps Extension | triceps | 
+Cable One Arm Tricep Extension | triceps | 
+Cable Preacher Curl | biceps | forearms
+Cable Rear Delt Fly | rear delts | 
+Cable Reverse Crunch | abs | 
+Cable Rope Overhead Triceps Extension | triceps | 
+Cable Rope Rear-Delt Rows | front delts,upper back | side delts,biceps,lats,rear delts
+Cable Russian Twists | obliques | 
+Cable Seated Crunch | abs | 
+Cable Seated Lateral Raise | side delts | upper back,traps
+Cable Shoulder Press | front delts | side delts,triceps
+Cable Shrugs | traps | 
+Cable Wrist Curl | forearms | 
+Calf Press | calves | 
+Calf Press On The Leg Press Machine | calves,quads | glutes,adductors
+Calf Raise On A Dumbbell | calves | 
+Calf Raises - With Bands | calves | 
+Calf-Machine Shoulder Shrug | traps | 
+Car Deadlift | quads | forearms,glutes,hamstrings,lower back,traps
+Car Drivers | front delts | side delts,forearms
+Carioca Quick Step | adductors | abs,abductors,calves,glutes,hamstrings,quads
+Catch and Overhead Throw | lats | abs,chest,rear delts
+Chain Handle Extension | triceps | 
+Chain Press | chest | front delts,triceps
+Chair Squat | quads | calves,glutes,hamstrings,adductors
+Chest Push (multiple response) | chest | abs,front delts,triceps
+Chest Push (single response) | chest | abs,front delts,triceps
+Chest Push from 3 point stance | chest | abs,front delts,triceps
+Chest Push with Run Release | chest | abs,front delts,triceps
+Chin-Up | lats | biceps,forearms,upper back
+Circus Bell | front delts | side delts,forearms,glutes,hamstrings,lower back,traps,triceps
+Clean | hamstrings | calves,forearms,glutes,lower back,quads,front delts,traps
+Clean Deadlift | hamstrings | forearms,glutes,lower back,upper back,quads,traps
+Clean Pull | quads | forearms,glutes,hamstrings,lower back,traps
+Clean Shrug | traps | forearms,front delts
+Clean and Jerk | front delts | side delts,abs,glutes,hamstrings,lower back,quads,traps,triceps
+Clean and Press | front delts | side delts,abs,calves,glutes,hamstrings,lower back,upper back,quads,traps,triceps
+Clean from Blocks | quads | calves,glutes,hamstrings,front delts,traps
+Clock Push-Up | chest | front delts,triceps
+Close-Grip Barbell Bench Press | triceps | chest,front delts
+Close-Grip Dumbbell Press | triceps | chest,front delts
+Close-Grip EZ Bar Curl | biceps | forearms
+Close-Grip EZ-Bar Curl with Band | biceps | forearms
+Close-Grip EZ-Bar Press | triceps | chest,front delts
+Close-Grip Front Lat Pulldown | lats | biceps,upper back,rear delts
+Close-Grip Push-Up off of a Dumbbell | triceps | abs,chest,front delts
+Close-Grip Standing Barbell Curl | biceps | forearms
+Cocoons | abs | 
+Conan's Wheel | quads | abs,biceps,calves,forearms,lower back,front delts,traps
+Concentration Curls | biceps | forearms
+Cross Body Hammer Curl | biceps | forearms
+Cross Over - With Bands | chest | biceps,front delts
+Cross-Body Crunch | abs | 
+Crucifix | front delts | side delts,forearms
+Crunch - Hands Overhead | abs | 
+Crunch - Legs On Exercise Ball | abs | 
+Crunches | abs | 
+Cuban Press | front delts | side delts,traps
+Dead Bug | abs | 
+Deadlift with Bands | lower back | forearms,glutes,hamstrings,upper back,quads,traps
+Deadlift with Chains | lower back | forearms,glutes,hamstrings,upper back,quads,traps
+Decline Barbell Bench Press | chest | front delts,triceps
+Decline Close-Grip Bench To Skull Crusher | triceps | chest,front delts
+Decline Crunch | abs | 
+Decline Dumbbell Bench Press | chest | front delts,triceps
+Decline Dumbbell Flyes | chest | front delts
+Decline Dumbbell Triceps Extension | triceps | 
+Decline EZ Bar Triceps Extension | triceps | 
+Decline Oblique Crunch | obliques | 
+Decline Push-Up | chest | front delts,triceps
+Decline Reverse Crunch | abs | 
+Decline Smith Press | chest | front delts,triceps
+Deficit Deadlift | lower back | forearms,glutes,hamstrings,upper back,quads,traps
+Depth Jump Leap | quads | abductors,adductors,calves,glutes,hamstrings
+Dip Machine | triceps | chest,front delts
+Dips - Chest Version | chest | front delts,triceps
+Dips - Triceps Version | triceps | chest,front delts
+Donkey Calf Raises | calves | 
+Double Kettlebell Alternating Hang Clean | hamstrings | biceps,calves,forearms,glutes,lower back,quads,traps
+Double Kettlebell Jerk | front delts | side delts,calves,quads,triceps
+Double Kettlebell Push Press | front delts | side delts,calves,quads,triceps
+Double Kettlebell Snatch | front delts | side delts,glutes,hamstrings,quads
+Double Kettlebell Windmill | obliques | glutes,hamstrings,front delts,triceps
+Double Leg Butt Kick | quads | abductors,adductors,calves,glutes,hamstrings
+Downward Facing Balance | glutes | abs,hamstrings
+Drag Curl | biceps | forearms
+Drop Push | chest | front delts,triceps
+Dumbbell Alternate Bicep Curl | biceps | forearms
+Dumbbell Bench Press | chest | front delts,triceps
+Dumbbell Bench Press with Neutral Grip | chest | front delts,triceps
+Dumbbell Bicep Curl | biceps | forearms
+Dumbbell Clean | hamstrings | calves,forearms,glutes,lower back,quads,front delts,traps
+Dumbbell Floor Press | triceps | chest,front delts
+Dumbbell Flyes | chest | front delts
+Dumbbell Incline Row | upper back | biceps,forearms,lats,rear delts
+Dumbbell Incline Shoulder Raise | front delts | side delts,triceps
+Dumbbell Lunges | quads | calves,glutes,hamstrings,adductors
+Dumbbell Lying One-Arm Rear Lateral Raise | rear delts | upper back,traps
+Dumbbell Lying Pronation | forearms | 
+Dumbbell Lying Rear Lateral Raise | rear delts | traps
+Dumbbell Lying Supination | forearms | 
+Dumbbell One-Arm Shoulder Press | front delts | side delts,triceps
+Dumbbell One-Arm Triceps Extension | triceps | 
+Dumbbell One-Arm Upright Row | side delts | biceps,traps
+Dumbbell Prone Incline Curl | biceps | 
+Dumbbell Raise | front delts | side delts,biceps
+Dumbbell Rear Lunge | quads | calves,glutes,hamstrings,adductors
+Dumbbell Scaption | front delts | side delts,traps
+Dumbbell Seated Box Jump | quads | calves,glutes,hamstrings
+Dumbbell Seated One-Leg Calf Raise | calves | 
+Dumbbell Shoulder Press | front delts | side delts,triceps
+Dumbbell Shrug | traps | 
+Dumbbell Side Bend | obliques | 
+Dumbbell Squat | quads | calves,glutes,hamstrings,lower back,adductors
+Dumbbell Squat To A Bench | quads | calves,glutes,hamstrings,lower back,adductors
+Dumbbell Step Ups | quads | calves,glutes,hamstrings,adductors
+Dumbbell Tricep Extension -Pronated Grip | triceps | 
+EZ-Bar Curl | biceps | 
+EZ-Bar Skullcrusher | triceps | forearms
+Elbow to Knee | abs | 
+Elevated Back Lunge | quads | glutes,hamstrings,adductors
+Elevated Cable Rows | lats | upper back,traps,rear delts,biceps
+Elliptical Trainer | quads | calves,glutes,hamstrings
+Exercise Ball Crunch | abs | 
+Exercise Ball Pull-In | abs | 
+Extended Range One-Arm Kettlebell Floor Press | chest | front delts,triceps
+External Rotation | front delts | side delts
+External Rotation with Band | front delts | side delts
+External Rotation with Cable | front delts | side delts
+Face Pull | rear delts | upper back
+Fan Bike | quads | hamstrings,calves,front delts,chest
+Farmer's Walk | forearms | abs,glutes,hamstrings,lower back,quads,traps
+Fast Skipping | quads | abductors,adductors,calves,glutes,hamstrings
+Finger Curls | forearms,biceps | 
+Flat Bench Cable Flyes | chest | front delts,triceps
+Flat Bench Leg Pull-In | abs | 
+Flat Bench Lying Leg Raise | abs | 
+Flexor Incline Dumbbell Curls | biceps | 
+Floor Glute-Ham Raise | hamstrings | calves,glutes
+Floor Press | triceps | chest,front delts
+Floor Press with Chains | triceps | chest,front delts
+Flutter Kicks | glutes | hamstrings
+Forward Drag with Press | chest | calves,glutes,hamstrings,quads,front delts,triceps
+Frankenstein Squat | quads | abs,calves,glutes,hamstrings,adductors
+Freehand Jump Squat | quads | calves,glutes,hamstrings
+Frog Sit-Ups | abs | 
+Front Barbell Squat | quads | calves,glutes,hamstrings,adductors
+Front Barbell Squat To A Bench | quads | calves,glutes,hamstrings,adductors
+Front Box Jump | hamstrings | abductors,adductors,calves,glutes,quads
+Front Cable Raise | front delts | 
+Front Cone Hops (or hurdle hops) | quads | abductors,adductors,calves,glutes,hamstrings
+Front Dumbbell Raise | front delts | 
+Front Incline Dumbbell Raise | front delts | 
+Front Plate Raise | front delts | 
+Front Raise And Pullover | chest,lats | front delts,triceps
+Front Squat (Clean Grip) | quads | abs,glutes,hamstrings,adductors
+Front Squats With Two Kettlebells | quads | calves,glutes,adductors
+Front Two-Dumbbell Raise | front delts | 
+Full Range-Of-Motion Lat Pulldown | lats | biceps,upper back,rear delts
+Gironda Sternum Chins | lats | biceps,upper back
+Glute Ham Raise | hamstrings | calves,glutes
+Glute Kickback | glutes,triceps | hamstrings
+Goblet Squat | quads | calves,glutes,hamstrings,front delts,adductors
+Good Morning | hamstrings | abs,glutes,lower back
+Good Morning off Pins | hamstrings | abs,glutes,lower back
+Gorilla Chin/Crunch | abs | biceps,lats
+Hack Squat | quads | calves,glutes,hamstrings,adductors
+Hammer Curls | biceps | forearms
+Hammer Grip Incline DB Bench Press | chest | front delts,triceps
+Handstand Push-Ups | front delts | side delts,triceps
+Hang Clean | quads | calves,forearms,glutes,hamstrings,lower back,front delts,traps
+Hang Clean - Below the Knees | quads | calves,forearms,glutes,hamstrings,lower back,front delts,traps
+Hang Snatch | hamstrings | abs,calves,forearms,glutes,lower back,quads,front delts,traps
+Hang Snatch - Below Knees | hamstrings | abs,calves,forearms,glutes,lower back,quads,front delts,traps
+Hanging Bar Good Morning | hamstrings | abs,glutes,lower back
+Hanging Leg Raise | abs | 
+Hanging Pike | abs | 
+Heaving Snatch Balance | quads | abs,forearms,glutes,hamstrings,front delts,triceps
+Heavy Bag Thrust | chest | abs,front delts,triceps
+High Cable Curls | biceps | 
+Hip Extension with Bands | glutes | hamstrings
+Hip Flexion with Band | quads | 
+Hip Lift with Band | glutes | calves,hamstrings
+Hurdle Hops | hamstrings | abductors,adductors,calves,glutes
+Hyperextensions (Back Extensions) | lower back | glutes,hamstrings
+Hyperextensions With No Hyperextension Bench | lower back | glutes,hamstrings
+Incline Barbell Triceps Extension | triceps | forearms
+Incline Bench Pull | upper back | lats,rear delts
+Incline Cable Chest Press | chest | front delts,triceps
+Incline Cable Flye | chest | front delts
+Incline Dumbbell Bench With Palms Facing In | chest | front delts,triceps
+Incline Dumbbell Curl | biceps | 
+Incline Dumbbell Flyes | chest | front delts
+Incline Dumbbell Flyes - With A Twist | chest | front delts
+Incline Dumbbell Press | chest | front delts,triceps
+Incline Hammer Curls | biceps | forearms
+Incline Inner Biceps Curl | biceps | 
+Incline Push-Up | chest | front delts,triceps
+Incline Push-Up Close-Grip | triceps | chest,front delts
+Incline Push-Up Depth Jump | chest | front delts,triceps
+Incline Push-Up Medium | chest | abs,front delts,triceps
+Incline Push-Up Reverse Grip | chest | abs,front delts,triceps
+Incline Push-Up Wide | chest | abs,front delts,triceps
+Internal Rotation with Band | front delts | side delts
+Inverted Row | upper back | lats,rear delts,biceps
+Inverted Row with Straps | upper back | biceps,lats,rear delts
+Iron Cross | side delts | chest,glutes,hamstrings,lower back,quads,traps
+Isometric Chest Squeezes | chest | front delts,triceps
+Isometric Neck Exercise - Front And Back | neck | 
+Isometric Neck Exercise - Sides | neck | 
+Isometric Wipers | chest | abs,front delts,triceps
+JM Press | triceps | chest,front delts
+Jackknife Sit-Up | abs | 
+Janda Sit-Up | abs | 
+Jefferson Squats | quads | calves,glutes,hamstrings,lower back,traps,adductors
+Jerk Balance | front delts | side delts,glutes,hamstrings,quads,triceps
+Jerk Dip Squat | quads | abs,calves,glutes,adductors
+Jogging, Treadmill | quads | glutes,hamstrings
+Jumping Jacks | quads | calves,front delts
+Keg Load | lower back | abs,biceps,calves,forearms,glutes,hamstrings,upper back,quads,front delts,traps
+Kettlebell Arnold Press | front delts | side delts,triceps
+Kettlebell Dead Clean | hamstrings | calves,glutes,lower back,quads,traps
+Kettlebell Figure 8 | abs | hamstrings,front delts
+Kettlebell Halo | front delts | side delts,traps,upper back,abs,triceps
+Kettlebell Halo with Overhead Extension | front delts,triceps | side delts,traps,upper back,abs
+Kettlebell Hang Clean | hamstrings | calves,glutes,lower back,front delts,traps
+Kettlebell One-Legged Deadlift | hamstrings | glutes,lower back,traps,forearms,quads
+Kettlebell Overhead Triceps Extension | triceps | front delts,abs
+Kettlebell Pass Between The Legs | abs | glutes,hamstrings,front delts
+Kettlebell Pirate Ships | front delts | side delts,abs
+Kettlebell Pistol Squat | quads | calves,glutes,hamstrings,front delts,adductors
+Kettlebell Seated Press | front delts | side delts,triceps
+Kettlebell Seesaw Press | front delts | side delts,triceps
+Kettlebell Sumo High Pull | traps | adductors,glutes,hamstrings,quads,front delts
+Kettlebell Thruster | front delts | side delts,quads,triceps
+Kettlebell Turkish Get-Up (Lunge style) | front delts,quads | side delts,abs,hamstrings,triceps,glutes,adductors
+Kettlebell Turkish Get-Up (Squat style) | front delts,quads | side delts,abs,calves,hamstrings,triceps,glutes,adductors
+Kettlebell Windmill | obliques | glutes,hamstrings,front delts,triceps
+Kickboard Swimming | quads | calves,glutes
+Kipping Muscle Up | lats | abs,biceps,forearms,upper back,rear delts,traps,triceps
+Knee Tuck Jump | hamstrings | abductors,adductors,calves,glutes,quads
+Knee/Hip Raise On Parallel Bars | abs | 
+Kneeling Arm Drill | front delts | side delts,abs
+Kneeling Cable Crunch With Alternating Oblique Twists | obliques | 
+Kneeling Cable Triceps Extension | triceps | 
+Kneeling High Pulley Row | lats | biceps,upper back,rear delts
+Kneeling Jump Squat | glutes | calves,hamstrings,quads
+Kneeling Single-Arm High Pulley Row | lats | biceps,upper back,rear delts
+Kneeling Squat | glutes,quads | abs,hamstrings,lower back,adductors
+Landmine 180's | obliques | glutes,lower back,front delts
+Landmine Linear Jammer | front delts | side delts,abs,calves,chest,hamstrings,quads,triceps
+Lateral Bound | adductors | abductors,calves,glutes,hamstrings,quads
+Lateral Box Jump | adductors | abductors,calves,glutes,hamstrings,quads
+Lateral Cone Hops | adductors | abductors,calves,glutes,hamstrings,quads
+Lateral Raise - With Bands | side delts | traps
+Leg Extensions | quads | 
+Leg Lift | glutes | hamstrings
+Leg Press | quads | calves,glutes,hamstrings,adductors
+Leg Pull-In | abs | 
+Leg-Over Floor Press | chest | front delts,triceps
+Leverage Chest Press | chest | front delts,triceps
+Leverage Deadlift | quads | glutes,hamstrings,traps,forearms
+Leverage Decline Chest Press | chest | front delts,triceps
+Leverage High Row | upper back | lats,rear delts,biceps
+Leverage Incline Chest Press | chest | front delts,triceps
+Leverage Iso Row | lats | biceps,upper back,rear delts
+Leverage Shoulder Press | front delts | side delts,triceps
+Leverage Shrug | traps | forearms
+Linear 3-Part Start Technique | hamstrings | calves,quads
+Linear Acceleration Wall Drill | hamstrings | calves,glutes,quads
+Linear Depth Jump | quads | calves,glutes,hamstrings
+Log Lift | front delts | side delts,abs,chest,glutes,hamstrings,lower back,upper back,quads,traps,triceps
+London Bridges | lats | biceps,forearms,upper back
+Low Cable Crossover | chest | front delts
+Low Cable Triceps Extension | triceps | 
+Low Pulley Row To Neck | front delts,upper back | side delts,biceps,traps,lats,rear delts
+Lunge Pass Through | hamstrings,quads | calves,glutes,adductors
+Lunge Sprint | quads | calves,glutes,hamstrings,adductors
+Lying Cable Curl | biceps | 
+Lying Cambered Barbell Row | upper back | biceps,lats,traps,rear delts
+Lying Close-Grip Bar Curl On High Pulley | biceps | 
+Lying Close-Grip Barbell Triceps Extension Behind The Head | triceps | 
+Lying Close-Grip Barbell Triceps Press To Chin | triceps | 
+Lying Dumbbell Tricep Extension | triceps | chest,front delts
+Lying Face Down Plate Neck Resistance | neck | 
+Lying Face Up Plate Neck Resistance | neck | 
+Lying High Bench Barbell Curl | biceps | 
+Lying Leg Curls | hamstrings | 
+Lying Machine Squat | quads | calves,glutes,hamstrings,adductors
+Lying One-Arm Lateral Raise | side delts | traps
+Lying Rear Delt Raise | rear delts | 
+Lying Supine Dumbbell Curl | biceps | 
+Lying T-Bar Row | upper back | biceps,lats,rear delts
+Lying Triceps Press | triceps | 
+Machine Bench Press | chest | front delts,triceps
+Machine Bicep Curl | biceps | 
+Machine Preacher Curls | biceps | 
+Machine Shoulder (Military) Press | front delts | side delts,triceps
+Machine Triceps Extension | triceps | 
+Medicine Ball Chest Pass | chest | front delts,triceps
+Medicine Ball Full Twist | obliques | front delts
+Medicine Ball Scoop Throw | front delts | side delts,abs,hamstrings,quads
+Middle Back Shrug | upper back,traps | 
+Mixed Grip Chin | upper back | biceps,lats
+Monster Walk | abductors | 
+Mountain Climbers | quads | chest,hamstrings,front delts
+Moving Claw Series | hamstrings | calves,quads
+Muscle Snatch | hamstrings | glutes,lower back,quads,front delts,triceps
+Muscle Up | lats | abs,biceps,forearms,upper back,rear delts,traps,triceps
+Narrow Stance Hack Squats | quads | calves,glutes,hamstrings,adductors
+Narrow Stance Leg Press | quads | calves,glutes,hamstrings,adductors
+Narrow Stance Squats | quads | calves,glutes,hamstrings,lower back,adductors
+Natural Glute Ham Raise | hamstrings | calves,glutes,lower back
+Neck Press | chest | front delts,triceps
+Oblique Crunches | obliques | 
+Oblique Crunches - On The Floor | obliques | 
+Olympic Squat | quads | calves,glutes,hamstrings,adductors
+One Arm Chin-Up | upper back,lats | biceps,forearms
+One Arm Dumbbell Bench Press | chest | front delts,triceps
+One Arm Dumbbell Preacher Curl | biceps | 
+One Arm Floor Press | triceps | chest,front delts
+One Arm Lat Pulldown | lats | biceps,upper back
+One Arm Pronated Dumbbell Triceps Extension | triceps | 
+One Arm Supinated Dumbbell Triceps Extension | triceps | 
+One Leg Barbell Squat | quads | calves,glutes,hamstrings,adductors
+One-Arm Dumbbell Row | upper back | biceps,lats,rear delts
+One-Arm Flat Bench Dumbbell Flye | chest | front delts,triceps
+One-Arm High-Pulley Cable Side Bends | obliques | 
+One-Arm Incline Lateral Raise | side delts | traps
+One-Arm Kettlebell Clean | hamstrings | glutes,lower back,front delts,traps
+One-Arm Kettlebell Clean and Jerk | front delts | side delts
+One-Arm Kettlebell Floor Press | chest | triceps,front delts
+One-Arm Kettlebell Jerk | front delts | side delts,calves,quads,triceps
+One-Arm Kettlebell Military Press To The Side | front delts | side delts,triceps
+One-Arm Kettlebell Para Press | front delts | side delts,triceps
+One-Arm Kettlebell Push Press | front delts | side delts,calves,quads,triceps
+One-Arm Kettlebell Row | upper back | biceps,lats,rear delts
+One-Arm Kettlebell Snatch | front delts | side delts,calves,glutes,hamstrings,lower back,traps,triceps
+One-Arm Kettlebell Split Jerk | front delts | side delts,glutes,hamstrings,quads,triceps
+One-Arm Kettlebell Split Snatch | front delts | side delts,hamstrings,quads
+One-Arm Kettlebell Swings | hamstrings | calves,glutes,lower back,front delts
+One-Arm Long Bar Row | upper back | biceps,lats,rear delts
+One-Arm Medicine Ball Slam | abs | lats,front delts
+One-Arm Open Palm Kettlebell Clean | hamstrings | forearms,glutes,lower back,quads,front delts
+One-Arm Overhead Kettlebell Squats | quads | calves,glutes,hamstrings,front delts,adductors
+One-Arm Side Deadlift | quads | abs,calves,glutes,hamstrings,lower back,traps,forearms
+One-Arm Side Laterals | side delts | traps
+One-Legged Cable Kickback | glutes,triceps | hamstrings
+Open Palm Kettlebell Clean | hamstrings | glutes,lower back,quads,front delts
+Otis-Up | abs | chest,front delts,triceps
+Overhead Cable Curl | biceps | 
+Overhead Slam | lats | 
+Overhead Squat | quads | abs,calves,glutes,hamstrings,lower back,front delts,triceps,adductors
+Pallof Press | obliques | chest,front delts,triceps
+Pallof Press With Rotation | obliques | chest,front delts,triceps
+Palms-Down Dumbbell Wrist Curl Over A Bench | forearms | 
+Palms-Down Wrist Curl Over A Bench | forearms | 
+Palms-Up Barbell Wrist Curl Over A Bench | forearms | 
+Palms-Up Dumbbell Wrist Curl Over A Bench | forearms | 
+Parallel Bar Dip | triceps | chest,front delts
+Physioball Hip Bridge | glutes | hamstrings
+Pin Presses | triceps | chest,forearms,lats,upper back,front delts
+Plank | abs | obliques
+Plate Pinch | forearms | 
+Plate Twist | obliques | 
+Platform Hamstring Slides | hamstrings | glutes
+Plie Dumbbell Squat | quads | abs,calves,glutes,hamstrings,adductors
+Plyo Kettlebell Pushups | chest | front delts,triceps
+Plyo Push-up | chest | front delts,triceps
+Power Clean | hamstrings | calves,forearms,glutes,lower back,upper back,quads,front delts,traps,triceps
+Power Clean from Blocks | hamstrings | quads
+Power Jerk | quads | abs,calves,glutes,hamstrings,front delts,triceps
+Power Partials | front delts | side delts
+Power Snatch | hamstrings | calves,glutes,lower back,quads,front delts,traps,triceps
+Power Snatch from Blocks | quads | calves,forearms,glutes,hamstrings,lower back,front delts,traps,triceps
+Power Stairs | hamstrings | adductors,calves,glutes,lower back,quads,front delts,traps
+Preacher Curl | biceps | 
+Preacher Hammer Dumbbell Curl | biceps | forearms
+Press Sit-Up | abs | chest,front delts,triceps
+Prone Manual Hamstring | hamstrings | 
+Prowler Sprint | hamstrings,upper back | calves,chest,glutes,quads,rear delts,lats,biceps
+Pull Through | glutes | hamstrings,lower back
+Pullups | lats | biceps,upper back
+Push Press | front delts | side delts,quads,triceps
+Push Press - Behind the Neck | front delts | side delts,calves,quads,triceps
+Push Up to Side Plank | chest | obliques,front delts,triceps
+Push-Up Wide | chest | abs,front delts,triceps
+Push-Ups - Close Triceps Position | triceps | chest,front delts
+Push-Ups With Feet Elevated | chest | front delts,triceps
+Push-Ups With Feet On An Exercise Ball | chest | front delts,triceps
+Pushups | chest | front delts,triceps
+Pushups (Close and Wide Hand Positions) | chest | front delts,triceps
+Quick Leap | quads | calves,hamstrings
+Rack Delivery | front delts | side delts,forearms,traps
+Rack Pull with Bands | lower back | forearms,glutes,hamstrings,quads,traps
+Rack Pulls | lower back | forearms,glutes,hamstrings,traps
+Recumbent Bike | quads | calves,glutes,hamstrings
+Return Push from Stance | front delts | side delts,chest,triceps
+Reverse Band Bench Press | triceps | chest,forearms,lats,upper back,front delts
+Reverse Band Box Squat | quads | abductors,adductors,calves,forearms,glutes,hamstrings,lower back
+Reverse Band Deadlift | lower back | abductors,adductors,calves,glutes,hamstrings,quads,traps,forearms
+Reverse Band Power Squat | quads | adductors,calves,glutes,hamstrings,lower back
+Reverse Band Sumo Deadlift | hamstrings | abductors,adductors,calves,forearms,glutes,lower back,quads,traps
+Reverse Barbell Curl | biceps | forearms
+Reverse Barbell Preacher Curls | biceps | forearms
+Reverse Cable Curl | biceps | forearms
+Reverse Crunch | abs | 
+Reverse Flyes | rear delts | 
+Reverse Flyes With External Rotation | rear delts | 
+Reverse Grip Bent-Over Rows | upper back | biceps,lats,rear delts
+Reverse Grip Triceps Pushdown | triceps | 
+Reverse Hyperextension | hamstrings | calves,glutes
+Reverse Machine Flyes | front delts | side delts
+Reverse Plate Curls | biceps | forearms
+Reverse Triceps Bench Press | triceps | chest,front delts
+Rickshaw Carry | forearms | abs,calves,glutes,hamstrings,lower back,quads,traps
+Rickshaw Deadlift | quads | forearms,glutes,hamstrings,lower back,traps
+Ring Dips | triceps | chest,front delts
+Rocket Jump | quads | calves,hamstrings
+Rocking Standing Calf Raise | calves | 
+Rocky Pull-Ups/Pulldowns | lats | biceps,upper back,rear delts
+Romanian Deadlift | hamstrings | calves,glutes,lower back
+Romanian Deadlift from Deficit | hamstrings | forearms,glutes,lower back,traps
+Rope Climb | lats | biceps,forearms,upper back,rear delts
+Rope Crunch | abs | 
+Rope Jumping | quads | calves,hamstrings
+Rope Straight-Arm Pulldown | lats | biceps,upper back
+Rowing, On Water | lats | rear delts,biceps,abs,upper back
+Rowing, Stationary | quads,upper back | biceps,calves,glutes,hamstrings,lower back,lats,rear delts
+Running, Treadmill | quads | calves,glutes,hamstrings
+Russian Twist | obliques | lower back
+Sandbag Load | quads | abs,biceps,calves,forearms,glutes,hamstrings,lower back,upper back,front delts,traps
+Scapular Pull-Up | traps,lats | upper back,biceps
+Scissors Jump | quads | glutes,hamstrings
+Seated Band Hamstring Curl | hamstrings | 
+Seated Barbell Military Press | front delts | side delts,triceps
+Seated Barbell Twist | obliques | 
+Seated Bent-Over One-Arm Dumbbell Triceps Extension | triceps | 
+Seated Bent-Over Rear Delt Raise | rear delts | 
+Seated Bent-Over Two-Arm Dumbbell Triceps Extension | triceps | 
+Seated Cable Rows | upper back | biceps,lats,rear delts
+Seated Cable Shoulder Press | front delts | side delts,triceps
+Seated Calf Raise | calves | 
+Seated Close-Grip Concentration Barbell Curl | biceps | 
+Seated Dumbbell Curl | biceps | 
+Seated Dumbbell Inner Biceps Curl | biceps | 
+Seated Dumbbell Palms-Down Wrist Curl | forearms | 
+Seated Dumbbell Palms-Up Wrist Curl | forearms | 
+Seated Dumbbell Press | front delts | side delts,triceps
+Seated Flat Bench Leg Pull-In | abs | 
+Seated Good Mornings | lower back,hamstrings | glutes
+Seated Head Harness Neck Resistance | neck | 
+Seated Leg Curl | hamstrings | 
+Seated Leg Tucks | abs | 
+Seated One-Arm Dumbbell Palms-Down Wrist Curl | forearms | 
+Seated One-Arm Dumbbell Palms-Up Wrist Curl | forearms | 
+Seated One-arm Cable Pulley Rows | upper back | biceps,lats,traps,rear delts
+Seated Palm-Up Barbell Wrist Curl | forearms | 
+Seated Palms-Down Barbell Wrist Curl | forearms | 
+Seated Side Lateral Raise | side delts | traps
+Seated Triceps Press | triceps | 
+Seated Two-Arm Palms-Up Low-Pulley Wrist Curl | forearms | 
+See-Saw Press (Alternating Side Press) | front delts | side delts,abs,triceps
+Shadow Boxing | front delts | side delts,triceps,abs,calves
+Shotgun Row | lats | biceps,upper back,rear delts
+Shoulder Press - With Bands | front delts | side delts,triceps
+Side Bridge | abs | front delts
+Side Hop-Sprint | quads | abductors,adductors,calves,hamstrings
+Side Jackknife | obliques | 
+Side Lateral Raise | side delts | traps
+Side Laterals to Front Raise | front delts | traps
+Side Standing Long Jump | quads | calves,glutes,hamstrings
+Side To Side Chins | lats | biceps,forearms,upper back,rear delts
+Side to Side Box Shuffle | quads | abductors,adductors,calves,hamstrings
+Single Dumbbell Raise | front delts | side delts,forearms,traps
+Single Leg Butt Kick | quads | calves,hamstrings
+Single Leg Glute Bridge | glutes | hamstrings
+Single Leg Push-off | quads | calves,hamstrings
+Single-Arm Cable Crossover | chest | front delts
+Single-Arm Linear Jammer | front delts | side delts,chest,triceps
+Single-Arm Push-Up | chest | front delts,triceps
+Single-Cone Sprint Drill | quads | calves,glutes,hamstrings
+Single-Leg High Box Squat | quads | glutes,hamstrings,adductors
+Single-Leg Hop Progression | quads | abductors,adductors,calves,hamstrings
+Single-Leg Lateral Hop | quads | abductors,adductors,calves,hamstrings
+Single-Leg Leg Extension | quads | 
+Single-Leg Stride Jump | quads | abductors,adductors,calves,hamstrings
+Sit-Up | abs | 
+Skating | quads | abductors,adductors,calves,glutes,hamstrings
+Sled Drag - Harness | quads | calves,glutes,hamstrings
+Sled Overhead Backward Walk | front delts | side delts,calves,upper back,quads
+Sled Overhead Triceps Extension | triceps | 
+Sled Push | quads | calves,chest,glutes,hamstrings,triceps
+Sled Reverse Flye | rear delts | 
+Sled Row | upper back | biceps,lats,rear delts
+Sledgehammer Swings | abs | calves,forearms,lats,upper back,front delts
+Smith Incline Shoulder Raise | front delts | side delts,chest
+Smith Machine Behind the Back Shrug | traps | rear delts
+Smith Machine Bench Press | chest | front delts,triceps
+Smith Machine Bent Over Row | upper back | biceps,lats,rear delts
+Smith Machine Calf Raise | calves | 
+Smith Machine Close-Grip Bench Press | triceps | chest,front delts
+Smith Machine Decline Press | chest | front delts,triceps
+Smith Machine Hang Power Clean | hamstrings | glutes,lower back,quads,rear delts,traps
+Smith Machine Hip Raise | abs | 
+Smith Machine Incline Bench Press | chest | front delts,triceps
+Smith Machine Leg Press | quads | calves,glutes,hamstrings,adductors
+Smith Machine One-Arm Upright Row | side delts | biceps,traps
+Smith Machine Overhead Shoulder Press | front delts | side delts,triceps
+Smith Machine Pistol Squat | quads | calves,glutes,hamstrings,adductors
+Smith Machine Reverse Calf Raises | calves | 
+Smith Machine Squat | quads | calves,glutes,hamstrings,lower back,adductors
+Smith Machine Stiff-Legged Deadlift | hamstrings | glutes,lower back
+Smith Machine Upright Row | traps | biceps,upper back,rear delts
+Smith Single-Leg Split Squat | quads | calves,glutes,hamstrings,adductors
+Snatch | quads | biceps,glutes,hamstrings,lower back,front delts,traps,triceps
+Snatch Balance | quads | calves,glutes,hamstrings,front delts,triceps
+Snatch Deadlift | hamstrings | forearms,glutes,lower back,quads,traps
+Snatch Pull | hamstrings | calves,glutes,lower back,quads,traps
+Snatch Shrug | traps | forearms,front delts
+Snatch from Blocks | quads | calves,forearms,glutes,hamstrings,lower back,front delts,traps,triceps
+Speed Band Overhead Triceps | triceps | 
+Speed Box Squat | quads | calves,glutes,hamstrings,adductors
+Speed Squats | quads | calves,glutes,hamstrings,lower back,adductors
+Spell Caster | abs | glutes,front delts
+Spider Crawl | abs | chest,front delts,triceps
+Spider Curl | biceps | 
+Split Clean | quads | calves,forearms,glutes,hamstrings,lower back,front delts,traps
+Split Jerk | quads | glutes,hamstrings,front delts,triceps
+Split Jump | quads | calves,glutes,hamstrings
+Split Snatch | hamstrings | calves,forearms,glutes,lower back,quads,front delts,traps,triceps
+Split Squat with Dumbbells | quads | glutes,hamstrings,adductors
+Squat Jerk | quads | calves,glutes,hamstrings,front delts,triceps,adductors
+Squat with Bands | quads | adductors,calves,glutes,hamstrings,lower back
+Squat with Chains | quads | adductors,calves,glutes,hamstrings,lower back
+Squat with Plate Movers | quads | abductors,adductors,calves,glutes,hamstrings
+Squats - With Bands | quads | calves,glutes,hamstrings,lower back,adductors
+Stairmaster | quads | calves,glutes,hamstrings
+Standing Alternating Dumbbell Press | front delts | side delts,triceps
+Standing Barbell Calf Raise | calves | 
+Standing Barbell Press Behind Neck | front delts | side delts,triceps
+Standing Bent-Over One-Arm Dumbbell Triceps Extension | triceps | front delts
+Standing Bent-Over Two-Arm Dumbbell Triceps Extension | triceps | 
+Standing Biceps Cable Curl | biceps | 
+Standing Bradford Press | front delts | side delts,triceps
+Standing Cable Chest Press | chest | front delts,triceps
+Standing Cable Lift | abs | front delts
+Standing Cable Wood Chop | obliques | front delts
+Standing Calf Raises | calves | 
+Standing Concentration Curl | biceps | forearms
+Standing Dumbbell Calf Raise | calves | 
+Standing Dumbbell Press | front delts | side delts,triceps
+Standing Dumbbell Reverse Curl | biceps | forearms
+Standing Dumbbell Straight-Arm Front Delt Raise Above Head | front delts | side delts
+Standing Dumbbell Triceps Extension | triceps | 
+Standing Dumbbell Upright Row | traps | biceps,rear delts
+Standing Front Barbell Raise Over Head | front delts | side delts
+Standing Inner-Biceps Curl | biceps | 
+Standing Leg Curl | hamstrings | 
+Standing Long Jump | quads | calves,glutes,hamstrings
+Standing Low-Pulley Deltoid Raise | front delts | side delts,forearms
+Standing Low-Pulley One-Arm Triceps Extension | triceps | chest,front delts
+Standing Military Press | front delts | side delts,triceps
+Standing Olympic Plate Hand Squeeze | forearms | biceps
+Standing One-Arm Cable Curl | biceps | 
+Standing One-Arm Dumbbell Curl Over Incline Bench | biceps | 
+Standing One-Arm Dumbbell Triceps Extension | triceps | chest,front delts
+Standing Overhead Barbell Triceps Extension | triceps | front delts
+Standing Palm-In One-Arm Dumbbell Press | front delts | side delts,triceps
+Standing Palms-In Dumbbell Press | front delts | side delts,triceps
+Standing Palms-Up Barbell Behind The Back Wrist Curl | forearms | 
+Standing Rope Crunch | abs | 
+Standing Towel Triceps Extension | triceps | 
+Standing Two-Arm Overhead Throw | front delts | side delts,chest,lats
+Star Jump | quads | calves,glutes,hamstrings,front delts
+Step Mill | quads | calves,glutes,hamstrings
+Step-up with Knee Raise | glutes,quads | hamstrings,adductors
+Stiff Leg Barbell Good Morning | lower back,hamstrings | glutes
+Stiff-Legged Barbell Deadlift | hamstrings | glutes,lower back
+Stiff-Legged Dumbbell Deadlift | hamstrings | glutes,lower back
+Straight Bar Bench Mid Rows | upper back | biceps,lats,rear delts
+Straight Raises on Incline Bench | front delts | side delts,traps
+Straight-Arm Dumbbell Pullover | chest,lats | front delts,triceps
+Straight-Arm Pulldown | lats | biceps,upper back
+Stride Jump Crossover | quads | abductors,adductors,calves,hamstrings
+Sumo Deadlift | hamstrings | adductors,forearms,glutes,lower back,upper back,quads,traps
+Sumo Deadlift with Bands | hamstrings | adductors,forearms,glutes,lower back,upper back,quads,traps
+Sumo Deadlift with Chains | hamstrings | abductors,adductors,forearms,glutes,lower back,upper back,quads,traps
+Supine Chest Throw | triceps | chest,front delts
+Supine One-Arm Overhead Throw | abs | chest,lats,rear delts
+Supine Two-Arm Overhead Throw | abs | chest,lats,rear delts
+Suspended Fallout | abs | chest,lower back,front delts
+Suspended Push-Up | chest | front delts,triceps
+Suspended Reverse Crunch | abs | 
+Suspended Row | upper back | biceps,lats,rear delts
+Suspended Split Squat | quads | abductors,adductors,calves,glutes,hamstrings
+Svend Press | chest | forearms,front delts,triceps
+Swimming, Backstroke | lats | rear delts,triceps,calves
+Swimming, Breaststroke | chest | front delts,quads,calves
+Swimming, Butterfly | lats | chest,rear delts,abs
+Swimming, Freestyle | lats | rear delts,triceps,calves
+T-Bar Row with Handle | upper back | biceps,lats,rear delts
+Tate Press | triceps | chest,front delts
+Thigh Abductor | abductors | glutes
+Thigh Adductor | adductors | glutes,hamstrings
+Tire Flip | quads | calves,chest,forearms,glutes,hamstrings,lower back,front delts,traps,triceps
+Trail Running/Walking | quads | calves,glutes,hamstrings
+Trap Bar Deadlift | quads | glutes,hamstrings,traps,forearms
+Tricep Dumbbell Kickback | triceps | 
+Triceps Overhead Extension with Rope | triceps | 
+Triceps Pushdown | triceps | 
+Triceps Pushdown - Rope Attachment | triceps | 
+Triceps Pushdown - V-Bar Attachment | triceps | 
+Tuck Crunch | abs | 
+Two-Arm Dumbbell Preacher Curl | biceps | 
+Two-Arm Kettlebell Clean | front delts | side delts,calves,glutes,hamstrings,lower back,traps
+Two-Arm Kettlebell Jerk | front delts | side delts,calves,quads,triceps
+Two-Arm Kettlebell Military Press | front delts | side delts,triceps
+Two-Arm Kettlebell Row | upper back | biceps,lats,rear delts
+Underhand Cable Pulldowns | lats | biceps,upper back,rear delts
+Upright Barbell Row | side delts | traps
+Upright Cable Row | traps | rear delts
+Upright Row - With Bands | traps | rear delts
+V-Bar Pulldown | lats | biceps,upper back,rear delts
+V-Bar Pullup | lats | biceps,upper back,rear delts
+Vertical Swing | hamstrings | glutes,quads,front delts
+Walking, Treadmill | quads | calves,glutes,hamstrings
+Weighted Ball Hyperextension | lower back | glutes,hamstrings,upper back
+Weighted Ball Side Bend | obliques | 
+Weighted Bench Dip | triceps | chest,front delts
+Weighted Crunches | abs | 
+Weighted Jump Squat | quads | calves,glutes,hamstrings,lower back
+Weighted Pull Ups | lats | biceps,upper back
+Weighted Sissy Squat | quads | calves,glutes,hamstrings,adductors
+Weighted Sit-Ups - With Bands | abs | 
+Weighted Squat | quads | calves,glutes,hamstrings,adductors
+Wide Stance Barbell Squat | quads | calves,glutes,hamstrings,lower back,adductors
+Wide Stance Stiff Legs | hamstrings | adductors,glutes,lower back
+Wide-Grip Barbell Bench Press | chest | front delts,triceps
+Wide-Grip Decline Barbell Bench Press | chest | front delts,triceps
+Wide-Grip Decline Barbell Pullover | chest,lats | front delts,triceps
+Wide-Grip Lat Pulldown | lats | biceps,upper back,rear delts
+Wide-Grip Pulldown Behind The Neck | lats | biceps,upper back,rear delts
+Wide-Grip Rear Pull-Up | lats | biceps,upper back,rear delts
+Wide-Grip Standing Barbell Curl | biceps | 
+Wind Sprints | abs | 
+Wrist Roller | forearms | front delts
+Wrist Rotations with Straight Bar | forearms | 
+Yoke Walk | quads | abs,abductors,adductors,calves,glutes,hamstrings,lower back
+Zercher Squats | quads | calves,glutes,hamstrings,adductors
+Zottman Curl | biceps | forearms
+Zottman Preacher Curl | biceps | forearms
+Lateral Raise Machine | side delts | traps"
+`;
+
+exports[`muscle mapping > heatmap rates and per-week muscle sets are stable on fixtures 1`] = `
+[
+  {
+    "abductors": 4.666666666666667,
+    "abs": 0,
+    "adductors": 5.833333333333333,
+    "biceps": 14,
+    "calves": 12.833333333333334,
+    "chest": 16.333333333333332,
+    "forearms": 7,
+    "front delts": 12.833333333333334,
+    "glutes": 10.5,
+    "hamstrings": 12.833333333333334,
+    "lats": 9.333333333333334,
+    "lower back": 8.166666666666666,
+    "neck": 0,
+    "obliques": 0,
+    "quads": 18.666666666666668,
+    "rear delts": 4.666666666666667,
+    "side delts": 7,
+    "traps": 4.666666666666667,
+    "triceps": 12.833333333333334,
+    "upper back": 9.333333333333334,
+  },
+  {
+    "abductors": 4,
+    "abs": 0,
+    "adductors": 5,
+    "biceps": 12,
+    "calves": 11,
+    "chest": 14,
+    "forearms": 6,
+    "front delts": 11,
+    "glutes": 9,
+    "hamstrings": 11,
+    "lats": 8,
+    "lower back": 7,
+    "neck": 0,
+    "obliques": 0,
+    "quads": 16,
+    "rear delts": 4,
+    "side delts": 6,
+    "traps": 4,
+    "triceps": 11,
+    "upper back": 8,
+  },
+  {
+    "abductors": 4,
+    "abs": 0,
+    "adductors": 5,
+    "biceps": 9,
+    "calves": 11,
+    "chest": 10.5,
+    "forearms": 5,
+    "front delts": 8.25,
+    "glutes": 9,
+    "hamstrings": 11,
+    "lats": 6.5,
+    "lower back": 7,
+    "neck": 0,
+    "obliques": 0,
+    "quads": 16,
+    "rear delts": 3,
+    "side delts": 4.5,
+    "traps": 3.5,
+    "triceps": 8.25,
+    "upper back": 6.5,
+  },
+  {
+    "abductors": 3.7333333333333334,
+    "abs": 0,
+    "adductors": 4.666666666666667,
+    "biceps": 11.2,
+    "calves": 10.266666666666667,
+    "chest": 13.066666666666666,
+    "forearms": 5.6,
+    "front delts": 10.266666666666667,
+    "glutes": 8.4,
+    "hamstrings": 10.266666666666667,
+    "lats": 7.466666666666667,
+    "lower back": 6.533333333333333,
+    "neck": 0,
+    "obliques": 0,
+    "quads": 14.933333333333334,
+    "rear delts": 3.7333333333333334,
+    "side delts": 5.6,
+    "traps": 3.7333333333333334,
+    "triceps": 10.266666666666667,
+    "upper back": 7.466666666666667,
+  },
+]
+`;
+
+exports[`muscle mapping > heatmap rates and per-week muscle sets are stable on fixtures 2`] = `
+{
+  "by": {
+    "Barbell Bench Press - Medium Grip": 3,
+    "Butterfly": 2,
+    "Incline Dumbbell Press": 2,
+  },
+  "v": 7,
+}
+`;
+
+exports[`muscle mapping > heatmap rates and per-week muscle sets are stable on fixtures 3`] = `
+{
+  "by": {
+    "Barbell Bench Press - Medium Grip": 3,
+    "Butterfly": 2,
+    "Incline Dumbbell Press": 2,
+  },
+  "v": 7,
+}
+`;
