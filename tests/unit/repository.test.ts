@@ -1,24 +1,19 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { createStore } from '../../src/state/store';
-import { migrate, SCHEMA_VERSION } from '../../src/state/schema';
-import { dayDoc } from '../../src/state/persistence/claudeDb';
+import { Repository } from '../../src/data/repository';
+import { migrate, SCHEMA_VERSION } from '../../src/data/schema';
+import { dayDoc } from '../../src/data/adapters/claudeDbAdapter';
 import { SCENARIOS, TODAY, type LegacyState } from '../fixtures/generate';
 import { mockRuntime, settle } from './mockRuntime';
 import { loadLegacy } from './legacyHarness';
 import { NOW } from './support';
 
-const memory = (init: Record<string, string> = {}) => {
+export const memory = (init: Record<string, string> = {}) => {
   const m = new Map(Object.entries(init));
-  return {
-    m,
-    getItem: (k: string) => (m.has(k) ? m.get(k)! : null),
-    setItem: (k: string, v: string) => void m.set(k, v),
-    removeItem: (k: string) => void m.delete(k),
-  };
+  return { m, getItem: (k: string) => (m.has(k) ? m.get(k)! : null), setItem: (k: string, v: string) => void m.set(k, v), removeItem: (k: string) => void m.delete(k) };
 };
 
 /** Legacy-format states, including fields and edge cases the generators don't produce. */
-function legacyStates(): [string, LegacyState & Record<string, unknown>][] {
+export function legacyStates(): [string, LegacyState & Record<string, unknown>][] {
   const out: [string, LegacyState & Record<string, unknown>][] = Object.entries(SCENARIOS).map(([k, f]) => [k, f()]);
   out.push([
     'every optional field',
@@ -51,29 +46,25 @@ function legacyStates(): [string, LegacyState & Record<string, unknown>][] {
   return out;
 }
 
-describe('schema and legacy round trip', () => {
+describe('schema and legacy load/save round trip', () => {
   for (const [name, st] of legacyStates())
     it(`loads, migrates and saves "${name}" without loss`, () => {
       const raw = JSON.stringify(st);
       const storage = memory({ 'liftlog.v1': raw, 'liftlog.sess': 'null', 'liftlog.clip': '{"from":"2025-01-02","rt":"","sets":[]}' });
-      const store = createStore(storage, () => NOW);
-      expect(store.state).toEqual({ ...JSON.parse(raw), schemaVersion: SCHEMA_VERSION });
-      // loading alone writes nothing (legacy only writes on change)
-      expect(storage.m.get('liftlog.v1')).toBe(raw);
-      store.persist();
-      const saved = JSON.parse(storage.m.get('liftlog.v1')!);
-      const { schemaVersion, ...rest } = saved;
+      const repo = new Repository(storage, () => NOW);
+      expect(repo.state).toEqual({ ...JSON.parse(raw), schemaVersion: SCHEMA_VERSION });
+      expect(storage.m.get('liftlog.v1')).toBe(raw); // loading alone writes nothing
+      repo.local.persist();
+      const { schemaVersion, ...rest } = JSON.parse(storage.m.get('liftlog.v1')!);
       expect(schemaVersion).toBe(SCHEMA_VERSION);
-      expect(rest).toEqual(JSON.parse(raw));
-      expect(JSON.stringify(rest)).toBe(raw); // key order preserved too
-      // second load is a no-op migration
-      expect(createStore(storage, () => NOW).state).toEqual(saved);
-      expect(store.clip).toEqual({ from: '2025-01-02', rt: '', sets: [] });
+      expect(JSON.stringify(rest)).toBe(raw); // byte-identical apart from the version stamp
+      expect(new Repository(storage, () => NOW).state).toEqual(JSON.parse(storage.m.get('liftlog.v1')!));
+      expect(repo.getClipboard()).toEqual({ from: '2025-01-02', rt: '', sets: [] });
     });
 
   it('invalid stored data falls back to the default like legacy', () => {
     for (const bad of [undefined, 'null', '{}', '[]', '"x"', '{bad json', '{"units":"kg"}'])
-      expect(createStore(memory(bad === undefined ? {} : { 'liftlog.v1': bad })).state).toEqual({ units: 'lb', days: {} });
+      expect(new Repository(memory(bad === undefined ? {} : { 'liftlog.v1': bad })).state).toEqual({ units: 'lb', days: {} });
   });
 
   it('migrate only adds the version stamp', () => {
@@ -88,19 +79,29 @@ describe('schema and legacy round trip', () => {
     expect(Object.keys(dayDoc(TODAY, { sets: [], rt: undefined as never, note: '', dur: 0 }))).toEqual(['date', 'sets', 'rt']);
   });
 
-  it('session older than 8 hours is discarded and the key is rewritten as null; rest only kept while running', () => {
+  it('stale session (>8h) is discarded and rewritten as null; rest kept only while running', () => {
     const storage = memory({
       'liftlog.sess': JSON.stringify({ day: TODAY, rt: 'A', start: NOW - 9 * 3600e3 }),
       'liftlog.rest': JSON.stringify({ end: NOW - 1, total: 90, label: 'x' }),
     });
-    const s = createStore(storage, () => NOW);
-    expect(s.session).toBeNull();
+    const repo = new Repository(storage, () => NOW);
+    expect(repo.getSession()).toBeNull();
     expect(storage.m.get('liftlog.sess')).toBe('null');
-    expect(s.rest).toEqual({ end: 0, total: 0, label: '' });
+    expect(repo.getRest()).toEqual({ end: 0, total: 0, label: '' });
+  });
+
+  it('async entity reads return the stored data', async () => {
+    const st = SCENARIOS.steady();
+    const repo = new Repository(memory({ 'liftlog.v1': JSON.stringify(st) }));
+    expect(await repo.getDays()).toEqual(st.days);
+    expect(await repo.getProfile()).toEqual(st.profile);
+    expect(await repo.getStatus()).toEqual(st.status);
+    expect(await repo.getRoutines()).toBeNull();
+    expect(await repo.getFeatures()).toBeNull();
   });
 });
 
-describe('store writes match legacy (local storage and cloud ops)', () => {
+describe('repository writes match legacy (local storage and artifact db ops)', () => {
   afterEach(() => vi.useRealTimers());
   for (const [name, st] of legacyStates().slice(0, 3))
     it(name, async () => {
@@ -114,56 +115,23 @@ describe('store writes match legacy (local storage and cloud ops)', () => {
       const L = loadLegacy({ ls: { 'liftlog.v1': raw }, claude: legacyRt.claude });
       (globalThis as { claude?: unknown }).claude = mineRt.claude;
       const storage = memory({ 'liftlog.v1': raw });
-      const store = createStore(storage);
-      await store.connectCloud({ onSynced() {}, onFeatures() {}, onRemote() {} });
+      const repo = new Repository(storage);
+      await repo.connectRemote({ onSynced() {}, onFeatures() {} });
       await settle();
       const set = { id: 'n1', ex: 'Butterfly', w: 100, r: 8, rir: 2, t: NOW };
       const ops: [(l: typeof L) => void, () => void][] = [
-        [l => l.setDay_(TODAY, [set], 'Upper'), () => store.setDay(TODAY, [set], 'Upper')],
+        [l => l.setDay_(TODAY, [set], 'Upper'), () => repo.setDaySets(TODAY, [set], 'Upper')],
+        [l => ((l.getS().days[TODAY].dur = 40), l.pushDay(TODAY)), () => repo.setDayDuration(TODAY, 40)],
+        [l => ((l.getS().days[TODAY].note = 'n'), l.pushDay(TODAY)), () => repo.setDayNote(TODAY, 'n')],
+        [l => l.setDay_(TODAY, [set, { ...set, id: 'n2' }]), () => repo.setDaySets(TODAY, [set, { ...set, id: 'n2' }])],
+        [l => l.saveR([{ name: 'Q', items: [] }]), () => repo.saveRoutines([{ name: 'Q', items: [] }])],
+        [l => l.saveP({ sex: 'm', bw: 1, h: null, bf: null, log: [] }), () => repo.saveProfile({ sex: 'm', bw: 1, h: null, bf: null, log: [] })],
         [
-          l => {
-            l.getS().days[TODAY].dur = 40;
-            l.pushDay(TODAY);
-          },
-          () => {
-            store.state.days[TODAY].dur = 40;
-            store.pushDay(TODAY);
-          },
+          l => ((l.getS().status = [{ d: TODAY, goal: 'cut', vac: false, fast: false }]), l.persist(), l.saveStatus()),
+          () => repo.saveStatus([{ d: TODAY, goal: 'cut', vac: false, fast: false }]),
         ],
-        [
-          l => {
-            l.getS().days[TODAY].note = 'n';
-            l.pushDay(TODAY);
-          },
-          () => {
-            store.state.days[TODAY].note = 'n';
-            store.pushDay(TODAY);
-          },
-        ],
-        [l => l.setDay_(TODAY, [set, { ...set, id: 'n2' }]), () => store.setDay(TODAY, [set, { ...set, id: 'n2' }])],
-        [l => l.saveR([{ name: 'Q', items: [] }]), () => store.saveRoutines([{ name: 'Q', items: [] }])],
-        [l => l.saveP({ sex: 'm', bw: 1, h: null, bf: null, log: [] }), () => store.saveProfile({ sex: 'm', bw: 1, h: null, bf: null, log: [] })],
-        [
-          l => {
-            l.getS().status = [{ d: TODAY, goal: 'cut', vac: false, fast: false }];
-            l.persist();
-            l.saveStatus();
-          },
-          () => {
-            store.state.status = [{ d: TODAY, goal: 'cut', vac: false, fast: false }];
-            store.persist();
-            store.saveStatus();
-          },
-        ],
-        [
-          l => {
-            l.getS().feat = { ...l.getS().feat, rir: false };
-            l.persist();
-            l.saveFeat();
-          },
-          () => store.toggleFeature('rir'),
-        ],
-        [l => l.setDay_(TODAY, []), () => store.setDay(TODAY, [])],
+        [l => ((l.getS().feat = { ...l.getS().feat, rir: false }), l.persist(), l.saveFeat()), () => repo.toggleFeature('rir')],
+        [l => l.setDay_(TODAY, []), () => repo.setDaySets(TODAY, [])],
       ];
       for (const [legacyOp, mineOp] of ops) {
         legacyOp(L);
@@ -175,15 +143,27 @@ describe('store writes match legacy (local storage and cloud ops)', () => {
       }
       expect(mineRt.log.length).toBeGreaterThan(Object.keys(st.days).length);
       expect(mineRt.log.filter(x => x.path.endsWith(TODAY)).map(x => x.op)).toEqual(['set', 'set', 'set', 'set', 'delete']);
-      expect(store.state.days[d0].note).toBe('remote');
-      // remote change applied the same way
+      expect(repo.state.days[d0].note).toBe('remote');
       for (const rt of [legacyRt, mineRt])
         rt.docs.set('data/users/u1/2020-01-01', { date: '2020-01-01', sets: [{ id: 'z', ex: 'Butterfly', w: 5, r: 5, t: 5 }], rt: '', extra: 'dropped' });
       legacyRt.emit('data/users/u1');
       mineRt.emit('data/users/u1');
       const { schemaVersion: _v, ...mine } = JSON.parse(storage.m.get('liftlog.v1')!);
       expect(mine).toEqual(JSON.parse(L.storage.get('liftlog.v1')));
-      expect(store.state.days['2020-01-01']).toEqual({ sets: [{ id: 'z', ex: 'Butterfly', w: 5, r: 5, t: 5 }], rt: '' });
+      expect(repo.state.days['2020-01-01']).toEqual({ sets: [{ id: 'z', ex: 'Butterfly', w: 5, r: 5, t: 5 }], rt: '' });
       delete (globalThis as { claude?: unknown }).claude;
     });
+
+  it('listeners hear local writes and remote snapshots', async () => {
+    const rt = mockRuntime({});
+    (globalThis as { claude?: unknown }).claude = rt.claude;
+    const repo = new Repository(memory());
+    const heard: string[] = [];
+    repo.subscribe(s => heard.push(s));
+    await repo.connectRemote({ onSynced() {}, onFeatures() {} });
+    await settle();
+    await repo.setDaySets(TODAY, [{ id: 'a', ex: 'Butterfly', w: 1, r: 1, t: 1 }]);
+    expect(heard).toEqual(['remote', 'local']);
+    delete (globalThis as { claude?: unknown }).claude;
+  });
 });

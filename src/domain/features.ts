@@ -36,5 +36,4 @@ export const FEATURE_DEFAULTS: Record<string, boolean> = Object.fromEntries(FEAT
 export const FEATURE_DEPENDS_ON: Record<string, string> = { wake: 'session', ffmi: 'rank', focus: 'rank', conf: 'rank' };
 
 /** Stored value when present, else the default. */
-export const featureOn = (stored: Record<string, boolean> | undefined, key: string) =>
-  stored && key in stored ? !!stored[key] : FEATURE_DEFAULTS[key];
+export const featureOn = (stored: Record<string, boolean> | undefined, key: string) => (stored && key in stored ? !!stored[key] : FEATURE_DEFAULTS[key]);

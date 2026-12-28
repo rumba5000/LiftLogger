@@ -3,12 +3,14 @@
 Spec: React + TS + Vite refactor of `legacy/index.html`, with a repository data layer ready for Supabase (no Supabase code), export/import, and a later design pass (Phase 7) from `design/`.
 Branch: `refactor/react`. It is cut from the lit-html branch's Phase 3 commit (`3012a3a`), so no lit UI files ever exist here, and the improved tests/configs were copied from `refactor/typescript`.
 
-**Current phase:** 2 (domain) is done. Phase 3 (data layer) is next. The user asked to continue through all phases.
+**Current phase:** 3 (data layer) is done. Phase 4 (screens) is next. The user asked to continue through all phases.
 
 ## Done
 
 - Phase 1: Playwright characterization suite against `legacy/index.html` at 390×844 (113 tests in 8 files). It covers set logging (W/D/F, RIR), editing past days, copy/paste/clear, the session flow, insights (5 fixtures), rank/FFMI, the heatmap, every Progress card, feature toggles (data kept), status, cloud sync (mock runtime), network isolation, and 19 screenshot tests (102 pages, zero-pixel tolerance). Deterministic 12-week fixtures are in `tests/fixtures/generate.ts`.
 - Phase 2: `src/domain/` holds pure TS with no React or storage imports: oneRm, muscles, standards, rank, ffmi, progress, insights/, calendar, session, routines, heatmap, plates, status, sets, dates, format, types. `tests/unit/legacyHarness.ts` runs the real legacy script in Vitest against a stub DOM. Parity tests cover the fixtures, 60 randomized logs, the RIR cap, tier edges, the height cap, FFMI bands, a fire/miss pair per insight rule, and the muscle-mapping audit list. Subagents were not needed; the modules came from the lit branch, where they were already verified.
+
+- Phase 3: `src/data/` holds the data layer. `schema.ts` has the types, SCHEMA_VERSION=1 and add-only migrations. `repository.ts` has the async entity-based `StorageAdapter` interface and the `Repository`, the only reader/writer: it gives sync `state` for rendering, entity writes, subscribe, and the legacy sync rules in `connectRemote`. `adapters/localAdapter.ts` handles liftlog.v1/.sess/.rest/.clip. `adapters/claudeDbAdapter.ts` handles the artifact db with ordered per-doc writes that send the current value at run time, as legacy. `exportImport.ts` handles export, validated import (export or legacy backup), the count preview, and merge/replace. Tests: a byte-identical legacy load/save round trip; repository vs legacy op-by-op (db ops and localStorage); migrate → export → import(replace) deep-equal for every legacy state; validation errors; merge semantics. 131/131 unit.
 
 ## Open issues / notes
 
@@ -17,4 +19,4 @@ Branch: `refactor/react`. It is cut from the lit-html branch's Phase 3 commit (`
 
 ## Next step
 
-Phase 3: `src/data` holds the repository (async entity API), localAdapter, claudeDbAdapter, schema/migrations and exportImport, plus a round-trip test.
+Phase 4: React screens one at a time (Log → Progress → Body → Rank → Settings), each screen's e2e green before its commit; tokens in src/theme/tokens.css.
