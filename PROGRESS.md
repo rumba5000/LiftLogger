@@ -3,7 +3,7 @@
 Spec: React + TS + Vite refactor of `legacy/index.html`, with a repository data layer ready for Supabase (no Supabase code), export/import, and a later design pass (Phase 7) from `design/`.
 Branch: `refactor/react`. It is cut from the lit-html branch's Phase 3 commit (`3012a3a`), so no lit UI files ever exist here, and the improved tests/configs were copied from `refactor/typescript`.
 
-**Current phase:** 6 (build and hygiene) is complete. STOPPED for human review before Phase 7 (as the spec requires); `design/` does not exist yet either.
+**Current phase:** 6 is complete and the Phase 6 report was approved by the user. Phase 7 is blocked: `design/` does not exist in the repo yet.
 
 ## Done
 
