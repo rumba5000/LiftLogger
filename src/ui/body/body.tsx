@@ -34,7 +34,10 @@ export function renderBody() {
         </div>
       )),
   );
-  setText('htip', windowDays === 3 ? 'Last 72 hours, scaled to a weekly rate: what is likely still recovering. Tap a muscle.' : 'Tap a muscle for its numbers.');
+  setText(
+    'htip',
+    windowDays === 3 ? 'Last 72 hours, scaled to a weekly rate: what is likely still recovering. Tap a muscle.' : 'Tap a muscle for its numbers.',
+  );
 }
 
 export function initBody() {

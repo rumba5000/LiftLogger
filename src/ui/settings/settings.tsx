@@ -90,7 +90,16 @@ export function renderSettings() {
 // ---------- backup ----------
 const backupJson = () => {
   const s = repo.state;
-  return JSON.stringify({ app: 'liftlog', v: 3, units: s.units, days: s.days, routines: repo.routines(), profile: s.profile || null, features: s.feat || {}, status: s.status || [] });
+  return JSON.stringify({
+    app: 'liftlog',
+    v: 3,
+    units: s.units,
+    days: s.days,
+    routines: repo.routines(),
+    profile: s.profile || null,
+    features: s.feat || {},
+    status: s.status || [],
+  });
 };
 function replaceAllDays(days: AppState['days']) {
   void repo.replaceDays(days);
@@ -134,7 +143,8 @@ function sampleDays() {
     const sets = [];
     for (const [n, b, inc] of p) {
       const w = Math.round((b + inc * wk * (0.8 + Math.random() * 0.4)) / 2.5) * 2.5;
-      for (let s = 0; s < 3; s++) sets.push({ id: uid(), ex: n, w, r: b ? Math.max(3, 8 - s - (Math.random() < 0.3 ? 1 : 0)) : 8 + Math.round(wk / 2) - s, t: d.getTime() + s });
+      for (let s = 0; s < 3; s++)
+        sets.push({ id: uid(), ex: n, w, r: b ? Math.max(3, 8 - s - (Math.random() < 0.3 ? 1 : 0)) : 8 + Math.round(wk / 2) - s, t: d.getTime() + s });
     }
     days[toYmd(d)] = { sets, rt: '' };
   }

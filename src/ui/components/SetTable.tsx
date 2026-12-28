@@ -5,7 +5,15 @@ import type { LoggedSet, RoutineItem } from '../../domain/types';
 import { isOn, pendingFor, repo, ui } from '../app/store';
 import { fmt, rirLabel } from '../format';
 
-const RIR_CHOICES: [string, string][] = [['', '–'], ['0', '0'], ['1', '1'], ['2', '2'], ['3', '3'], ['4', '4'], ['5', '5+']];
+const RIR_CHOICES: [string, string][] = [
+  ['', '–'],
+  ['0', '0'],
+  ['1', '1'],
+  ['2', '2'],
+  ['3', '3'],
+  ['4', '4'],
+  ['5', '5+'],
+];
 const previousText = (s: LoggedSet | undefined) => (s ? fmt(s.w) + '×' + s.r + (s.wu ? ' W' : '') : '—');
 
 /** `group` is the superset class ('g1', 'g2' …) or ''. */
@@ -17,7 +25,9 @@ export function SetTable({ item, i, routineName, group }: { item: RoutineItem; i
   return (
     <div className={`ri ${group ? 'ss ' + group : ''}`}>
       <div className="rh">
-        <b className="exl" data-exname={item.ex}>{item.ex}</b>
+        <b className="exl" data-exname={item.ex}>
+          {item.ex}
+        </b>
         <span className={`cnt ${done ? 'done' : ''}`}>{`${done ? '✓ ' : ''}${working}/${item.sets}`}</span>
       </div>
       {item.note && isOn('notes') ? <div className="note pin">{item.note}</div> : null}

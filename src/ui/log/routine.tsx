@@ -133,7 +133,13 @@ export function renderRoutine() {
               <button data-rm={i}>Remove</button>
             </div>
             {'\n    '}
-            <input data-note={i} defaultValue={it.note || ''} placeholder="Pinned note (seat height, grip...)" aria-label={`Pinned note for ${it.ex}`} style={{ marginTop: '6px' }} />
+            <input
+              data-note={i}
+              defaultValue={it.note || ''}
+              placeholder="Pinned note (seat height, grip...)"
+              aria-label={`Pinned note for ${it.ex}`}
+              style={{ marginTop: '6px' }}
+            />
           </div>
         ))}
         <button id="radd" style={{ marginTop: '8px', width: '100%' }}>
@@ -217,7 +223,10 @@ function onRoutineBodyClick(e: Event) {
     const id = ds.un;
     const sets = repo.state.days[day].sets;
     const removed = sets.find(x => x.id === id)!;
-    void repo.setDaySets(day, sets.filter(x => x.id !== id));
+    void repo.setDaySets(
+      day,
+      sets.filter(x => x.id !== id),
+    );
     refresh();
     // as in legacy, Undo restores into the day selected when Undo is tapped
     undoToast('Set removed', () => {

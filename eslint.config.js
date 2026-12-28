@@ -1,27 +1,61 @@
-// ESLint flat config. typescript-eslint is not an allowed dependency, so TypeScript is parsed by
-// stripping types with Node's built-in module.stripTypeScriptTypes (types become whitespace, so
-// line/column positions are unchanged) and handing the result to ESLint's own parser, espree.
+// ESLint flat config. typescript-eslint is not an allowed dependency, so TypeScript is parsed by removing types
+// first and handing plain JS/JSX to ESLint's own parser (espree):
+//  - .ts:  Node's built-in module.stripTypeScriptTypes (types become whitespace; positions are exact)
+//  - .tsx: rolldown's transformSync from the Vite toolchain (JSX kept; positions are approximate)
 import { stripTypeScriptTypes } from 'node:module';
+import { transformSync } from 'rolldown/experimental';
 import * as espree from 'espree';
 
 const typescriptParser = {
   meta: { name: 'strip-types-espree' },
   parseForESLint(code, options) {
-    const js = stripTypeScriptTypes(code, { mode: 'strip' });
-    const ast = espree.parse(js, { ...options, ecmaVersion: 'latest', sourceType: 'module', range: true, loc: true, comment: true, tokens: true });
+    const file = options.filePath || '';
+    const js = file.endsWith('.tsx')
+      ? transformSync(file, code, { jsx: 'preserve', sourcemap: false }).code
+      : file.endsWith('.ts')
+        ? stripTypeScriptTypes(code, { mode: 'strip' })
+        : code;
+    const ast = espree.parse(js, {
+      ...options,
+      ecmaVersion: 'latest',
+      sourceType: 'module',
+      ecmaFeatures: { jsx: true },
+      range: true,
+      loc: true,
+      comment: true,
+      tokens: true,
+    });
     return { ast };
   },
 };
 
+/** Mark JSX component references (<Foo />) as used, like eslint-plugin-react's jsx-uses-vars (not an allowed dependency). */
+const local = {
+  rules: {
+    'jsx-uses-vars': {
+      meta: { type: 'problem' },
+      create: context => ({
+        JSXOpeningElement(node) {
+          let n = node.name;
+          while (n.type === 'JSXMemberExpression') n = n.object;
+          if (n.type === 'JSXIdentifier') context.sourceCode.markVariableAsUsed(n.name, node);
+        },
+      }),
+    },
+  },
+};
+
 export default [
-  { ignores: ['dist/**', 'legacy/**', 'node_modules/**', 'test-results/**', 'playwright-report/**'] },
+  { ignores: ['dist/**', 'legacy/**', 'src/ui/tools/**', 'node_modules/**', 'test-results/**', 'playwright-report/**'] },
   {
-    files: ['**/*.ts', '**/*.js', '**/*.mjs'],
+    files: ['**/*.ts', '**/*.tsx', '**/*.js', '**/*.mjs'],
     languageOptions: {
       parser: typescriptParser,
       ecmaVersion: 'latest',
       sourceType: 'module',
       globals: {
+        Blob: 'readonly',
+        queueMicrotask: 'readonly',
         window: 'readonly',
         document: 'readonly',
         navigator: 'readonly',
@@ -42,7 +76,9 @@ export default [
         URL: 'readonly',
       },
     },
+    plugins: { local },
     rules: {
+      'local/jsx-uses-vars': 'error',
       // readable names: no single uppercase letters or cryptic legacy names; short lowercase
       // names are allowed only for conventional loop/callback variables
       'id-length': ['error', { min: 2, exceptionPatterns: ['^[a-z_$]$'], properties: 'never' }],

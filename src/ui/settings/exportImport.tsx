@@ -21,7 +21,8 @@ export const ExportImportCard = () => (
   <div className="card" id="xcard">
     <h2>Export and import</h2>
     <p className="mute" style={{ marginTop: '0' }}>
-      A complete copy of your data as a JSON file. Importing checks the file and shows what it contains before anything changes, and saves an export of your current data first.
+      A complete copy of your data as a JSON file. Importing checks the file and shows what it contains before anything changes, and saves an export of your
+      current data first.
     </p>
     <div className="chips">
       <button id="xexp">Export data</button>
@@ -128,7 +129,8 @@ export function initExportImport() {
     } else if (b.id === 'xpick') byId('xfile').click();
     else if (b.id === 'xcheck') showPreview(input('xtext').value);
     else if (b.id === 'xmerge') void apply('merge');
-    else if (b.id === 'xreplace') ask('Replace all your data with this file? An export of your current data is saved first.', () => void apply('replace'), 'Replace');
+    else if (b.id === 'xreplace')
+      ask('Replace all your data with this file? An export of your current data is saved first.', () => void apply('replace'), 'Replace');
   });
   byId('tab-more').addEventListener('change', async e => {
     const t = e.target as HTMLInputElement;

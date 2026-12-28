@@ -14,17 +14,17 @@ All persisted data goes through `src/data/repository.ts`:
 
 ## Field mapping
 
-| Current (localStorage `liftlog.v1` / artifact db doc) | Supabase |
-|---|---|
-| `units`, `prevMode`, `pbar`, `rkM`, `rkH`, `schemaVersion` | `users.units`, `prev_mode`, `plate_bar`, `rank_machines`, `rank_height`, `schema_version` |
-| `days["YYYY-MM-DD"]` / doc `<date>` `{date, sets, rt, note?, dur?}` | `days` row: `date`, `routine_tag` (`rt`), `note`, `duration_min` (`dur`) |
-| set `{id, ex, w, r, rir?, wu?, st?, t}` | `sets` row: `client_id` (`id`), `exercise` (`ex`), `weight` (`w`), `reps` (`r`), `rir`, `warmup` (`wu`), `set_type` (`st`), `logged_at` (`t`, ms → timestamptz), `position` (index in the day), `day_id`, `date` |
-| `routines[]` / doc `routines` `{routines}` | `routines` rows: `position`, `name`, `items` (jsonb array of `{ex, sets, w, r, note, rest?, ss?}`) |
-| `profile {sex, bw, h, bf}` / doc `profile` | `profile` row: `sex`, `bodyweight`, `height_cm`, `body_fat` |
-| `profile.log[] {d, bw, bf}` | `profile_log` rows: `date`, `bodyweight`, `body_fat` |
-| `feat {key: bool}` / doc `features` | `features` rows: `key`, `enabled` |
-| `status[] {d, goal, vac, fast}` / doc `status` | `status` rows: `effective_date`, `goal`, `vacation`, `fasting` |
-| `liftlog.sess`, `liftlog.rest`, `liftlog.clip` | stay device-only (not synced) |
+| Current (localStorage `liftlog.v1` / artifact db doc)               | Supabase                                                                                                                                                                                                         |
+| ------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `units`, `prevMode`, `pbar`, `rkM`, `rkH`, `schemaVersion`          | `users.units`, `prev_mode`, `plate_bar`, `rank_machines`, `rank_height`, `schema_version`                                                                                                                        |
+| `days["YYYY-MM-DD"]` / doc `<date>` `{date, sets, rt, note?, dur?}` | `days` row: `date`, `routine_tag` (`rt`), `note`, `duration_min` (`dur`)                                                                                                                                         |
+| set `{id, ex, w, r, rir?, wu?, st?, t}`                             | `sets` row: `client_id` (`id`), `exercise` (`ex`), `weight` (`w`), `reps` (`r`), `rir`, `warmup` (`wu`), `set_type` (`st`), `logged_at` (`t`, ms → timestamptz), `position` (index in the day), `day_id`, `date` |
+| `routines[]` / doc `routines` `{routines}`                          | `routines` rows: `position`, `name`, `items` (jsonb array of `{ex, sets, w, r, note, rest?, ss?}`)                                                                                                               |
+| `profile {sex, bw, h, bf}` / doc `profile`                          | `profile` row: `sex`, `bodyweight`, `height_cm`, `body_fat`                                                                                                                                                      |
+| `profile.log[] {d, bw, bf}`                                         | `profile_log` rows: `date`, `bodyweight`, `body_fat`                                                                                                                                                             |
+| `feat {key: bool}` / doc `features`                                 | `features` rows: `key`, `enabled`                                                                                                                                                                                |
+| `status[] {d, goal, vac, fast}` / doc `status`                      | `status` rows: `effective_date`, `goal`, `vacation`, `fasting`                                                                                                                                                   |
+| `liftlog.sess`, `liftlog.rest`, `liftlog.clip`                      | stay device-only (not synced)                                                                                                                                                                                    |
 
 Notes:
 

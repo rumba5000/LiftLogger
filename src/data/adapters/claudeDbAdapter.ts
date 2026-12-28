@@ -42,10 +42,12 @@ export class ClaudeDbAdapter implements StorageAdapter {
   private latestFeatures: Record<string, boolean> = {};
   private last: RemoteData = { days: {}, routines: null, profile: null, features: null, status: null };
 
-  constructor(
-    private db: RuntimeDb,
-    private path: string,
-  ) {}
+  private db: RuntimeDb;
+  private path: string;
+  constructor(db: RuntimeDb, path: string) {
+    this.db = db;
+    this.path = path;
+  }
 
   /** Connect to the runtime for the signed-in user; null outside claude.ai. */
   static async connect(): Promise<ClaudeDbAdapter | null> {
@@ -85,27 +87,47 @@ export class ClaudeDbAdapter implements StorageAdapter {
     return this.last.routines;
   }
   async saveRoutines(routines: Routine[]) {
-    this.enqueue('routines', () => this.db.doc(this.path + '/routines').set({ routines }).catch(() => {}));
+    this.enqueue('routines', () =>
+      this.db
+        .doc(this.path + '/routines')
+        .set({ routines })
+        .catch(() => {}),
+    );
   }
   async getProfile() {
     return this.last.profile;
   }
   async saveProfile(profile: Profile) {
-    this.enqueue('profile', () => this.db.doc(this.path + '/profile').set({ profile }).catch(() => {}));
+    this.enqueue('profile', () =>
+      this.db
+        .doc(this.path + '/profile')
+        .set({ profile })
+        .catch(() => {}),
+    );
   }
   async getFeatures() {
     return this.last.features;
   }
   async saveFeatures(features: Record<string, boolean>) {
     this.latestFeatures = features;
-    this.enqueue('feat', () => this.db.doc(this.path + '/features').set({ features: this.latestFeatures }).catch(() => {}));
+    this.enqueue('feat', () =>
+      this.db
+        .doc(this.path + '/features')
+        .set({ features: this.latestFeatures })
+        .catch(() => {}),
+    );
   }
   async getStatus() {
     return this.last.status;
   }
   async saveStatus(status: StatusEntry[]) {
     this.latestStatus = status;
-    this.enqueue('status', () => this.db.doc(this.path + '/status').set({ status: this.latestStatus }).catch(() => {}));
+    this.enqueue('status', () =>
+      this.db
+        .doc(this.path + '/status')
+        .set({ status: this.latestStatus })
+        .catch(() => {}),
+    );
   }
   async savePreferences() {
     /* preferences are device-local, as in legacy */

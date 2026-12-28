@@ -34,16 +34,23 @@ const empty = (width: number, height: number) => (
 export function chart(id: string, series: Series[], opt: ChartOptions = {}) {
   const el = byId(id) as unknown as SVGSVGElement;
   if (!el) return;
-  const width = el.clientWidth || 320, height = 220, left = opt.ylabel ? 58 : 44, right = 10, top = 12, bottom = 26;
+  const width = el.clientWidth || 320,
+    height = 220,
+    left = opt.ylabel ? 58 : 44,
+    right = 10,
+    top = 12,
+    bottom = 26;
   el.setAttribute('viewBox', `0 0 ${width} ${height}`);
   const all = series.flatMap(s => s.pts);
   if (!all.length) return paint(id, empty(width, height));
-  let x0 = Math.min(...all.map(p => p.x)), x1 = Math.max(...all.map(p => p.x));
+  let x0 = Math.min(...all.map(p => p.x)),
+    x1 = Math.max(...all.map(p => p.x));
   if (x0 === x1) {
     x0 -= 864e5 * 3;
     x1 += 864e5 * 3;
   }
-  let y0 = opt.zero ? 0 : Math.min(...all.map(p => p.y)), y1 = Math.max(...all.map(p => p.y));
+  let y0 = opt.zero ? 0 : Math.min(...all.map(p => p.y)),
+    y1 = Math.max(...all.map(p => p.y));
   const pd = (y1 - y0) * 0.1 || 5;
   if (!opt.zero) y0 = Math.max(0, y0 - pd);
   y1 += pd;
@@ -125,7 +132,12 @@ export interface StackPart {
 export function stackChart(id: string, weeks: ({ x: number } & Record<string, unknown>)[], parts: StackPart[]) {
   const el = byId(id) as unknown as SVGSVGElement;
   if (!el) return;
-  const width = el.clientWidth || 320, height = 200, left = 34, right = 8, top = 10, bottom = 24;
+  const width = el.clientWidth || 320,
+    height = 200,
+    left = 34,
+    right = 8,
+    top = 10,
+    bottom = 24;
   el.setAttribute('viewBox', `0 0 ${width} ${height}`);
   if (!weeks.length) return paint(id, empty(width, height));
   const val = (w: Record<string, unknown>, k: string) => (w[k] as number) || 0;

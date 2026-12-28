@@ -26,10 +26,17 @@ export interface ExportFile {
 }
 
 export function exportDataset(state: AppState, now: Date = new Date()): ExportFile {
-  return { app: 'liftlog', format: EXPORT_FORMAT, version: EXPORT_VERSION, schemaVersion: SCHEMA_VERSION, exportedAt: now.toISOString(), data: structuredClone(state) };
+  return {
+    app: 'liftlog',
+    format: EXPORT_FORMAT,
+    version: EXPORT_VERSION,
+    schemaVersion: SCHEMA_VERSION,
+    exportedAt: now.toISOString(),
+    data: structuredClone(state),
+  };
 }
 export const exportJson = (state: AppState, now?: Date) => JSON.stringify(exportDataset(state, now));
-export const exportFilename = (ymd: string) => `liftlog-export-${ymd}.json`;
+export const exportFilename = (date: string) => `liftlog-export-${date}.json`;
 
 // ---------- validation ----------
 type Check = { ok: true; data: AppState; source: 'export' | 'backup' } | { ok: false; error: string };

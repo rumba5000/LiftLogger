@@ -37,11 +37,28 @@ describe('export format', () => {
 describe('import validation and preview', () => {
   it('accepts a legacy "Copy backup" file', () => {
     const st = SCENARIOS.steady();
-    const backup = JSON.stringify({ app: 'liftlog', v: 3, units: 'lb', days: st.days, routines: [{ name: 'A', items: [] }], profile: st.profile, features: { rir: false }, status: st.status });
+    const backup = JSON.stringify({
+      app: 'liftlog',
+      v: 3,
+      units: 'lb',
+      days: st.days,
+      routines: [{ name: 'A', items: [] }],
+      profile: st.profile,
+      features: { rir: false },
+      status: st.status,
+    });
     const p = parseImport(backup);
     if (!p.ok) throw new Error(p.error);
     expect(p.source).toBe('backup');
-    expect(p.data).toEqual({ units: 'lb', days: st.days, routines: [{ name: 'A', items: [] }], profile: st.profile, feat: { rir: false }, status: st.status, schemaVersion: 1 });
+    expect(p.data).toEqual({
+      units: 'lb',
+      days: st.days,
+      routines: [{ name: 'A', items: [] }],
+      profile: st.profile,
+      feat: { rir: false },
+      status: st.status,
+      schemaVersion: 1,
+    });
   });
 
   it('rejects malformed input with a reason', () => {
@@ -77,7 +94,14 @@ describe('merge', () => {
     units: 'kg',
     prevMode: 'any',
     days: {
-      [TODAY]: { sets: [{ id: 'a', ex: 'X', w: 1, r: 1, t: 1 }, { id: 'b', ex: 'X', w: 2, r: 2, t: 3 }], rt: 'Upper', note: 'local' },
+      [TODAY]: {
+        sets: [
+          { id: 'a', ex: 'X', w: 1, r: 1, t: 1 },
+          { id: 'b', ex: 'X', w: 2, r: 2, t: 3 },
+        ],
+        rt: 'Upper',
+        note: 'local',
+      },
       '2026-03-01': { sets: [{ id: 'c', ex: 'Y', w: 1, r: 1, t: 1 }], rt: '' },
     },
     status: [{ d: '2026-01-01', goal: 'cut', vac: false, fast: false }],
@@ -87,7 +111,14 @@ describe('merge', () => {
   const incoming = (): AppState => ({
     units: 'lb',
     days: {
-      [TODAY]: { sets: [{ id: 'b', ex: 'X', w: 9, r: 9, t: 3 }, { id: 'n', ex: 'X', w: 3, r: 3, t: 2 }], rt: '', dur: 40 },
+      [TODAY]: {
+        sets: [
+          { id: 'b', ex: 'X', w: 9, r: 9, t: 3 },
+          { id: 'n', ex: 'X', w: 3, r: 3, t: 2 },
+        ],
+        rt: '',
+        dur: 40,
+      },
       '2026-02-01': { sets: [{ id: 'd', ex: 'Z', w: 1, r: 1, t: 1 }], rt: 'Lower' },
     },
     status: [{ d: '2026-02-01', goal: 'bulk', vac: false, fast: false }],
@@ -97,7 +128,11 @@ describe('merge', () => {
 
   it('unites days by date and sets by id (incoming wins), keeps device preferences', () => {
     const m = combine(base(), incoming(), 'merge');
-    expect(m.days[TODAY].sets.map(s => [s.id, s.w])).toEqual([['a', 1], ['n', 3], ['b', 9]]);
+    expect(m.days[TODAY].sets.map(s => [s.id, s.w])).toEqual([
+      ['a', 1],
+      ['n', 3],
+      ['b', 9],
+    ]);
     expect(m.days[TODAY]).toMatchObject({ rt: 'Upper', note: 'local', dur: 40 });
     expect(Object.keys(m.days).sort()).toEqual(['2026-02-01', '2026-03-01', TODAY].sort());
     expect(m.status!.map(e => e.d)).toEqual(['2026-01-01', '2026-02-01']);
@@ -109,8 +144,10 @@ describe('merge', () => {
   });
 
   it('never mutates its inputs; replace takes the incoming dataset', () => {
-    const b = base(), i = incoming();
-    const b0 = structuredClone(b), i0 = structuredClone(i);
+    const b = base(),
+      i = incoming();
+    const b0 = structuredClone(b),
+      i0 = structuredClone(i);
     combine(b, i, 'merge');
     expect(b).toEqual(b0);
     expect(i).toEqual(i0);

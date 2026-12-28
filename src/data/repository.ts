@@ -67,10 +67,7 @@ export class Repository {
   private rest: RestTimer = NO_REST;
   private clip: Clipboard | null;
 
-  constructor(
-    storage?: StorageLike | null,
-    private now: () => number = Date.now,
-  ) {
+  constructor(storage?: StorageLike | null, now: () => number = Date.now) {
     this.local = new LocalAdapter(storage === undefined ? undefined : storage);
     this.session = this.local.readSession();
     if (this.session && now() - this.session.start > STALE_SESSION_MS) {

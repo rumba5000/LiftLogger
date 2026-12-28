@@ -3,7 +3,7 @@
 Spec: React + TS + Vite refactor of `legacy/index.html`, with a repository data layer ready for Supabase (no Supabase code), export/import, and a later design pass (Phase 7) from `design/`.
 Branch: `refactor/react`. It is cut from the lit-html branch's Phase 3 commit (`3012a3a`), so no lit UI files ever exist here, and the improved tests/configs were copied from `refactor/typescript`.
 
-**Current phase:** 5 (Supabase readiness) is complete. Phase 6 (build + hygiene) is next.
+**Current phase:** 6 (build and hygiene) is complete. STOPPED for human review before Phase 7 (as the spec requires); `design/` does not exist yet either.
 
 ## Done
 
@@ -20,6 +20,8 @@ Branch: `refactor/react`. It is cut from the lit-html branch's Phase 3 commit (`
 - Phase 4 totals: dist e2e 120/120 (113 characterization + 7 new); legacy 113/113 (7 new-feature tests skipped); unit 131/131.
 - Phase 5: `supabase/schema.sql` is a draft. It has the users, days, sets, routines, profile, profile_log, features and status tables; id/user_id/created_at/updated_at on every user table; tombstones; updated_at triggers; incremental-sync indexes; and RLS so every row is limited to auth.uid(). `docs/supabase-migration.md` covers the field mapping, the offline-first outbox, last-write-wins per set id, tombstones, and the remaining steps. No SDK installed, no code connects.
 
+- Phase 6: single-file build (434 kB, 134 kB gzip; React production runtime, no network code); full e2e on dist; ESLint (TS via type stripping, TSX via rolldown transformSync, inline jsx-uses-vars rule) and Prettier; README (architecture, data flow, rendering model, adding a screen or a feature flag, tests); CHANGELOG.
+
 ## Open issues / notes
 
 - `design/` does not exist yet, so Phase 7 cannot start until it is added.
@@ -28,4 +30,4 @@ Branch: `refactor/react`. It is cut from the lit-html branch's Phase 3 commit (`
 
 ## Next step
 
-Phase 4: React screens one at a time (Log → Progress → Body → Rank → Settings), each screen's e2e green before its commit; tokens in src/theme/tokens.css.
+Wait for the user to approve the Phase 6 report and add `design/` (log.png, progress.png, body.png, rank.png, settings.png, changes.md). Then do Phase 7: tokens first, then Log → Progress → Body → Rank → Settings, styles and markup only.

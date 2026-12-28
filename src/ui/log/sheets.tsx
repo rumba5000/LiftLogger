@@ -124,7 +124,8 @@ export function openPlates() {
       </div>
       <Slot id="pres" style={{ marginTop: '12px' }} />
       <p className="mute">
-        For plate-loaded machines like the T-bar or leg press, pick "Plate-loaded" and enter the plate weight you log. Cable and selector stacks use the machine's own increments.
+        For plate-loaded machines like the T-bar or leg press, pick "Plate-loaded" and enter the plate weight you log. Cable and selector stacks use the
+        machine's own increments.
       </p>
     </>,
   );
@@ -188,7 +189,9 @@ export function openExercisePage(n: string) {
   openSheet(
     <>
       <h2>{n}</h2>
-      <div className="mute">{x ? x.primary.map(groupLabel).join(', ') + (x.secondary.length ? ' · also ' + x.secondary.map(groupLabel).join(', ') : '') : 'Custom exercise'}</div>
+      <div className="mute">
+        {x ? x.primary.map(groupLabel).join(', ') + (x.secondary.length ? ' · also ' + x.secondary.map(groupLabel).join(', ') : '') : 'Custom exercise'}
+      </div>
       {'\n   '}
       <div className="stats" style={{ margin: '10px 0' }}>
         <div className="stat">

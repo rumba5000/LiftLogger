@@ -9,7 +9,12 @@ import { NOW } from './support';
 
 export const memory = (init: Record<string, string> = {}) => {
   const m = new Map(Object.entries(init));
-  return { m, getItem: (k: string) => (m.has(k) ? m.get(k)! : null), setItem: (k: string, v: string) => void m.set(k, v), removeItem: (k: string) => void m.delete(k) };
+  return {
+    m,
+    getItem: (k: string) => (m.has(k) ? m.get(k)! : null),
+    setItem: (k: string, v: string) => void m.set(k, v),
+    removeItem: (k: string) => void m.delete(k),
+  };
 };
 
 /** Legacy-format states, including fields and edge cases the generators don't produce. */

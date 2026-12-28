@@ -84,7 +84,16 @@ export function openDay(d: string) {
 
 // ---------- exercise search and single-set add ----------
 const EQUIPMENT = ['all', 'barbell', 'dumbbell', 'machine', 'cable', 'body only', 'kettlebells', 'bands', 'other'];
-const POPULAR = ['Barbell Bench Press - Medium Grip', 'Barbell Squat', 'Barbell Deadlift', 'Standing Military Press', 'Pullups', 'Bent Over Barbell Row', 'Dumbbell Bicep Curl', 'Leg Press'];
+const POPULAR = [
+  'Barbell Bench Press - Medium Grip',
+  'Barbell Squat',
+  'Barbell Deadlift',
+  'Standing Military Press',
+  'Pullups',
+  'Bent Over Barbell Row',
+  'Dumbbell Bicep Curl',
+  'Leg Press',
+];
 type Listed = { name: string; equipment: string; primary?: string[] };
 
 export function search() {
@@ -136,7 +145,15 @@ export function search() {
   );
 }
 
-const RIR_OPTIONS: [string, string][] = [['', 'RIR?'], ['0', '0 · failure'], ['1', '1'], ['2', '2'], ['3', '3'], ['4', '4'], ['5', '5+']];
+const RIR_OPTIONS: [string, string][] = [
+  ['', 'RIR?'],
+  ['0', '0 · failure'],
+  ['1', '1'],
+  ['2', '2'],
+  ['3', '3'],
+  ['4', '4'],
+  ['5', '5+'],
+];
 /** RIR select for the add form (#rq) and the inline editor (#eq). */
 export const RirOptions = ({ value, id }: { value: number | null | undefined; id: string }) => (
   <select id={id} aria-label="Reps in reserve" style={{ padding: '10px 6px' }} defaultValue={String(value ?? '')}>
@@ -156,7 +173,10 @@ export function pick(n: string) {
   byId('q').hidden = true;
   setText('pname', n);
   const x = EXERCISE_BY_NAME[n];
-  setText('pmus', x ? x.primary.map(groupLabel).join(', ') + (x.secondary.length ? ' · also ' + x.secondary.map(groupLabel).join(', ') : '') : 'Custom exercise');
+  setText(
+    'pmus',
+    x ? x.primary.map(groupLabel).join(', ') + (x.secondary.length ? ' · also ' + x.secondary.map(groupLabel).join(', ') : '') : 'Custom exercise',
+  );
   const h = exerciseHistory(repo.state.days)[n] || [];
   if (h.length) {
     const lastD = h[h.length - 1].d;
@@ -224,7 +244,15 @@ function SetChip({ s, pr }: { s: LoggedSet; pr: boolean }) {
   if (s.id === ui.editingSet)
     return (
       <span className="set" style={{ padding: '6px', gap: '6px' }}>
-        <input type="number" inputMode="decimal" step="any" id="ew" defaultValue={String(s.w)} style={{ width: '84px', padding: '6px 8px' }} aria-label="Weight" />
+        <input
+          type="number"
+          inputMode="decimal"
+          step="any"
+          id="ew"
+          defaultValue={String(s.w)}
+          style={{ width: '84px', padding: '6px 8px' }}
+          aria-label="Weight"
+        />
         {' × '}
         <input type="number" inputMode="numeric" id="er" defaultValue={String(s.r)} style={{ width: '56px', padding: '6px 8px' }} aria-label="Reps" />
         <RirOptions value={s.rir} id="eq" />
@@ -364,7 +392,8 @@ function onDayLogClick(e: Event) {
   if (ds.paste) {
     const has = state.days[ui.day] && state.days[ui.day].sets.length;
     const clip = repo.getClipboard()!;
-    if (has) ask(`Add ${clip.sets.length} sets from ${shortDay(clip.from)} to ${shortDay(ui.day)}? Its ${state.days[ui.day].sets.length} existing sets stay.`, paste);
+    if (has)
+      ask(`Add ${clip.sets.length} sets from ${shortDay(clip.from)} to ${shortDay(ui.day)}? Its ${state.days[ui.day].sets.length} existing sets stay.`, paste);
     else paste();
     return;
   }
@@ -405,7 +434,9 @@ function onDayLogClick(e: Event) {
       rir = parseRir(input('eq').value);
     if (!(w >= 0) || !(r > 0)) return toast('Enter weight and reps');
     const kind = input('et').value as SetKind;
-    const sets = state.days[ui.day].sets.map(s => (s.id === ds.save ? withKind({ ...s, w, r, rir: isOn('rir') ? rir : s.rir }, isOn('types') ? kind : setKind(s)) : s));
+    const sets = state.days[ui.day].sets.map(s =>
+      s.id === ds.save ? withKind({ ...s, w, r, rir: isOn('rir') ? rir : s.rir }, isOn('types') ? kind : setKind(s)) : s,
+    );
     ui.editingSet = null;
     void repo.setDaySets(ui.day, sets);
     toast('Set updated');

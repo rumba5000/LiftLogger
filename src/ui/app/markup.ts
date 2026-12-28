@@ -15,7 +15,8 @@ export function sx(css: string): CSSProperties {
     for (const decl of css.split(';')) {
       const i = decl.indexOf(':');
       if (i < 0) continue;
-      const k = decl.slice(0, i).trim(), v = decl.slice(i + 1).trim();
+      const k = decl.slice(0, i).trim(),
+        v = decl.slice(i + 1).trim();
       (s as Record<string, string>)[k.startsWith('--') ? k : k.replace(/-([a-z])/g, (_, c: string) => c.toUpperCase())] = v;
     }
     cache.set(css, s);

@@ -82,7 +82,9 @@ export function renderInsights() {
     );
   const show = view.showAllInsights ? list : list.slice(0, 4);
   const sn = statusAt(repo.state.status, todayYmd());
-  const ctx = sn.d ? `Context: ${GOAL_NAMES[sn.goal]}${sn.vac ? ', on vacation' : ''}${sn.fast ? ', fasting' : ''} since ${monthDay(sn.d)}. ` : 'Set your status in Settings for better context. ';
+  const ctx = sn.d
+    ? `Context: ${GOAL_NAMES[sn.goal]}${sn.vac ? ', on vacation' : ''}${sn.fast ? ', fasting' : ''} since ${monthDay(sn.d)}. `
+    : 'Set your status in Settings for better context. ';
   const toggle = () => {
     view.showAllInsights = !view.showAllInsights;
     renderInsights();
@@ -434,7 +436,11 @@ function renderReport() {
   el.hidden = false;
   const { label, cur: current, prev: previous, prs, topGains, topMuscle } = periodReport(repo.state.days, view.reportMode, view.reportOffset, Date.now());
   const delta = (v: number, p: number) =>
-    p ? <small className={v >= p ? 'up' : 'down'}>{`${v >= p ? '▲' : '▼'} ${Math.abs(Math.round((v / p - 1) * 100))}%`}</small> : <small className="mute">–</small>;
+    p ? (
+      <small className={v >= p ? 'up' : 'down'}>{`${v >= p ? '▲' : '▼'} ${Math.abs(Math.round((v / p - 1) * 100))}%`}</small>
+    ) : (
+      <small className="mute">–</small>
+    );
   paint(
     'prep .body',
     <>

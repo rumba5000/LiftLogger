@@ -21,13 +21,30 @@ export function renderProfile() {
   input('pbw').value = String(profile.bw || '');
   input('pbf').value = String(profile.bf || '');
   if (repo.state.units === 'kg')
-    paint('hin', <input id="hcm" type="number" inputMode="decimal" placeholder="cm" aria-label="Height in cm" defaultValue={profile.h ? String(Math.round(profile.h)) : ''} />);
+    paint(
+      'hin',
+      <input
+        id="hcm"
+        type="number"
+        inputMode="decimal"
+        placeholder="cm"
+        aria-label="Height in cm"
+        defaultValue={profile.h ? String(Math.round(profile.h)) : ''}
+      />,
+    );
   else {
     const tin = profile.h ? Math.round(profile.h / 2.54) : null;
     paint(
       'hin',
       <>
-        <input id="hft" type="number" inputMode="numeric" placeholder="ft" aria-label="Height feet" defaultValue={tin != null ? String(Math.floor(tin / 12)) : ''} />
+        <input
+          id="hft"
+          type="number"
+          inputMode="numeric"
+          placeholder="ft"
+          aria-label="Height feet"
+          defaultValue={tin != null ? String(Math.floor(tin / 12)) : ''}
+        />
         <input id="hinch" type="number" inputMode="numeric" placeholder="in" aria-label="Height inches" defaultValue={tin != null ? String(tin % 12) : ''} />
       </>,
     );

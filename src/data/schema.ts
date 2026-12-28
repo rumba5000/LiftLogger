@@ -4,18 +4,7 @@
  */
 import type { AppState } from '../domain/types';
 
-export type {
-  AppState,
-  DayLog,
-  Days,
-  LoggedSet,
-  Profile,
-  ProfileLogEntry,
-  Routine,
-  RoutineItem,
-  StatusEntry,
-  Units,
-} from '../domain/types';
+export type { AppState, DayLog, Days, LoggedSet, Profile, ProfileLogEntry, Routine, RoutineItem, StatusEntry, Units } from '../domain/types';
 
 /**
  * Legacy data has no version field (treated as 0).
