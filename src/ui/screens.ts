@@ -5,6 +5,7 @@ import { initSheets } from './log/sheets';
 import { initProgress, renderProgress } from './progress/progress';
 import { initBody, renderBody } from './body/body';
 import { initRank, renderRank } from './rank/rank';
+import { initSettings, renderSettings } from './settings/settings';
 import { registerScreen } from './render';
 import { ui } from './app/store';
 
@@ -21,6 +22,8 @@ export function initScreens(frame: { initTabs(): void; initSheet(): void; initRe
   registerScreen('body', renderBody);
   initRank();
   registerScreen('rank', renderRank);
+  initSettings();
+  registerScreen('more', renderSettings);
   registerScreen('log', () => {
     renderLog();
     renderRoutine();

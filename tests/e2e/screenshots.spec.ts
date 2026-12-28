@@ -4,6 +4,8 @@ import { steady } from '../fixtures/generate';
 
 /** #app is a fixed-height scroll container, so capture the tab as successive viewport pages. */
 async function pages(page: Page, name: string) {
+  // The export/import card is the one new feature (not in legacy); it is screenshotted on its own below.
+  await page.evaluate(() => document.getElementById('xcard')?.style.setProperty('display', 'none'));
   const { sh, ch } = await page.locator('#app').evaluate(e => ({ sh: e.scrollHeight, ch: e.clientHeight }));
   const n = Math.max(1, Math.ceil(sh / ch));
   for (let i = 0; i < n; i++) {
@@ -110,5 +112,12 @@ test.describe('baseline screenshots (390×844)', () => {
     await page.locator('#results button').first().click();
     await page.locator('#app').evaluate(e => (e.scrollTop = 600));
     await expect(page).toHaveScreenshot('picked.png');
+  });
+  test('export and import card (new feature; dist only)', async ({ page }) => {
+    test.skip(process.env.APP !== 'dist', 'not part of legacy');
+    await load(page, { state: 'steady' });
+    await tab(page, 'more');
+    await page.locator('#xcard').scrollIntoViewIfNeeded();
+    await expect(page.locator('#xcard')).toHaveScreenshot('xcard.png');
   });
 });
