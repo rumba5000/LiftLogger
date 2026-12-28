@@ -4,7 +4,7 @@ import { html, render } from 'lit-html';
 import { initDownloads } from './platform/downloads';
 import { fitViewport } from './platform/viewport';
 import { setWakeLock } from './platform/wakeLock';
-import { $, F, initConfirm, store, todayYmd } from './ui/app';
+import { $, isOn, initConfirm, store, todayYmd } from './ui/app';
 import { initSheet } from './ui/components/Sheet';
 import { applyFeatures, initTabs, renderAll } from './ui/render';
 import { initRestTimer, tickRest } from './ui/restTimer';
@@ -12,7 +12,17 @@ import { initSheets } from './ui/sheets';
 import { initBody } from './ui/tabs/body';
 import { grid, initLog } from './ui/tabs/log';
 import {
-  bodyMarkup, confirmMarkup, headerMarkup, logMarkup, progressMarkup, rankMarkup, restBarMarkup, settingsMarkup, sheetMarkup, tabBarMarkup, toastMarkup,
+  bodyMarkup,
+  confirmMarkup,
+  headerMarkup,
+  logMarkup,
+  progressMarkup,
+  rankMarkup,
+  restBarMarkup,
+  settingsMarkup,
+  sheetMarkup,
+  tabBarMarkup,
+  toastMarkup,
 } from './ui/tabs/markup';
 import { initProgress } from './ui/tabs/progress';
 import { initRank } from './ui/tabs/rank';
@@ -50,7 +60,7 @@ initRoutine();
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible') {
     const s = store.session;
-    if (s && s.day === todayYmd() && F('session') && F('wake')) setWakeLock(true);
+    if (s && s.day === todayYmd() && isOn('session') && isOn('wake')) setWakeLock(true);
     tickRest();
   }
 });

@@ -8,8 +8,8 @@ let osc: OscillatorNode | null = null;
 export function initAudio() {
   try {
     if (!ctx) {
-      const C = window.AudioContext || (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
-      if (C) ctx = new C();
+      const AudioCtor = window.AudioContext || (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+      if (AudioCtor) ctx = new AudioCtor();
     }
     if (ctx && ctx.state === 'suspended') ctx.resume();
   } catch {

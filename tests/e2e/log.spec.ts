@@ -9,9 +9,9 @@ test.describe('routine set table', () => {
     expect(await text(page, '#rcard')).toMatchSnapshot('rcard-idle.txt');
     await page.locator('#rchips [data-r="0"]').click();
     expect(await text(page, '#rcard')).toMatchSnapshot('rcard-upper.txt');
-    const vals = await page.locator('#rbody .sr:not(.done)').evaluateAll(rows =>
-      rows.map(r => [...r.querySelectorAll('input,select')].map(i => (i as HTMLInputElement).value).join('|')),
-    );
+    const vals = await page
+      .locator('#rbody .sr:not(.done)')
+      .evaluateAll(rows => rows.map(r => [...r.querySelectorAll('input,select')].map(i => (i as HTMLInputElement).value).join('|')));
     expect(vals.join('\n') + '\n').toMatchSnapshot('upper-pending-values.txt');
   });
 
@@ -322,7 +322,14 @@ test.describe('copy, paste, clear day', () => {
   });
 
   test('clipboard from a previous session is offered after reload', async ({ page }) => {
-    const clip = { from: '2026-03-01', rt: 'Lower', sets: [{ ex: 'Leg Press', w: 300, r: 10, rir: 2 }, { ex: 'Leg Press', w: 150, r: 10, rir: null, wu: true }] };
+    const clip = {
+      from: '2026-03-01',
+      rt: 'Lower',
+      sets: [
+        { ex: 'Leg Press', w: 300, r: 10, rir: 2 },
+        { ex: 'Leg Press', w: 150, r: 10, rir: null, wu: true },
+      ],
+    };
     await load(page, { state: 'empty', extra: { 'liftlog.clip': clip } });
     await expect(page.locator('[data-paste]')).toHaveText('Paste Sun, Mar 1 (2 sets)');
     await page.locator('[data-paste]').click();
@@ -336,7 +343,14 @@ test.describe('month grid', () => {
   test('levels, streaks and navigation', async ({ page }) => {
     await load(page, { state: 'steady' });
     const cells = () =>
-      page.locator('#grid [data-d]').evaluateAll(es => es.map(e => `${e.getAttribute('data-d')} ${e.className.trim().replace(/\s+/g, ' ')} ${(e as HTMLElement).innerText.replace(/\n/g, '/')}`).join('\n') + '\n');
+      page
+        .locator('#grid [data-d]')
+        .evaluateAll(
+          es =>
+            es
+              .map(e => `${e.getAttribute('data-d')} ${e.className.trim().replace(/\s+/g, ' ')} ${(e as HTMLElement).innerText.replace(/\n/g, '/')}`)
+              .join('\n') + '\n',
+        );
     expect(await cells()).toMatchSnapshot('grid-march.txt');
     expect(await text(page, '.streak')).toMatchSnapshot('streak.txt');
     await page.locator('#mprev').click();

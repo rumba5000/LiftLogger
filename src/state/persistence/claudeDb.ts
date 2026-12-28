@@ -31,7 +31,12 @@ export function parseSnapshot(snap: RuntimeSnapshot): RemoteData {
   const out: RemoteData = { days: {}, routines: null, profile: null, features: null, status: null };
   for (const doc of snap.docs) {
     const v = doc.data() as any;
-    if (v && v.date) out.days[v.date] = Object.assign({ sets: v.sets.map((s: object) => ({ ...s })), rt: v.rt || '' }, v.note ? { note: v.note } : {}, v.dur ? { dur: v.dur } : {});
+    if (v && v.date)
+      out.days[v.date] = Object.assign(
+        { sets: v.sets.map((s: object) => ({ ...s })), rt: v.rt || '' },
+        v.note ? { note: v.note } : {},
+        v.dur ? { dur: v.dur } : {},
+      );
     else if (v && v.routines) out.routines = structuredClone(v.routines);
     else if (v && v.profile) out.profile = { ...v.profile };
     else if (v && v.features) out.features = { ...v.features };
@@ -55,10 +60,34 @@ export function createCloudWriter(db: RuntimeDb, path: string) {
         return (day && day.sets.length ? ref.set(dayDoc(date, day)) : ref.delete()).catch(() => {});
       });
     },
-    routines: (routines: Routine[]) => enqueue('routines', () => db.doc(path + '/routines').set({ routines }).catch(() => {})),
-    profile: (profile: Profile) => enqueue('profile', () => db.doc(path + '/profile').set({ profile }).catch(() => {})),
-    status: (status: StatusEntry[]) => enqueue('status', () => db.doc(path + '/status').set({ status }).catch(() => {})),
-    features: (features: Record<string, boolean>) => enqueue('feat', () => db.doc(path + '/features').set({ features }).catch(() => {})),
+    routines: (routines: Routine[]) =>
+      enqueue('routines', () =>
+        db
+          .doc(path + '/routines')
+          .set({ routines })
+          .catch(() => {}),
+      ),
+    profile: (profile: Profile) =>
+      enqueue('profile', () =>
+        db
+          .doc(path + '/profile')
+          .set({ profile })
+          .catch(() => {}),
+      ),
+    status: (status: StatusEntry[]) =>
+      enqueue('status', () =>
+        db
+          .doc(path + '/status')
+          .set({ status })
+          .catch(() => {}),
+      ),
+    features: (features: Record<string, boolean>) =>
+      enqueue('feat', () =>
+        db
+          .doc(path + '/features')
+          .set({ features })
+          .catch(() => {}),
+      ),
   };
 }
 export type CloudWriter = ReturnType<typeof createCloudWriter>;

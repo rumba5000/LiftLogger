@@ -16,8 +16,12 @@ describe('standards', () => {
 
   it('thresholds match legacy for every lift × sex × units × height setting', () => {
     const profiles: [Profile, 'lb' | 'kg'][] = [
-      [{ sex: 'm', bw: 180, h: 178, bf: 15 }, 'lb'], [{ sex: 'm', bw: 82, h: 190, bf: 15 }, 'kg'], [{ sex: 'm', bw: 250, h: null, bf: null }, 'lb'],
-      [{ sex: 'f', bw: 135, h: 150, bf: 25 }, 'lb'], [{ sex: 'f', bw: 60, h: 163, bf: 25 }, 'kg'], [{ sex: 'm', bw: 150, h: 140, bf: 10 }, 'lb'],
+      [{ sex: 'm', bw: 180, h: 178, bf: 15 }, 'lb'],
+      [{ sex: 'm', bw: 82, h: 190, bf: 15 }, 'kg'],
+      [{ sex: 'm', bw: 250, h: null, bf: null }, 'lb'],
+      [{ sex: 'f', bw: 135, h: 150, bf: 25 }, 'lb'],
+      [{ sex: 'f', bw: 60, h: 163, bf: 25 }, 'kg'],
+      [{ sex: 'm', bw: 150, h: 140, bf: 10 }, 'lb'],
     ];
     for (const [profile, units] of profiles)
       for (const rkH of [undefined, false]) {
@@ -73,8 +77,30 @@ describe('tiers and score', () => {
   });
 });
 
-type LegacyLift = { n: string; v: number; b: number[]; sc: number; grp: string; kind: string; src: string; d: string; reps: number; cf: { lvl: string; why: string[] } };
-const mapLift = (l: LegacyLift) => ({ name: l.n, e1rm: l.v, bounds: l.b, score: l.sc, group: l.grp, kind: l.kind, source: l.src, date: l.d, reps: l.reps, confidence: { level: l.cf.lvl, why: l.cf.why } });
+type LegacyLift = {
+  n: string;
+  v: number;
+  b: number[];
+  sc: number;
+  grp: string;
+  kind: string;
+  src: string;
+  d: string;
+  reps: number;
+  cf: { lvl: string; why: string[] };
+};
+const mapLift = (l: LegacyLift) => ({
+  name: l.n,
+  e1rm: l.v,
+  bounds: l.b,
+  score: l.sc,
+  group: l.grp,
+  kind: l.kind,
+  source: l.src,
+  date: l.d,
+  reps: l.reps,
+  confidence: { level: l.cf.lvl, why: l.cf.why },
+});
 
 describe('rankData / scoreAt parity on fixtures', () => {
   const states: [string, LegacyState][] = Object.entries(SCENARIOS).map(([k, f]) => [k, f()]);
@@ -111,8 +137,7 @@ describe('FFMI', () => {
   });
   it('band edges match legacy', () => {
     for (const sex of ['m', 'f'] as const)
-      for (const [edge] of FFMI_BANDS[sex])
-        for (const v of [edge - 0.001, edge, edge + 0.001]) expect(bandOf(v, sex)).toEqual(L.bandOf(v, sex));
+      for (const [edge] of FFMI_BANDS[sex]) for (const v of [edge - 0.001, edge, edge + 0.001]) expect(bandOf(v, sex)).toEqual(L.bandOf(v, sex));
     expect(bandOf(30, 'm')).toEqual({ k: 5, frac: 1 });
     expect(bandOf(10, 'm')).toEqual({ k: 0, frac: 0 });
   });

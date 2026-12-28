@@ -7,7 +7,7 @@ import type { AppState, DayLog, StatusEntry } from '../../domain/types';
 import { downloadsAvailable, saveFile } from '../../platform/downloads';
 import { setWakeLock } from '../../platform/wakeLock';
 import { FEATURE_DEPENDS_ON, FEATURES } from '../../state/features';
-import { $, ask, F, input, paint, store, toast } from '../app';
+import { $, ask, isOn, input, paint, store, toast } from '../app';
 import { featureToggle } from '../components/Toggle';
 import { monthDay } from '../format';
 import { renderAll, applyFeatures } from '../render';
@@ -19,12 +19,21 @@ import { renderProfile } from './rank';
 function renderStatus() {
   const cur = statusAt(store.state.status, toYmd(new Date()));
   if (!input('sdate').value) input('sdate').value = toYmd(new Date());
-  paint($('sgoal'), GOALS.map(([k, l]) => html`<button data-g=${k} class=${cur.goal === k ? 'on' : ''}>${l}</button>`));
+  paint(
+    $('sgoal'),
+    GOALS.map(([k, l]) => html`<button data-g=${k} class=${cur.goal === k ? 'on' : ''}>${l}</button>`),
+  );
   for (const b of document.querySelectorAll<HTMLElement>('[data-sf]')) b.setAttribute('aria-checked', String(!!cur[b.dataset.sf as 'vac' | 'fast']));
-  const recent = (store.state.status || []).slice().sort((a, b) => (a.d < b.d ? 1 : -1)).slice(0, 6);
-  paint($('shist'), recent.length
-    ? html`${recent.map((e, i) => html`${`${i ? ' · ' : 'History: '}${monthDay(e.d)}: ${GOAL_NAMES[e.goal]}${e.vac ? ', vacation' : ''}${e.fast ? ', fasting' : ''} `}<button data-sx=${e.d} style="min-height:28px;padding:0 8px;font-size:12px" aria-label="Remove this entry">✕</button>`)}`
-    : '');
+  const recent = (store.state.status || [])
+    .slice()
+    .sort((a, b) => (a.d < b.d ? 1 : -1))
+    .slice(0, 6);
+  paint(
+    $('shist'),
+    recent.length
+      ? html`${recent.map((e, i) => html`${`${i ? ' · ' : 'History: '}${monthDay(e.d)}: ${GOAL_NAMES[e.goal]}${e.vac ? ', vacation' : ''}${e.fast ? ', fasting' : ''} `}<button data-sx=${e.d} style="min-height:28px;padding:0 8px;font-size:12px" aria-label="Remove this entry">✕</button>`)}`
+      : '',
+  );
 }
 /** Dated change: applies from the chosen date, inheriting whatever was in effect then. */
 function setStatus(patch: Partial<StatusEntry>) {
@@ -39,11 +48,14 @@ function setStatus(patch: Partial<StatusEntry>) {
 
 // ---------- features ----------
 function renderFeatures() {
-  paint($('feats'), FEATURES.map(({ key, name, description }) => {
-    const parent = FEATURE_DEPENDS_ON[key];
-    const off = !!parent && !F(parent);
-    return html`<div class="feat" style=${off ? 'opacity:.45' : ''}><div><b>${name}</b><p>${description + (off ? ` Needs ${FEATURES.find(f => f.key === parent)!.name} on.` : '')}</p></div>${featureToggle({ key, label: name, checked: F(key), disabled: off })}</div>`;
-  }));
+  paint(
+    $('feats'),
+    FEATURES.map(({ key, name, description }) => {
+      const parent = FEATURE_DEPENDS_ON[key];
+      const off = !!parent && !isOn(parent);
+      return html`<div class="feat" style=${off ? 'opacity:.45' : ''}><div><b>${name}</b><p>${description + (off ? ` Needs ${FEATURES.find(f => f.key === parent)!.name} on.` : '')}</p></div>${featureToggle({ key, label: name, checked: isOn(key), disabled: off })}</div>`;
+    }),
+  );
 }
 
 export function renderSettings() {
@@ -55,8 +67,17 @@ export function renderSettings() {
 
 // ---------- backup ----------
 const backupJson = () => {
-  const S = store.state;
-  return JSON.stringify({ app: 'liftlog', v: 3, units: S.units, days: S.days, routines: store.routines(), profile: S.profile || null, features: S.feat || {}, status: S.status || [] });
+  const state = store.state;
+  return JSON.stringify({
+    app: 'liftlog',
+    v: 3,
+    units: state.units,
+    days: state.days,
+    routines: store.routines(),
+    profile: state.profile || null,
+    features: state.feat || {},
+    status: state.status || [],
+  });
 };
 function replaceAllDays(days: AppState['days']) {
   store.replaceDays(days);
@@ -68,9 +89,24 @@ function replaceAllDays(days: AppState['days']) {
 function sampleDays() {
   const days: Record<string, DayLog> = {};
   const plan: [string, number, number][][] = [
-    [['Barbell Bench Press - Medium Grip', 155, 2.5], ['Bent Over Barbell Row', 135, 2.5], ['Standing Military Press', 95, 1.2], ['Dumbbell Bicep Curl', 30, 0.4]],
-    [['Barbell Squat', 205, 5], ['Romanian Deadlift', 165, 3], ['Leg Press', 320, 8], ['Barbell Seated Calf Raise', 90, 2]],
-    [['Barbell Deadlift', 255, 5], ['Pullups', 0, 0], ['Dips - Triceps Version', 0, 0], ['Side Lateral Raise', 15, 0.3]],
+    [
+      ['Barbell Bench Press - Medium Grip', 155, 2.5],
+      ['Bent Over Barbell Row', 135, 2.5],
+      ['Standing Military Press', 95, 1.2],
+      ['Dumbbell Bicep Curl', 30, 0.4],
+    ],
+    [
+      ['Barbell Squat', 205, 5],
+      ['Romanian Deadlift', 165, 3],
+      ['Leg Press', 320, 8],
+      ['Barbell Seated Calf Raise', 90, 2],
+    ],
+    [
+      ['Barbell Deadlift', 255, 5],
+      ['Pullups', 0, 0],
+      ['Dips - Triceps Version', 0, 0],
+      ['Side Lateral Raise', 15, 0.3],
+    ],
   ];
   let i = 0;
   const start = new Date();
@@ -85,7 +121,8 @@ function sampleDays() {
     const sets = [];
     for (const [n, b, inc] of p) {
       const w = Math.round((b + inc * wk * (0.8 + Math.random() * 0.4)) / 2.5) * 2.5;
-      for (let s = 0; s < 3; s++) sets.push({ id: uid(), ex: n, w, r: b ? Math.max(3, 8 - s - (Math.random() < 0.3 ? 1 : 0)) : 8 + Math.round(wk / 2) - s, t: d.getTime() + s });
+      for (let s = 0; s < 3; s++)
+        sets.push({ id: uid(), ex: n, w, r: b ? Math.max(3, 8 - s - (Math.random() < 0.3 ? 1 : 0)) : 8 + Math.round(wk / 2) - s, t: d.getTime() + s });
     }
     days[toYmd(d)] = { sets, rt: '' };
   }
@@ -114,9 +151,9 @@ export function initSettings() {
     store.toggleFeature(k);
     applyFeatures();
     renderFeatures();
-    if (k === 'rest' && !F('rest')) stopRest();
-    if (k === 'session' && !F('session')) setWakeLock(false);
-    toast(FEATURES.find(f => f.key === k)!.name + (F(k) ? ' on' : ' off'));
+    if (k === 'rest' && !isOn('rest')) stopRest();
+    if (k === 'session' && !isOn('session')) setWakeLock(false);
+    toast(FEATURES.find(f => f.key === k)!.name + (isOn(k) ? ' on' : ' off'));
   };
   $('pmode').onclick = e => {
     const b = (e.target as HTMLElement).closest('button');
@@ -170,6 +207,14 @@ export function initSettings() {
       toast('That doesn’t look like a backup');
     }
   };
-  $('wipe').onclick = () => ask('Delete every logged set?', () => { replaceAllDays({}); toast('Cleared'); });
-  $('demo').onclick = () => ask('Replace your log with 10 weeks of sample workouts?', () => { replaceAllDays(sampleDays()); toast('Sample data loaded'); });
+  $('wipe').onclick = () =>
+    ask('Delete every logged set?', () => {
+      replaceAllDays({});
+      toast('Cleared');
+    });
+  $('demo').onclick = () =>
+    ask('Replace your log with 10 weeks of sample workouts?', () => {
+      replaceAllDays(sampleDays());
+      toast('Sample data loaded');
+    });
 }

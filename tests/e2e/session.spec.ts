@@ -100,10 +100,15 @@ test.describe('rest timer', () => {
   test('superset: no rest between linked exercises', async ({ page }) => {
     const st = steady();
     st.feat = { rest: true };
-    st.routines = [{ name: 'SS', items: [
-      { ex: 'Butterfly', sets: 2, w: 150, r: 10, note: '', ss: true },
-      { ex: 'T-Bar Row with Handle', sets: 2, w: 90, r: 8, note: '' },
-    ] }];
+    st.routines = [
+      {
+        name: 'SS',
+        items: [
+          { ex: 'Butterfly', sets: 2, w: 150, r: 10, note: '', ss: true },
+          { ex: 'T-Bar Row with Handle', sets: 2, w: 90, r: 8, note: '' },
+        ],
+      },
+    ];
     await load(page, { state: st });
     await page.locator('#rchips [data-r="0"]').click();
     expect(await text(page, '#rbody')).toMatchSnapshot('superset-body.txt');
@@ -115,7 +120,10 @@ test.describe('rest timer', () => {
   });
 
   test('a running timer is restored from storage', async ({ page }) => {
-    await load(page, { state: { ...steady(), feat: { rest: true } }, extra: { 'liftlog.rest': { end: NOW + 42_000, total: 90, label: 'Rest after Leg Press' } } });
+    await load(page, {
+      state: { ...steady(), feat: { rest: true } },
+      extra: { 'liftlog.rest': { end: NOW + 42_000, total: 90, label: 'Rest after Leg Press' } },
+    });
     await expect(page.locator('#restT')).toHaveText('0:42');
   });
 });

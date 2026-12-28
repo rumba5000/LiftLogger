@@ -8,8 +8,7 @@ describe('oneRm', () => {
   it('matches legacy e1 over a grid of weight × reps × RIR', () => {
     const rirs = [undefined, null, '', 0, 1, 2, 3, 4, 5, 9, '2', '5'];
     for (const w of [0, 2.5, 45, 100, 137.5, 315])
-      for (const r of [0, 1, 2, 5, 8, 12, 20, 30])
-        for (const q of rirs) expect(estimateOneRm(w, r, q as never)).toBe(L.e1(w, r, q));
+      for (const r of [0, 1, 2, 5, 8, 12, 20, 30]) for (const q of rirs) expect(estimateOneRm(w, r, q as never)).toBe(L.e1(w, r, q));
   });
 
   it('caps RIR at 4 (RIR 4, 5 and 9 give the same estimate)', () => {

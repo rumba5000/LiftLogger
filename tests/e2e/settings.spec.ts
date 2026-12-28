@@ -2,16 +2,43 @@ import type { Page } from '@playwright/test';
 import { test, expect, load, state, tab, text, toast, confirmYes } from './helpers';
 import { steady, TODAY, addDays, type LegacyState } from '../fixtures/generate';
 
-const FLAGS = ['session', 'wake', 'rest', 'types', 'rir', 'ss', 'notes', 'plates', 'expages', 'insights', 'movers', 'e1x', 'records', 'effort', 'dist', 'balance', 'duration', 'strend', 'report', 'rank', 'ffmi', 'focus', 'conf'];
+const FLAGS = [
+  'session',
+  'wake',
+  'rest',
+  'types',
+  'rir',
+  'ss',
+  'notes',
+  'plates',
+  'expages',
+  'insights',
+  'movers',
+  'e1x',
+  'records',
+  'effort',
+  'dist',
+  'balance',
+  'duration',
+  'strend',
+  'report',
+  'rank',
+  'ffmi',
+  'focus',
+  'conf',
+];
 
 function flagState(): LegacyState {
   const st = steady();
   st.routines = [
-    { name: 'Upper', items: [
-      { ex: 'Butterfly', sets: 2, w: 190, r: 5, note: 'Chest fly', ss: true },
-      { ex: 'Incline Dumbbell Press', sets: 2, w: 70, r: 5, note: '' },
-      { ex: 'Wide-Grip Lat Pulldown', sets: 2, w: 155, r: 7, note: 'Pulldowns' },
-    ] },
+    {
+      name: 'Upper',
+      items: [
+        { ex: 'Butterfly', sets: 2, w: 190, r: 5, note: 'Chest fly', ss: true },
+        { ex: 'Incline Dumbbell Press', sets: 2, w: 70, r: 5, note: '' },
+        { ex: 'Wide-Grip Lat Pulldown', sets: 2, w: 155, r: 7, note: 'Pulldowns' },
+      ],
+    },
     { name: 'Lower', items: [{ ex: 'Leg Press', sets: 2, w: 230, r: 6, note: '' }] },
   ];
   return st;
@@ -69,7 +96,9 @@ test.describe('feature toggles', () => {
     await load(page, { state: flagState() });
     await tab(page, 'more');
     expect(await text(page, '#feats')).toMatchSnapshot('feats.txt');
-    const checked = await page.locator('#feats [data-f]').evaluateAll(bs => bs.map(b => `${b.getAttribute('data-f')}=${b.getAttribute('aria-checked')}`).join('\n'));
+    const checked = await page
+      .locator('#feats [data-f]')
+      .evaluateAll(bs => bs.map(b => `${b.getAttribute('data-f')}=${b.getAttribute('aria-checked')}`).join('\n'));
     expect(checked + '\n').toMatchSnapshot('feats-defaults.txt');
   });
 
@@ -116,7 +145,14 @@ test.describe('feature toggles', () => {
   test('wake lock requested on session start only when session+wake are on', async ({ page }) => {
     await page.addInitScript(() => {
       (window as any).__wake = [];
-      Object.defineProperty(navigator, 'wakeLock', { value: { request: async (t: string) => { (window as any).__wake.push(t); return { release: async () => (window as any).__wake.push('release') }; } } });
+      Object.defineProperty(navigator, 'wakeLock', {
+        value: {
+          request: async (t: string) => {
+            (window as any).__wake.push(t);
+            return { release: async () => (window as any).__wake.push('release') };
+          },
+        },
+      });
     });
     await load(page, { state: flagState() });
     await routineOpen(page);
@@ -203,7 +239,16 @@ test.describe('units, previous column, backup', () => {
     expect(b.days).toEqual(st.days);
     expect(JSON.stringify({ ...b, days: undefined }, null, 1)).toMatchSnapshot('backup-meta.json');
     // restore a different backup
-    const other = { app: 'liftlog', v: 3, units: 'kg', days: { '2026-01-05': { sets: [{ id: 'x', ex: 'Leg Press', w: 100, r: 10, t: 5 }], rt: 'Lower', note: 'n', dur: 50 } }, routines: [{ name: 'A', items: [] }], profile: { sex: 'f', bw: 60, h: 160, bf: 25, log: [] }, features: { rir: false }, status: [{ d: '2026-01-01', goal: 'cut', vac: false, fast: false }] };
+    const other = {
+      app: 'liftlog',
+      v: 3,
+      units: 'kg',
+      days: { '2026-01-05': { sets: [{ id: 'x', ex: 'Leg Press', w: 100, r: 10, t: 5 }], rt: 'Lower', note: 'n', dur: 50 } },
+      routines: [{ name: 'A', items: [] }],
+      profile: { sex: 'f', bw: 60, h: 160, bf: 25, log: [] },
+      features: { rir: false },
+      status: [{ d: '2026-01-01', goal: 'cut', vac: false, fast: false }],
+    };
     await page.locator('#imp').fill('{"nope":1}');
     await page.locator('#impBtn').click();
     expect(await toast(page)).toBe('That doesn’t look like a backup');

@@ -9,7 +9,11 @@
     "test:unit": "vitest run",
     "test:e2e:legacy": "APP=legacy playwright test",
     "test:e2e:dist": "APP=dist playwright test",
-    "typecheck": "tsc -p ."
+    "typecheck": "tsc -p .",
+    "lint": "NODE_NO_WARNINGS=1 eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "npm run typecheck && npm run lint && npm run format:check && npm test"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.1",

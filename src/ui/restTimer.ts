@@ -1,7 +1,7 @@
 /** Rest timer bar: end-time based so it survives reloads; the beep is scheduled through Web Audio. */
 import { cancelBeep, initAudio, scheduleBeep } from '../platform/audio';
 import { NO_REST } from '../state/store';
-import { $, F, store } from './app';
+import { $, isOn, store } from './app';
 
 let interval: ReturnType<typeof setInterval> | null = null;
 
@@ -18,7 +18,7 @@ export function stopRest() {
 }
 export function tickRest() {
   const el = $('restbar');
-  if (!F('rest') && store.rest.end) store.setRest(NO_REST, 'memory');
+  if (!isOn('rest') && store.rest.end) store.setRest(NO_REST, 'memory');
   const rest = store.rest;
   if (!rest.end) {
     el.hidden = true;

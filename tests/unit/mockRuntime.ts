@@ -9,15 +9,26 @@ export function mockRuntime(remote: Record<string, unknown> = {}) {
   });
   const db = {
     doc: (path: string) => ({
-      set: async (v: unknown) => { log.push({ op: 'set', path, v: structuredClone(v) }); docs.set(path, structuredClone(v)); },
-      delete: async () => { log.push({ op: 'delete', path }); docs.delete(path); },
+      set: async (v: unknown) => {
+        log.push({ op: 'set', path, v: structuredClone(v) });
+        docs.set(path, structuredClone(v));
+      },
+      delete: async () => {
+        log.push({ op: 'delete', path });
+        docs.delete(path);
+      },
     }),
     collection: (prefix: string) => ({
-      onSnapshot: (cb: (s: unknown) => void) => { listener = cb; setTimeout(() => cb(snap(prefix)), 0); return () => {}; },
+      onSnapshot: (cb: (s: unknown) => void) => {
+        listener = cb;
+        setTimeout(() => cb(snap(prefix)), 0);
+        return () => {};
+      },
     }),
   };
   return {
-    docs, log,
+    docs,
+    log,
     emit: (prefix: string) => listener && listener(snap(prefix)),
     claude: { use: async (n: string) => (n === 'db' ? db : n === 'user' ? { id: async () => 'u1' } : n === 'downloads' ? { save: async () => {} } : null) },
   };

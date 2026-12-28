@@ -13,8 +13,16 @@ import { createLocal, KEYS, type StorageLike } from './persistence/local';
 import { featureOn } from './features';
 import { migrate } from './schema';
 
-export interface RestTimer { end: number; total: number; label: string }
-export interface Clipboard { from: string; rt: string; sets: Omit<LoggedSet, 'id' | 't'>[] }
+export interface RestTimer {
+  end: number;
+  total: number;
+  label: string;
+}
+export interface Clipboard {
+  from: string;
+  rt: string;
+  sets: Omit<LoggedSet, 'id' | 't'>[];
+}
 export const NO_REST: RestTimer = { end: 0, total: 0, label: '' };
 
 export interface CloudHooks {
@@ -28,12 +36,12 @@ export interface CloudHooks {
 
 export function createStore(storage?: StorageLike | null, now: () => number = Date.now) {
   const local = createLocal(storage === undefined ? undefined : storage);
-  let S: AppState = migrate(local.read(KEYS.state));
+  const state: AppState = migrate(local.read(KEYS.state));
   let cloud: CloudWriter | null = null;
 
   let session: Session | null = local.read<Session>(KEYS.session);
   const saveSession = () => local.write(KEYS.session, session);
-  if (session && now() - session.start > STALE_SESSION_MS) (session = null), saveSession(); // stale session from another day
+  if (session && now() - session.start > STALE_SESSION_MS) ((session = null), saveSession()); // stale session from another day
 
   let rest: RestTimer = NO_REST;
   {
@@ -42,111 +50,111 @@ export function createStore(storage?: StorageLike | null, now: () => number = Da
   }
   let clip: Clipboard | null = local.read<Clipboard>(KEYS.clipboard);
 
-  const persist = () => local.write(KEYS.state, S);
+  const persist = () => local.write(KEYS.state, state);
 
   const store = {
     get state() {
-      return S;
+      return state;
     },
     persist,
-    routines: (): Routine[] => S.routines || DEFAULT_ROUTINES,
-    feature: (key: string) => featureOn(S.feat, key),
+    routines: (): Routine[] => state.routines || DEFAULT_ROUTINES,
+    feature: (key: string) => featureOn(state.feat, key),
 
     // ---------- days ----------
     /** Persist and queue the cloud write for one date. */
     pushDay(d: string) {
       persist();
-      if (cloud) cloud.day(d, () => S.days[d]);
+      if (cloud) cloud.day(d, () => state.days[d]);
     },
     /** Replace a day's sets; empty deletes the day. Keeps rt (unless given), note and dur. */
     setDay(d: string, sets: LoggedSet[], rt?: string) {
-      const o: Partial<DayLog> = S.days[d] || {};
-      if (sets.length) S.days[d] = Object.assign({ sets, rt: rt || o.rt || '' }, o.note ? { note: o.note } : {}, o.dur ? { dur: o.dur } : {});
-      else delete S.days[d];
+      const o: Partial<DayLog> = state.days[d] || {};
+      if (sets.length) state.days[d] = Object.assign({ sets, rt: rt || o.rt || '' }, o.note ? { note: o.note } : {}, o.dur ? { dur: o.dur } : {});
+      else delete state.days[d];
       store.pushDay(d);
     },
     /** Replace all days (restore / clear / demo); every old and new date is synced. */
     replaceDays(days: AppState['days']) {
-      const old = Object.keys(S.days);
-      S.days = days;
+      const old = Object.keys(state.days);
+      state.days = days;
       for (const d of new Set([...old, ...Object.keys(days)])) store.pushDay(d);
       persist();
     },
 
     /** Tag a day with a routine name ('' = none). */
     setDayTag(d: string, rt: string) {
-      S.days[d].rt = rt;
+      state.days[d].rt = rt;
       store.pushDay(d);
     },
     setDayDuration(d: string, minutes: number) {
-      S.days[d].dur = minutes;
+      state.days[d].dur = minutes;
       store.pushDay(d);
     },
     /** Empty note removes the field. */
     setDayNote(d: string, note: string) {
-      if (note) S.days[d].note = note;
-      else delete S.days[d].note;
+      if (note) state.days[d].note = note;
+      else delete state.days[d].note;
       store.pushDay(d);
     },
 
     // ---------- preferences (local only, as legacy) ----------
     setUnits(units: AppState['units']) {
-      S.units = units;
+      state.units = units;
       persist();
     },
     setPrevMode(mode: 'same' | 'any') {
-      S.prevMode = mode;
+      state.prevMode = mode;
       persist();
     },
     setBar(bar: number) {
-      S.pbar = bar;
+      state.pbar = bar;
       persist();
     },
     toggleRankMachines() {
-      S.rkM = S.rkM === false;
+      state.rkM = state.rkM === false;
       persist();
     },
     toggleRankHeight() {
-      S.rkH = S.rkH === false;
+      state.rkH = state.rkH === false;
       persist();
     },
     /** Replace the dated status list and sync it. */
     setStatusList(list: NonNullable<AppState['status']>) {
-      S.status = list;
+      state.status = list;
       persist();
       store.saveStatus();
     },
     setUnitsFromBackup(units: AppState['units']) {
-      S.units = units;
+      state.units = units;
     },
     setFeatures(features: Record<string, boolean>) {
-      S.feat = features;
+      state.feat = features;
       store.saveFeatures();
     },
     setStatusFromBackup(status: NonNullable<AppState['status']>) {
-      S.status = status;
+      state.status = status;
       store.saveStatus();
     },
 
     // ---------- singleton docs ----------
     saveRoutines(rs: Routine[]) {
-      S.routines = rs;
+      state.routines = rs;
       persist();
       if (cloud) cloud.routines(rs);
     },
     saveProfile(p: Profile) {
-      S.profile = p;
+      state.profile = p;
       persist();
       if (cloud) cloud.profile(p);
     },
     saveStatus() {
-      if (cloud) cloud.status(S.status || []);
+      if (cloud) cloud.status(state.status || []);
     },
     saveFeatures() {
-      if (cloud) cloud.features(S.feat || {});
+      if (cloud) cloud.features(state.feat || {});
     },
     toggleFeature(key: string) {
-      S.feat = Object.assign({}, S.feat, { [key]: !store.feature(key) });
+      state.feat = Object.assign({}, state.feat, { [key]: !store.feature(key) });
       persist();
       store.saveFeatures();
     },
@@ -181,7 +189,8 @@ export function createStore(storage?: StorageLike | null, now: () => number = Da
     async connectCloud(hooks: CloudHooks) {
       try {
         const rt = runtime();
-        const db = await rt.use('db'), user = await rt.use('user');
+        const db = await rt.use('db'),
+          user = await rt.use('user');
         if (!db || !user) return;
         const id = await user.id();
         if (!id) return;
@@ -195,21 +204,21 @@ export function createStore(storage?: StorageLike | null, now: () => number = Da
             if (first && !cached) {
               first = false;
               cloud = createCloudWriter(db, path);
-              for (const d of Object.keys(S.days)) if (!r.days[d]) store.pushDay(d); // upload anything only on this device
-              if (!r.routines && S.routines) store.saveRoutines(S.routines);
-              if (!r.profile && S.profile) store.saveProfile(S.profile);
-              if (!r.features && S.feat) store.saveFeatures();
-              if (!r.status && S.status) store.saveStatus();
+              for (const d of Object.keys(state.days)) if (!r.days[d]) store.pushDay(d); // upload anything only on this device
+              if (!r.routines && state.routines) store.saveRoutines(state.routines);
+              if (!r.profile && state.profile) store.saveProfile(state.profile);
+              if (!r.features && state.feat) store.saveFeatures();
+              if (!r.status && state.status) store.saveStatus();
               hooks.onSynced();
             }
-            for (const d in r.days) S.days[d] = r.days[d];
-            if (r.routines) S.routines = r.routines;
-            if (r.profile) S.profile = r.profile;
+            for (const d in r.days) state.days[d] = r.days[d];
+            if (r.routines) state.routines = r.routines;
+            if (r.profile) state.profile = r.profile;
             if (r.features) {
-              S.feat = r.features;
+              state.feat = r.features;
               hooks.onFeatures();
             }
-            if (r.status) S.status = r.status;
+            if (r.status) state.status = r.status;
             persist();
             hooks.onRemote();
           },

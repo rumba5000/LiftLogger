@@ -6,7 +6,7 @@ import { exerciseHistory, NEXT_KIND, setKind, uid, withKind, workingSets } from 
 import type { SetKind } from '../../domain/types';
 import { initAudio } from '../../platform/audio';
 import { setWakeLock } from '../../platform/wakeLock';
-import { $, ask, F, paint, pendingFor, store, toast, todayYmd, ui, undoToast } from '../app';
+import { $, ask, isOn, paint, pendingFor, store, toast, todayYmd, ui, undoToast } from '../app';
 import { setTable } from '../components/SetTable';
 import { fmt } from '../format';
 import { startRest } from '../restTimer';
@@ -19,25 +19,33 @@ export function renderSessionBar() {
   const el = $('sessbar');
   if (!el) return;
   const sess = store.session;
-  if (sess && sess.day === ui.day && F('session')) {
+  if (sess && sess.day === ui.day && isOn('session')) {
     const m = Math.floor((Date.now() - sess.start) / 60000);
     const sets = workingSets(store.state.days, ui.day);
     const vol = sets.reduce((a, x) => a + x.w * x.r, 0);
-    paint(el, html`<div class="sb"><span class="dot"></span><div style="flex:1;min-width:0"><b>${sess.rt || 'Workout'}</b> <span class="mute">${`${Math.floor(m / 60) ? Math.floor(m / 60) + 'h ' : ''}${m % 60} min · ${sets.length} sets · ${fmt(vol)} ${store.state.units}`}</span></div><button id="platesBtn">Plates</button><button class="pri" id="finishBtn">Finish</button></div>`);
-    if (!sessionTick) sessionTick = setInterval(() => {
-      const s = store.session;
-      if (s && s.day === ui.day && ui.tab === 'log') renderSessionBar();
-    }, 30000);
-  } else if (ui.activeRoutine != null && !ui.editingRoutines && F('session'))
-    paint(el, html`<div class="sb"><div style="flex:1" class="mute">Check off sets as you go, or start the clock first.</div><button id="platesBtn">Plates</button><button class="pri" id="startBtn">Start workout</button></div>`);
-  else if (ui.activeRoutine != null && !ui.editingRoutines && F('plates')) paint(el, html`<div class="sb" style="justify-content:flex-end"><button id="platesBtn">Plates</button></div>`);
+    paint(
+      el,
+      html`<div class="sb"><span class="dot"></span><div style="flex:1;min-width:0"><b>${sess.rt || 'Workout'}</b> <span class="mute">${`${Math.floor(m / 60) ? Math.floor(m / 60) + 'h ' : ''}${m % 60} min · ${sets.length} sets · ${fmt(vol)} ${store.state.units}`}</span></div><button id="platesBtn">Plates</button><button class="pri" id="finishBtn">Finish</button></div>`,
+    );
+    if (!sessionTick)
+      sessionTick = setInterval(() => {
+        const s = store.session;
+        if (s && s.day === ui.day && ui.tab === 'log') renderSessionBar();
+      }, 30000);
+  } else if (ui.activeRoutine != null && !ui.editingRoutines && isOn('session'))
+    paint(
+      el,
+      html`<div class="sb"><div style="flex:1" class="mute">Check off sets as you go, or start the clock first.</div><button id="platesBtn">Plates</button><button class="pri" id="startBtn">Start workout</button></div>`,
+    );
+  else if (ui.activeRoutine != null && !ui.editingRoutines && isOn('plates'))
+    paint(el, html`<div class="sb" style="justify-content:flex-end"><button id="platesBtn">Plates</button></div>`);
   else paint(el, '');
 }
 
 export function startSession(routineName: string) {
-  if (!F('session') || (store.session && store.session.day === ui.day)) return;
+  if (!isOn('session') || (store.session && store.session.day === ui.day)) return;
   store.setSession({ day: ui.day, rt: routineName, start: Date.now() });
-  if (F('wake')) setWakeLock(true);
+  if (isOn('wake')) setWakeLock(true);
   renderSessionBar();
 }
 
@@ -49,9 +57,13 @@ export function renderRoutine() {
     if (i >= 0) ui.activeRoutine = i;
   }
   if (ui.activeRoutine != null && ui.activeRoutine >= rs.length) ui.activeRoutine = null;
-  const ar = ui.activeRoutine, editing = ui.editingRoutines;
+  const ar = ui.activeRoutine,
+    editing = ui.editingRoutines;
   const nu = nextRoutineIndex(store.state.days, rs, ui.day);
-  paint($('rchips'), html`${rs.map((r, i) => html`<button data-r=${i} class=${`${i === ar ? 'on' : ''} ${i === nu && ar == null ? 'next' : ''}`}>${r.name}</button>`)}${editing ? html`<button data-new="1">+ New</button>` : ''}`);
+  paint(
+    $('rchips'),
+    html`${rs.map((r, i) => html`<button data-r=${i} class=${`${i === ar ? 'on' : ''} ${i === nu && ar == null ? 'next' : ''}`}>${r.name}</button>`)}${editing ? html`<button data-new="1">+ New</button>` : ''}`,
+  );
   $('redit').textContent = editing ? 'Done' : 'Edit';
   $('rhint').textContent = ar == null ? 'Next up: ' + (rs[nu] ? rs[nu].name : '') + '. Tap a routine to start.' : '';
   if (ar == null) {
@@ -60,12 +72,15 @@ export function renderRoutine() {
     return;
   }
   const r = rs[ar];
-  const ssOn = F('ss');
+  const ssOn = isOn('ss');
   let body: unknown;
   if (editing) {
     body = html`<div class="ed" style="margin:8px 0"><input id="rname" value=${r.name} aria-label="Routine name" style="flex:1"><button data-del-r="1">Delete routine</button></div>${r.items.map(
-      (it, i) => html`<div class=${`ri ${ssOn && (it.ss || (i && r.items[i - 1].ss)) ? 'ss' : ''}`}><div class="rh"><b>${it.ex}</b><span class="cnt">${it.sets + ' sets'}</span></div>
-    <div class="ed"><button data-up=${i} ?disabled=${!i}>Move up</button><button data-swap=${i}>Swap</button><button data-ns=${i}>${it.sets + ' sets'}</button>${F('rest') ? html`<button data-rest=${i}>${`Rest ${it.rest || DEFAULT_REST_SECONDS}s`}</button>` : ''}${i < r.items.length - 1 && ssOn ? html`<button data-link=${i} class=${it.ss ? 'on' : ''} aria-pressed=${String(!!it.ss)}>${it.ss ? 'Superset with next ✓' : 'Superset with next'}</button>` : ''}<button data-rm=${i}>Remove</button></div>
+      (
+        it,
+        i,
+      ) => html`<div class=${`ri ${ssOn && (it.ss || (i && r.items[i - 1].ss)) ? 'ss' : ''}`}><div class="rh"><b>${it.ex}</b><span class="cnt">${it.sets + ' sets'}</span></div>
+    <div class="ed"><button data-up=${i} ?disabled=${!i}>Move up</button><button data-swap=${i}>Swap</button><button data-ns=${i}>${it.sets + ' sets'}</button>${isOn('rest') ? html`<button data-rest=${i}>${`Rest ${it.rest || DEFAULT_REST_SECONDS}s`}</button>` : ''}${i < r.items.length - 1 && ssOn ? html`<button data-link=${i} class=${it.ss ? 'on' : ''} aria-pressed=${String(!!it.ss)}>${it.ss ? 'Superset with next ✓' : 'Superset with next'}</button>` : ''}<button data-rm=${i}>Remove</button></div>
     <input data-note=${i} value=${it.note || ''} placeholder="Pinned note (seat height, grip...)" aria-label=${`Pinned note for ${it.ex}`} style="margin-top:6px"></div>`,
     )}<button id="radd" style="margin-top:8px;width:100%">+ Add exercise</button>`;
   } else {
@@ -103,10 +118,11 @@ function onRoutineBodyClick(e: Event) {
     const item = items[i];
     const p = pendingFor(item.ex);
     const row = b.closest('.sr')!;
-    const w = parseFloat(row.querySelector<HTMLInputElement>('[data-pw]')!.value), r = parseInt(row.querySelector<HTMLInputElement>('[data-pr]')!.value, 10);
-    const rir = F('rir') ? parseRir(row.querySelector<HTMLSelectElement>('[data-pq]')!.value) : null;
+    const w = parseFloat(row.querySelector<HTMLInputElement>('[data-pw]')!.value),
+      r = parseInt(row.querySelector<HTMLInputElement>('[data-pr]')!.value, 10);
+    const rir = isOn('rir') ? parseRir(row.querySelector<HTMLSelectElement>('[data-pq]')!.value) : null;
     if (!(w >= 0) || !(r > 0)) return toast('Enter weight and reps');
-    const kind: SetKind = F('types') ? p.types[k] || 'n' : 'n';
+    const kind: SetKind = isOn('types') ? p.types[k] || 'n' : 'n';
     const prev = exerciseHistory(store.state.days)[item.ex] || [];
     const best = Math.max(0, ...prev.map(s => estimateOneRm(s.w, s.r, s.rir)));
     const working = daySets().filter(s => s.ex === item.ex && !s.wu).length;
@@ -117,18 +133,29 @@ function onRoutineBodyClick(e: Event) {
     sets.push(withKind({ id: uid(), ex: item.ex, w, r, rir, t: Date.now() }, kind));
     store.setDay(day, sets, rs[ui.activeRoutine!].name);
     const isToday = day === todayYmd();
-    if (isToday && F('session')) startSession(rs[ui.activeRoutine!].name);
-    const midSuperset = item.ss && F('ss');
+    if (isToday && isOn('session')) startSession(rs[ui.activeRoutine!].name);
+    const midSuperset = item.ss && isOn('ss');
     const rest = kind === 'w' ? Math.min(WARMUP_REST_CAP, item.rest || DEFAULT_REST_SECONDS) : item.rest || DEFAULT_REST_SECONDS;
-    if (!midSuperset && isToday && F('rest')) startRest(rest, 'Rest after ' + item.ex);
-    toast(kind === 'w' ? 'Warmup logged' : kind === 'n' && prev.length && estimateOneRm(w, r, rir) > best ? 'New PR! Est. 1RM ' + fmt(estimateOneRm(w, r, rir)) : midSuperset ? 'Logged: next exercise in the superset' : 'Set logged');
+    if (!midSuperset && isToday && isOn('rest')) startRest(rest, 'Rest after ' + item.ex);
+    toast(
+      kind === 'w'
+        ? 'Warmup logged'
+        : kind === 'n' && prev.length && estimateOneRm(w, r, rir) > best
+          ? 'New PR! Est. 1RM ' + fmt(estimateOneRm(w, r, rir))
+          : midSuperset
+            ? 'Logged: next exercise in the superset'
+            : 'Set logged',
+    );
     return refresh();
   }
   if (ds.un) {
     const id = ds.un;
     const sets = store.state.days[day].sets;
     const removed = sets.find(x => x.id === id)!;
-    store.setDay(day, sets.filter(x => x.id !== id));
+    store.setDay(
+      day,
+      sets.filter(x => x.id !== id),
+    );
     refresh();
     // like legacy, Undo restores into the day selected when Undo is tapped
     undoToast('Set removed', () => {
@@ -148,7 +175,10 @@ function onRoutineBodyClick(e: Event) {
   }
   if (ds.ty) {
     const id = ds.ty;
-    store.setDay(day, store.state.days[day].sets.map(s => (s.id === id ? withKind({ ...s }, NEXT_KIND[setKind(s)]) : s)));
+    store.setDay(
+      day,
+      store.state.days[day].sets.map(s => (s.id === id ? withKind({ ...s }, NEXT_KIND[setKind(s)]) : s)),
+    );
     return refresh();
   }
   if (ds.xs != null) {

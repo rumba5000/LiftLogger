@@ -6,7 +6,7 @@ import { createStore } from '../state/store';
 
 export const store = createStore();
 /** Feature flag check (UI visibility only). */
-export const F = (key: string) => store.feature(key);
+export const isOn = (key: string) => store.feature(key);
 export const todayYmd = () => toYmd(new Date());
 
 export const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -29,7 +29,11 @@ export const ui = {
   /** selected day on the Log tab */
   day: todayYmd(),
   /** first day of the month shown in the grid */
-  monthView: (() => { const d = new Date(); d.setDate(1); return d; })(),
+  monthView: (() => {
+    const d = new Date();
+    d.setDate(1);
+    return d;
+  })(),
   /** exercise picked in "Add a single set" */
   picked: null as string | null,
   equipmentFilter: 'all',

@@ -71,12 +71,22 @@ describe('muscle mapping', () => {
   it('labels and pattern edge cases match legacy', () => {
     for (const g of MUSCLE_GROUPS) expect(groupLabel(g)).toBe(L.gl(g));
     const cases: [string, string[], string[]][] = [
-      ['Upright Row', ['shoulders'], ['traps']], ['Narrow Stance Squat', ['quadriceps'], []], ['Jump Squat', ['quadriceps'], []],
-      ['Single-Leg Deadlift', ['hamstrings'], []], ['Reverse Curl', ['biceps'], []], ['Nordic Curl', ['hamstrings'], []],
-      ['Cable Pullover', ['lats'], []], ['Dumbbell Front Raise', ['shoulders'], []], ['Some Row Throw', ['shoulders'], ['shoulders']],
-      ['Pallof Press', ['abdominals'], ['shoulders']], ['Dips', ['triceps'], ['shoulders', 'chest']],
+      ['Upright Row', ['shoulders'], ['traps']],
+      ['Narrow Stance Squat', ['quadriceps'], []],
+      ['Jump Squat', ['quadriceps'], []],
+      ['Single-Leg Deadlift', ['hamstrings'], []],
+      ['Reverse Curl', ['biceps'], []],
+      ['Nordic Curl', ['hamstrings'], []],
+      ['Cable Pullover', ['lats'], []],
+      ['Dumbbell Front Raise', ['shoulders'], []],
+      ['Some Row Throw', ['shoulders'], ['shoulders']],
+      ['Pallof Press', ['abdominals'], ['shoulders']],
+      ['Dips', ['triceps'], ['shoulders', 'chest']],
     ];
-    for (const [n, p, s] of cases) { const lg = L.mapEx(n, p, s); expect(mapExerciseToGroups(n, p, s), n).toEqual({ primary: lg.p, secondary: lg.s }); }
+    for (const [n, p, s] of cases) {
+      const lg = L.mapEx(n, p, s);
+      expect(mapExerciseToGroups(n, p, s), n).toEqual({ primary: lg.p, secondary: lg.s });
+    }
   });
 
   it('heat colour steps match legacy at every edge', () => {

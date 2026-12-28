@@ -24,7 +24,9 @@ export function finishSummary(days: Days, s: Session, units: Units) {
   const prs: string[] = [];
   const seen = new Set<string>();
   for (const x of sets) {
-    const before = Object.keys(days).filter(d => d < s.day).flatMap(d => workingSets(days, d).filter(y => y.ex === x.ex));
+    const before = Object.keys(days)
+      .filter(d => d < s.day)
+      .flatMap(d => workingSets(days, d).filter(y => y.ex === x.ex));
     const best = Math.max(0, ...before.map(y => estimateOneRm(y.w, y.r, y.rir)));
     const v = estimateOneRm(x.w, x.r, x.rir);
     if (before.length && v > best && !seen.has(x.ex)) {
@@ -37,7 +39,8 @@ export function finishSummary(days: Days, s: Session, units: Units) {
     x.setDate(x.getDate() - ((x.getDay() + 6) % 7));
     return x;
   };
-  const ws = monday(s.day), pws = new Date(ws);
+  const ws = monday(s.day),
+    pws = new Date(ws);
   pws.setDate(pws.getDate() - 7);
   const sum = (a: Date, b: Date) => {
     const g: Record<string, number> = {};
@@ -48,7 +51,8 @@ export function finishSummary(days: Days, s: Session, units: Units) {
     }
     return g;
   };
-  const thisWeek = sum(ws, new Date(parseYmd(s.day).getTime() + 864e5)), lastWeek = sum(pws, ws);
+  const thisWeek = sum(ws, new Date(parseYmd(s.day).getTime() + 864e5)),
+    lastWeek = sum(pws, ws);
   const hit = [...new Set(sets.flatMap(x => (EXERCISE_BY_NAME[x.ex] ? EXERCISE_BY_NAME[x.ex].primary : [])))];
   const volume = sets.reduce((a, x) => a + x.w * x.r, 0);
   return { sets, prs, thisWeek, lastWeek, hit, volume };

@@ -44,16 +44,36 @@ function mockRuntime(remote: Record<string, unknown>) {
   w.__cloud = { docs, log, emit: (prefix: string) => listener && listener(snap(prefix)), saves: [] as unknown[] };
   const db = {
     doc: (path: string) => ({
-      set: async (v: unknown) => { log.push({ op: 'set', path, v: structuredClone(v) }); docs.set(path, structuredClone(v)); },
-      delete: async () => { log.push({ op: 'delete', path }); docs.delete(path); },
+      set: async (v: unknown) => {
+        log.push({ op: 'set', path, v: structuredClone(v) });
+        docs.set(path, structuredClone(v));
+      },
+      delete: async () => {
+        log.push({ op: 'delete', path });
+        docs.delete(path);
+      },
     }),
     collection: (prefix: string) => ({
-      onSnapshot: (cb: (s: unknown) => void) => { listener = cb; setTimeout(() => cb(snap(prefix)), 0); return () => {}; },
+      onSnapshot: (cb: (s: unknown) => void) => {
+        listener = cb;
+        setTimeout(() => cb(snap(prefix)), 0);
+        return () => {};
+      },
     }),
   };
   w.claude = {
     use: async (name: string) =>
-      name === 'db' ? db : name === 'user' ? { id: async () => 'u1' } : name === 'downloads' ? { save: async (x: unknown) => { w.__cloud.saves.push(x); } } : null,
+      name === 'db'
+        ? db
+        : name === 'user'
+          ? { id: async () => 'u1' }
+          : name === 'downloads'
+            ? {
+                save: async (x: unknown) => {
+                  w.__cloud.saves.push(x);
+                },
+              }
+            : null,
   };
 }
 
@@ -74,7 +94,13 @@ export async function tab(page: Page, t: 'log' | 'prog' | 'body' | 'rank' | 'mor
 /** Visible text of an element, whitespace-normalised per line. */
 export async function text(page: Page, sel: string) {
   const t = await page.locator(sel).first().innerText();
-  return t.split('\n').map(l => l.replace(/\s+/g, ' ').trim()).filter(Boolean).join('\n') + '\n';
+  return (
+    t
+      .split('\n')
+      .map(l => l.replace(/\s+/g, ' ').trim())
+      .filter(Boolean)
+      .join('\n') + '\n'
+  );
 }
 
 /** Confirm dialog "Yes"/destructive button. */
@@ -96,12 +122,20 @@ export async function toast(page: Page) {
  */
 export async function svg(page: Page, sel: string) {
   const h = await page.locator(sel).evaluate(root => {
-    const esc = (v: string, q = false) => v.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, q ? '&quot;' : '"');
+    const esc = (v: string, q = false) =>
+      v
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, q ? '&quot;' : '"');
     const ser = (n: Node): string => {
       if (n.nodeType === 3) return esc(n.textContent || '');
       if (n.nodeType !== 1) return '';
       const e = n as Element;
-      const attrs = [...e.attributes].map(a => `${a.name}="${esc(a.value, true)}"`).sort().join(' ');
+      const attrs = [...e.attributes]
+        .map(a => `${a.name}="${esc(a.value, true)}"`)
+        .sort()
+        .join(' ');
       return `<${e.tagName}${attrs ? ' ' + attrs : ''}>${[...e.childNodes].map(ser).join('')}</${e.tagName}>`;
     };
     return [...root.childNodes].map(ser).join('');
@@ -122,5 +156,8 @@ export { expect };
 
 /** Most recent fixture day strictly before `before`. */
 export function lastDay(st: LegacyState, before = '9999') {
-  return Object.keys(st.days).filter(d => d < before).sort().pop()!;
+  return Object.keys(st.days)
+    .filter(d => d < before)
+    .sort()
+    .pop()!;
 }

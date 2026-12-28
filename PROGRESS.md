@@ -1,8 +1,9 @@
 # Refactor progress
 
-**Current phase:** 5 (build) is complete. Phase 6 (hygiene: ESLint/Prettier, README, CHANGELOG) is next. The user said to continue through all phases without stopping.
+**Current phase:** all 6 phases are complete. The user said to continue through all phases without stopping.
 
 ## Done
+
 - Toolchain: typescript, vite, vite-plugin-singlefile, vitest, @playwright/test, lit-html, eslint, prettier (allowed list only).
 - `tests/fixtures/generate.ts`: deterministic generators using a seeded PRNG and UTC-only date math. TODAY is fixed at 2026-03-18 (Wed), and the browser clock is pinned to 10:00 America/New_York. Scenarios: `steady` (12 weeks), `fatigue`, `mixed` (kg, female, break, vacation, dropped/new lifts), `early`, `empty`.
 - `tests/e2e/*`: Playwright at 390×844 (DPR 2, en-US, America/New_York) against `legacy/index.html`. `APP=dist` targets `dist/index.html`. Baselines in `tests/e2e/__snapshots__` are shared by both targets.
@@ -23,14 +24,19 @@
 
 - Phase 5: `npm run build` (tsc, then vite with vite-plugin-singlefile) produces one self-contained `dist/index.html` (~189 kB, 62 kB gzip). The modulepreload polyfill is disabled, so the bundle contains no fetch/XHR/WebSocket and no URLs. The only network APIs are `claude.use('db'|'user'|'downloads')`, reached through src/platform/runtime.ts. `tests/e2e/network.spec.ts` asserts no requests besides the page. The full e2e suite passes on dist.
 
+- Phase 6: ESLint (readable-name rules; TypeScript parsed by stripping types with Node's `stripTypeScriptTypes` and then espree, since typescript-eslint isn't allowed) and Prettier (embedded template formatting off; verbatim files ignored). README covers architecture, schema, sync rule, adding a feature behind a flag, and tests. CHANGELOG lists the unavoidable differences with reasons, and the bugs observed but not fixed.
+
 ## How to run
-- `npx playwright test` runs legacy (default). `APP=dist npx playwright test` runs dist.
-- `npx vitest run` runs the unit tests.
+
+- `npm run check` runs everything: typecheck, lint, format check, unit, build, then e2e on dist.
+- `npm run test:e2e:legacy` / `npm run test:e2e:dist` run one target. `npm run test:unit` runs the unit tests.
 - Re-baseline (legacy only, never against dist): `npx playwright test --update-snapshots`.
 
 ## Open issues / notes
+
 - Legacy bugs found so far are in CHANGELOG.md under "Observed, not fixed".
 - No ambiguous legacy behavior has come up so far.
 
 ## Next step
-Phase 4: lit-html UI port (tabs and components), theme.css copied from legacy unchanged, and main.ts wiring through the store. Then Phase 5: build dist/index.html and run e2e against it.
+
+None; the refactor is done. Optional follow-ups: approve typescript-eslint for type-aware lint, and decide on the "Observed, not fixed" items in CHANGELOG.md.

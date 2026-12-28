@@ -1,6 +1,6 @@
 /** Tab switching, feature-class application and the per-tab render dispatch. */
 import { FEATURES } from '../state/features';
-import { $, F, store, ui, type Tab } from './app';
+import { $, isOn, store, ui, type Tab } from './app';
 import { renderBody } from './tabs/body';
 import { renderLog, search } from './tabs/log';
 import { renderProgress } from './tabs/progress';
@@ -12,11 +12,11 @@ const TABS: Tab[] = ['log', 'prog', 'body', 'rank', 'more'];
 
 /** Feature flags hide UI through body classes (no-<flag>) and the Rank tab button. */
 export function applyFeatures() {
-  for (const f of FEATURES) document.body.classList.toggle('no-' + f.key, !F(f.key));
+  for (const f of FEATURES) document.body.classList.toggle('no-' + f.key, !isOn(f.key));
   const rankButton = $('tabs') && $('tabs').querySelector<HTMLElement>('[data-t=rank]');
   if (rankButton) {
-    rankButton.hidden = !F('rank');
-    $('tabs').style.gridTemplateColumns = `repeat(${F('rank') ? 5 : 4},1fr)`;
+    rankButton.hidden = !isOn('rank');
+    $('tabs').style.gridTemplateColumns = `repeat(${isOn('rank') ? 5 : 4},1fr)`;
   }
 }
 
@@ -46,7 +46,8 @@ export function initTabs() {
     for (const t of TABS) $('tab-' + t).hidden = t !== ui.tab;
     $('hdr').hidden = ui.tab !== 'log';
     renderAll();
-    const app = $('app'), header = app.querySelector('header')!;
+    const app = $('app'),
+      header = app.querySelector('header')!;
     if (app.scrollTop > header.offsetHeight) app.scrollTop = header.offsetHeight;
   };
 }

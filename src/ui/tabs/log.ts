@@ -6,7 +6,7 @@ import { EXERCISE_BY_NAME, LIBRARY, groupLabel } from '../../domain/muscles';
 import { estimateOneRm, parseRir } from '../../domain/oneRm';
 import { exerciseHistory, KIND_LABEL, KIND_NAME, recentExercises, setKind, uid, withKind } from '../../domain/sets';
 import type { LoggedSet, SetKind } from '../../domain/types';
-import { $, ask, F, input, paint, store, toast, todayYmd, ui } from '../app';
+import { $, ask, isOn, input, paint, store, toast, todayYmd, ui } from '../app';
 import { fmt, longDay, monthDay, rirLabel, shortDay } from '../format';
 import { renderRoutine } from './routine';
 import { switchTab } from '../render';
@@ -16,17 +16,22 @@ const daySets = () => (store.state.days[ui.day] ? store.state.days[ui.day].sets 
 
 // ---------- month grid ----------
 export function grid() {
-  const S = store.state;
-  const y = ui.monthView.getFullYear(), m = ui.monthView.getMonth();
+  const state = store.state;
+  const y = ui.monthView.getFullYear(),
+    m = ui.monthView.getMonth();
   $('mlabel').textContent = ui.monthView.toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
   const today = todayYmd();
-  const { leadingBlanks, cells, daysWithSets } = monthCells(S.days, y, m);
-  paint($('grid'), html`${['M', 'T', 'W', 'T', 'F', 'S', 'S'].map(d => html`<div class="dow">${d}</div>`)}${Array.from({ length: leadingBlanks }, () => html`<div class="pad"></div>`)}${cells.map(
-    c => html`<div data-d=${c.d} role="button" tabindex="0" class=${`${c.level ? 'l' + c.level : ''} ${c.d === today ? 'today' : ''} ${c.d === ui.day && c.d !== today ? 'sel' : ''}`} title=${`${c.d}: ${c.sets} sets ${c.rt}`}>${c.rt ? html`${c.day}<small style="display:block;font-size:10px;line-height:1;opacity:.85">${c.rt.slice(0, 5)}</small>` : c.day}</div>`,
-  )}`);
+  const { leadingBlanks, cells, daysWithSets } = monthCells(state.days, y, m);
+  paint(
+    $('grid'),
+    html`${['M', 'T', 'W', 'T', 'F', 'S', 'S'].map(d => html`<div class="dow">${d}</div>`)}${Array.from({ length: leadingBlanks }, () => html`<div class="pad"></div>`)}${cells.map(
+      c =>
+        html`<div data-d=${c.d} role="button" tabindex="0" class=${`${c.level ? 'l' + c.level : ''} ${c.d === today ? 'today' : ''} ${c.d === ui.day && c.d !== today ? 'sel' : ''}`} title=${`${c.d}: ${c.sets} sets ${c.rt}`}>${c.rt ? html`${c.day}<small style="display:block;font-size:10px;line-height:1;opacity:.85">${c.rt.slice(0, 5)}</small>` : c.day}</div>`,
+    )}`,
+  );
   $('sDays').textContent = String(daysWithSets);
-  $('sTotal').textContent = String(Object.keys(S.days).length);
-  $('sStreak').textContent = String(weekStreak(S.days, Date.now()));
+  $('sTotal').textContent = String(Object.keys(state.days).length);
+  $('sStreak').textContent = String(weekStreak(state.days, Date.now()));
 }
 
 // ---------- day navigation ----------
@@ -55,7 +60,16 @@ export function openDay(d: string) {
 
 // ---------- exercise search and single-set add ----------
 const EQUIPMENT = ['all', 'barbell', 'dumbbell', 'machine', 'cable', 'body only', 'kettlebells', 'bands', 'other'];
-const POPULAR = ['Barbell Bench Press - Medium Grip', 'Barbell Squat', 'Barbell Deadlift', 'Standing Military Press', 'Pullups', 'Bent Over Barbell Row', 'Dumbbell Bicep Curl', 'Leg Press'];
+const POPULAR = [
+  'Barbell Bench Press - Medium Grip',
+  'Barbell Squat',
+  'Barbell Deadlift',
+  'Standing Military Press',
+  'Pullups',
+  'Bent Over Barbell Row',
+  'Dumbbell Bicep Curl',
+  'Leg Press',
+];
 type Listed = { name: string; equipment: string; primary?: string[]; nameLower?: string };
 
 export function search() {
@@ -64,23 +78,40 @@ export function search() {
   const f = ui.equipmentFilter;
   let list: Listed[];
   if (!t) {
-    const r = recentExercises(store.state.days).filter(n => f === 'all' || (EXERCISE_BY_NAME[n] && EXERCISE_BY_NAME[n].equipment === f)).slice(0, 12);
+    const r = recentExercises(store.state.days)
+      .filter(n => f === 'all' || (EXERCISE_BY_NAME[n] && EXERCISE_BY_NAME[n].equipment === f))
+      .slice(0, 12);
     list = r.map(n => EXERCISE_BY_NAME[n] || { name: n, equipment: 'custom' });
-    if (!list.length) list = LIBRARY.filter(e => f === 'all' || e.equipment === f).filter(e => POPULAR.includes(e.name) || f !== 'all').slice(0, 12);
+    if (!list.length)
+      list = LIBRARY.filter(e => f === 'all' || e.equipment === f)
+        .filter(e => POPULAR.includes(e.name) || f !== 'all')
+        .slice(0, 12);
   } else {
     const words = t.split(/\s+/);
     const found = LIBRARY.filter(e => (f === 'all' || e.equipment === f) && words.every(w => e.nameLower.includes(w)));
     found.sort((a, b) => (a.nameLower.startsWith(t) ? 0 : 1) - (b.nameLower.startsWith(t) ? 0 : 1) || a.name.length - b.name.length);
     list = found.slice(0, 40);
   }
-  const rows = list.map(e => html`<button data-n=${e.name}><span>${e.name}</span><small>${e.equipment + (e.primary && e.primary[0] ? ' · ' + groupLabel(e.primary[0]).toLowerCase() : '')}</small></button>`);
-  const custom = t && !EXERCISE_BY_NAME[raw] ? html`<button data-n=${raw} data-c="1"><span>${`Add “${raw}” as custom`}</span><small>no muscle tags</small></button>` : '';
+  const rows = list.map(
+    e =>
+      html`<button data-n=${e.name}><span>${e.name}</span><small>${e.equipment + (e.primary && e.primary[0] ? ' · ' + groupLabel(e.primary[0]).toLowerCase() : '')}</small></button>`,
+  );
+  const custom =
+    t && !EXERCISE_BY_NAME[raw] ? html`<button data-n=${raw} data-c="1"><span>${`Add “${raw}” as custom`}</span><small>no muscle tags</small></button>` : '';
   const head = t ? '' : html`<div class="mute" style="padding:4px">${recentExercises(store.state.days).length ? 'Recent' : 'Popular'}</div>`;
   const none = t && !list.length ? html`<div class="mute" style="padding:6px 4px">No match in the library.</div>` : '';
   paint($('results'), html`${none}${head}${rows}${custom}`);
 }
 
-const RIR_OPTIONS: [string, string][] = [['', 'RIR?'], ['0', '0 · failure'], ['1', '1'], ['2', '2'], ['3', '3'], ['4', '4'], ['5', '5+']];
+const RIR_OPTIONS: [string, string][] = [
+  ['', 'RIR?'],
+  ['0', '0 · failure'],
+  ['1', '1'],
+  ['2', '2'],
+  ['3', '3'],
+  ['4', '4'],
+  ['5', '5+'],
+];
 /** RIR select for the add form (#rq) and the inline editor (#eq). */
 export const rirOptions = (value: number | null | undefined, id: string) =>
   html`<select id=${id} aria-label="Reps in reserve" style="padding:10px 6px">${RIR_OPTIONS.map(([k, l]) => html`<option value=${k} ?selected=${String(value ?? '') === k}>${l}</option>`)}</select>`;
@@ -93,7 +124,9 @@ export function pick(n: string) {
   $('q').hidden = true;
   $('pname').textContent = n;
   const x = EXERCISE_BY_NAME[n];
-  $('pmus').textContent = x ? x.primary.map(groupLabel).join(', ') + (x.secondary.length ? ' · also ' + x.secondary.map(groupLabel).join(', ') : '') : 'Custom exercise';
+  $('pmus').textContent = x
+    ? x.primary.map(groupLabel).join(', ') + (x.secondary.length ? ' · also ' + x.secondary.map(groupLabel).join(', ') : '')
+    : 'Custom exercise';
   const h = exerciseHistory(store.state.days)[n] || [];
   if (h.length) {
     const lastD = h[h.length - 1].d;
@@ -112,8 +145,10 @@ export function pick(n: string) {
 }
 
 function addSingleSet() {
-  const kind = (F('types') ? ($('stypes').querySelector<HTMLElement>('.on')?.dataset.t || 'n') : 'n') as SetKind;
-  const w = parseFloat(input('w').value), r = parseInt(input('r').value, 10), rir = F('rir') ? parseRir(input('rq').value) : null;
+  const kind = (isOn('types') ? $('stypes').querySelector<HTMLElement>('.on')?.dataset.t || 'n' : 'n') as SetKind;
+  const w = parseFloat(input('w').value),
+    r = parseInt(input('r').value, 10),
+    rir = isOn('rir') ? parseRir(input('rq').value) : null;
   if (!ui.picked || !(w >= 0) || !(r > 0)) return toast('Enter weight and reps');
   const prev = exerciseHistory(store.state.days)[ui.picked] || [];
   const best = Math.max(0, ...prev.map(e1));
@@ -153,9 +188,9 @@ function clipButton(inline?: boolean) {
 }
 
 export function renderLog() {
-  const S = store.state;
+  const state = store.state;
   const sets = daySets();
-  const h = exerciseHistory(S.days);
+  const h = exerciseHistory(state.days);
   const groups: Record<string, LoggedSet[]> = {};
   for (const s of sets) (groups[s.ex] = groups[s.ex] || []).push(s);
   const d = longDay(ui.day);
@@ -175,11 +210,15 @@ export function renderLog() {
     });
     return html`<div class="card ex"><h3><span class="exl" data-exname=${n}>${n}</span></h3><div class="sets">${chips}</div></div>`;
   });
-  const cur = S.days[ui.day].rt || '';
+  const cur = state.days[ui.day].rt || '';
   const opts = ['', ...store.routines().map(r => r.name)];
   if (cur && !opts.includes(cur)) opts.push(cur);
-  const working = sets.filter(x => !x.wu).length, warm = sets.filter(x => x.wu).length;
-  paint($('daylog'), html`<div class="card" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between"><div><b>${d}</b><div class="mute">${`${working + (working === 1 ? ' set' : ' sets')}${warm ? ` + ${warm} warmup` : ''} · ${fmt(vol)} ${S.units} total volume · tap a set to edit`}</div></div><select id="drt" aria-label="Day type" style="width:auto">${opts.map(o => html`<option value=${o} ?selected=${o === cur}>${o ? o + ' day' : 'No routine'}</option>`)}</select><div class="chips" style="width:100%"><button data-copy="1">Copy day</button>${clipButton(true)}<button data-clear="1" style="color:var(--acc)">Clear day</button></div></div>${S.days[ui.day].note ? html`<div class="card"><b>Session note</b><p style="margin:4px 0 0">${S.days[ui.day].note}</p></div>` : ''}${cards}`);
+  const working = sets.filter(x => !x.wu).length,
+    warm = sets.filter(x => x.wu).length;
+  paint(
+    $('daylog'),
+    html`<div class="card" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between"><div><b>${d}</b><div class="mute">${`${working + (working === 1 ? ' set' : ' sets')}${warm ? ` + ${warm} warmup` : ''} · ${fmt(vol)} ${state.units} total volume · tap a set to edit`}</div></div><select id="drt" aria-label="Day type" style="width:auto">${opts.map(o => html`<option value=${o} ?selected=${o === cur}>${o ? o + ' day' : 'No routine'}</option>`)}</select><div class="chips" style="width:100%"><button data-copy="1">Copy day</button>${clipButton(true)}<button data-clear="1" style="color:var(--acc)">Clear day</button></div></div>${state.days[ui.day].note ? html`<div class="card"><b>Session note</b><p style="margin:4px 0 0">${state.days[ui.day].note}</p></div>` : ''}${cards}`,
+  );
 }
 
 function paste() {
@@ -197,45 +236,63 @@ function paste() {
 function onDayLogClick(e: Event) {
   const b = (e.target as HTMLElement).closest('button');
   if (!b) return;
-  const S = store.state;
+  const state = store.state;
   const ds = b.dataset;
   if (ds.copy) {
-    const dd = S.days[ui.day];
+    const dd = state.days[ui.day];
     store.setClip({ from: ui.day, rt: dd.rt || '', sets: dd.sets.map(s => withKind({ ex: s.ex, w: s.w, r: s.r, rir: s.rir ?? null }, setKind(s))) });
     return toast('Copied ' + store.clip!.sets.length + ' sets. Open another day to paste');
   }
   if (ds.paste) {
-    const has = S.days[ui.day] && S.days[ui.day].sets.length;
-    if (has) ask(`Add ${store.clip!.sets.length} sets from ${shortDay(store.clip!.from)} to ${shortDay(ui.day)}? Its ${S.days[ui.day].sets.length} existing sets stay.`, paste);
+    const has = state.days[ui.day] && state.days[ui.day].sets.length;
+    if (has)
+      ask(
+        `Add ${store.clip!.sets.length} sets from ${shortDay(store.clip!.from)} to ${shortDay(ui.day)}? Its ${state.days[ui.day].sets.length} existing sets stay.`,
+        paste,
+      );
     else paste();
     return;
   }
   if (ds.clear) {
-    const n = S.days[ui.day].sets.length, dn = shortDay(ui.day), dd = ui.day;
+    const n = state.days[ui.day].sets.length,
+      dn = shortDay(ui.day),
+      dd = ui.day;
     ask(`Clear ${dn}? This removes all ${n} sets.`, () =>
-      ask(`Are you sure? ${n} sets from ${dn} will be deleted and can't be recovered.`, () => {
-        store.setDay(dd, []);
-        ui.editingSet = null;
-        ui.activeRoutine = null;
-        renderLog();
-        renderRoutine();
-        grid();
-        toast(dn + ' cleared');
-      }, 'Delete ' + n + ' sets'));
+      ask(
+        `Are you sure? ${n} sets from ${dn} will be deleted and can't be recovered.`,
+        () => {
+          store.setDay(dd, []);
+          ui.editingSet = null;
+          ui.activeRoutine = null;
+          renderLog();
+          renderRoutine();
+          grid();
+          toast(dn + ' cleared');
+        },
+        'Delete ' + n + ' sets',
+      ),
+    );
     return;
   }
   if (ds.ed) {
     ui.editingSet = ds.ed;
     renderLog();
     const w = input('ew');
-    if (w) { w.focus(); w.select(); }
+    if (w) {
+      w.focus();
+      w.select();
+    }
     return;
   }
   if (ds.save) {
-    const w = parseFloat(input('ew').value), r = parseInt(input('er').value, 10), rir = parseRir(input('eq').value);
+    const w = parseFloat(input('ew').value),
+      r = parseInt(input('er').value, 10),
+      rir = parseRir(input('eq').value);
     if (!(w >= 0) || !(r > 0)) return toast('Enter weight and reps');
     const kind = input('et').value as SetKind;
-    const sets = S.days[ui.day].sets.map(s => (s.id === ds.save ? withKind({ ...s, w, r, rir: F('rir') ? rir : s.rir }, F('types') ? kind : setKind(s)) : s));
+    const sets = state.days[ui.day].sets.map(s =>
+      s.id === ds.save ? withKind({ ...s, w, r, rir: isOn('rir') ? rir : s.rir }, isOn('types') ? kind : setKind(s)) : s,
+    );
     ui.editingSet = null;
     store.setDay(ui.day, sets);
     toast('Set updated');
@@ -246,7 +303,7 @@ function onDayLogClick(e: Event) {
   }
   if (ds.del)
     ask('Delete this set?', () => {
-      const sets = S.days[ui.day].sets.filter(s => s.id !== ds.del);
+      const sets = state.days[ui.day].sets.filter(s => s.id !== ds.del);
       ui.editingSet = null;
       store.setDay(ui.day, sets);
       renderLog();
@@ -256,21 +313,51 @@ function onDayLogClick(e: Event) {
 }
 
 export function initLog() {
-  $('mprev').onclick = () => { ui.monthView.setMonth(ui.monthView.getMonth() - 1); grid(); };
-  $('mnext').onclick = () => { ui.monthView.setMonth(ui.monthView.getMonth() + 1); grid(); };
-  $('mtoday').onclick = () => { const n = new Date(); ui.monthView = new Date(n.getFullYear(), n.getMonth(), 1); goDay(toYmd(n)); };
+  $('mprev').onclick = () => {
+    ui.monthView.setMonth(ui.monthView.getMonth() - 1);
+    grid();
+  };
+  $('mnext').onclick = () => {
+    ui.monthView.setMonth(ui.monthView.getMonth() + 1);
+    grid();
+  };
+  $('mtoday').onclick = () => {
+    const n = new Date();
+    ui.monthView = new Date(n.getFullYear(), n.getMonth(), 1);
+    goDay(toYmd(n));
+  };
   input('day').value = ui.day;
   $('day').onchange = () => goDay(input('day').value || todayYmd());
-  $('dprev').onclick = () => { const p = parseYmd(ui.day); p.setDate(p.getDate() - 1); goDay(toYmd(p)); };
-  $('dnext').onclick = () => { const p = parseYmd(ui.day); p.setDate(p.getDate() + 1); goDay(toYmd(p)); };
+  $('dprev').onclick = () => {
+    const p = parseYmd(ui.day);
+    p.setDate(p.getDate() - 1);
+    goDay(toYmd(p));
+  };
+  $('dnext').onclick = () => {
+    const p = parseYmd(ui.day);
+    p.setDate(p.getDate() + 1);
+    goDay(toYmd(p));
+  };
   $('pastx').onclick = () => goDay(todayYmd());
-  $('grid').onclick = e => { const c = (e.target as HTMLElement).closest<HTMLElement>('[data-d]'); if (c) openDay(c.dataset.d!); };
+  $('grid').onclick = e => {
+    const c = (e.target as HTMLElement).closest<HTMLElement>('[data-d]');
+    if (c) openDay(c.dataset.d!);
+  };
   $('grid').onkeydown = e => {
     const c = (e.target as HTMLElement).closest<HTMLElement>('[data-d]');
-    if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openDay(c.dataset.d!); }
+    if (c && (e.key === 'Enter' || e.key === ' ')) {
+      e.preventDefault();
+      openDay(c.dataset.d!);
+    }
   };
   $('todayBtn').onclick = () => goDay(todayYmd());
-  paint($('eqf'), EQUIPMENT.map(e => html`<button data-e=${e} class=${e === 'all' ? 'on' : ''}>${e === 'all' ? 'All' : e === 'body only' ? 'Bodyweight' : e[0].toUpperCase() + e.slice(1)}</button>`));
+  paint(
+    $('eqf'),
+    EQUIPMENT.map(
+      e =>
+        html`<button data-e=${e} class=${e === 'all' ? 'on' : ''}>${e === 'all' ? 'All' : e === 'body only' ? 'Bodyweight' : e[0].toUpperCase() + e.slice(1)}</button>`,
+    ),
+  );
   $('eqf').onclick = e => {
     const b = (e.target as HTMLElement).closest('button');
     if (!b) return;
@@ -293,7 +380,10 @@ export function initLog() {
       const items = rs[ui.activeRoutine!].items;
       const n = b.dataset.n!;
       if (ui.pickMode.i == null) items.push({ ex: n, sets: 2, w: '', r: '', note: '' });
-      else { items[ui.pickMode.i].ex = n; items[ui.pickMode.i].note = ''; }
+      else {
+        items[ui.pickMode.i].ex = n;
+        items[ui.pickMode.i].note = '';
+      }
       const msg = ui.pickMode.i != null ? 'Swapped' : 'Added to routine';
       store.saveRoutines(rs);
       setPickMode(null);
@@ -317,12 +407,17 @@ export function initLog() {
     $('q').focus();
   };
   $('add').onclick = addSingleSet;
-  $('r').onkeydown = e => { if (e.key === 'Enter') $('add').click(); };
+  $('r').onkeydown = e => {
+    if (e.key === 'Enter') $('add').click();
+  };
   $('daylog').onclick = onDayLogClick;
   $('daylog').onkeydown = e => {
     const id = (e.target as HTMLElement).id;
     if (e.key === 'Enter' && (id === 'ew' || id === 'er')) $('daylog').querySelector<HTMLElement>('[data-save]')!.click();
-    if (e.key === 'Escape') { ui.editingSet = null; renderLog(); }
+    if (e.key === 'Escape') {
+      ui.editingSet = null;
+      renderLog();
+    }
   };
   $('daylog').onchange = e => {
     const t = e.target as HTMLSelectElement;

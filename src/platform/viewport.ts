@@ -7,7 +7,8 @@ export function fitViewport() {
   const root = document.documentElement;
   const fit = () => {
     const vv = window.visualViewport;
-    let h = vv ? vv.height : window.innerHeight, top = 0;
+    let h = vv ? vv.height : window.innerHeight,
+      top = 0;
     if (vis && vis.h > 200 && vis.h < h - 2) {
       h = vis.h;
       top = vis.top;
@@ -25,7 +26,8 @@ export function fitViewport() {
     new IntersectionObserver(
       es => {
         for (const e of es) {
-          const r = e.intersectionRect, b = e.boundingClientRect;
+          const r = e.intersectionRect,
+            b = e.boundingClientRect;
           vis = e.isIntersecting ? { h: r.height, top: Math.max(0, r.top - b.top) } : null;
           fit();
         }
