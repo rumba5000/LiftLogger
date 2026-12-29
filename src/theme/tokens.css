@@ -1,0 +1,24 @@
+/* Design tokens: the one file for colors, type, spacing and radii (legacy values). */
+:root{color-scheme:dark;--bg:#000;--card:#1c1c1e;--card2:#2c2c2e;--ink:#fff;--mute:#8e8e93;--line:#38383a;--acc:#fa114f;--acc2:#0a84ff;--lime:#a6ff00;--grn:#30d158;--org:#ff9f0a;--pur:#bf5af2;--teal:#64d2ff;--h0:#2c2c2e;--mz:#3a3a3c;--h1:#8a0030;--h2:#cc0044;--h3:#ff0a54;--h4:#ff3d7f;--sf:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",system-ui,"Helvetica Neue",sans-serif;--rd:ui-rounded,"SF Pro Rounded",-apple-system,system-ui,sans-serif}
+/* Every design value lives here. Components and app.css use only these variables. */
+:root{
+  /* neutrals */
+  --white:#fff;--black:#000;
+  /* surfaces and overlays */
+  --tabbar-bg:rgba(22,22,24,.82);--scrim:#0009;--scrim-confirm:#0008;--glass:#fff2;--glass-strong:#fff3;
+  --shadow-strong:#000a;--shadow-soft:#0004;--row-done-bg:#0f2a17;
+  /* text accents */
+  --header-label:#9a9ca3;--tab-ink:#9a9aa0;--tab-active:#ff5a1f;--conf-low:#8a8d94;
+  /* show-up grid heat levels (level 4 is --lime) */
+  --grid-l1-bg:#2f4a06;--grid-l1-ink:#d8ff8a;--grid-l2-bg:#5a8f0b;--grid-l3-bg:#86d10f;
+  /* chart neutrals */
+  --chart-gray:#636366;--chart-unrated:#48484a;--chart-warmup:#6e6e73;
+  /* strength tiers and FFMI bands (mirrors src/domain rank/ffmi palettes) */
+  --tier-0:#8e8e93;--tier-1:#30d158;--tier-2:#0a84ff;--tier-3:#bf5af2;--tier-4:#ff9f0a;--tier-5:#fa114f;
+  /* type scale */
+  --text-body:17px;--text-secondary:15px;--text-h2:22px;--text-h1:34px;
+  /* radii */
+  --radius-card:22px;--radius-control:12px;--radius-chip:18px;
+  /* spacing */
+  --space-card:18px;--space-card-gap:14px;--space-gutter:16px;--content-max:720px;--tap-min:44px;
+}

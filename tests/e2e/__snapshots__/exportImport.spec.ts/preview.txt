@@ -1,0 +1,12 @@
+Backup file
+Now In file
+Training days 42 2
+Sets 819 2
+Exercises 18 2
+Routines 0 1
+Status entries 2 1
+Bodyweight entries 7 0
+Dates 2025-12-29 to 2026-03-17 2025-11-03 to 2026-03-18
+Merge keeps everything you have and adds the file’s days; a set in both is taken from the file. Replace swaps your data for the file’s.
+Merge into my data
+Replace my data

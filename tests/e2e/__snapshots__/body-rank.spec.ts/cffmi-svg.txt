@@ -1,0 +1,41 @@
+<line stroke="var(--line)" x1="44" x2="312" y1="194" y2="194">
+</line>
+<text text-anchor="end" x="38" y="198">21.7</text>
+<line stroke="var(--line)" x1="44" x2="312" y1="148.50" y2="148.50">
+</line>
+<text text-anchor="end" x="38" y="152.50">21.9</text>
+<line stroke="var(--line)" x1="44" x2="312" y1="103" y2="103">
+</line>
+<text text-anchor="end" x="38" y="107">22.0</text>
+<line stroke="var(--line)" x1="44" x2="312" y1="57.50" y2="57.50">
+</line>
+<text text-anchor="end" x="38" y="61.50">22.2</text>
+<line stroke="var(--line)" x1="44" x2="312" y1="12" y2="12">
+</line>
+<text text-anchor="end" x="38" y="16">22.4</text>
+<text text-anchor="start" x="44" y="214">Dec 24</text>
+<text text-anchor="middle" x="178" y="214">Feb 3</text>
+<text text-anchor="end" x="312" y="214">Mar 18</text>
+<polyline fill="none" points="44,178.83 88.69,155.04 133.38,128.28 178.07,104.49 222.76,77.72 267.44,53.93 312,27.17" stroke-linejoin="round" stroke-width="2.5" stroke="var(--acc)">
+</polyline>
+<circle cx="44" cy="178.83" fill="var(--acc)" r="3.5">
+<title>12/24/2025: 21.8</title>
+</circle>
+<circle cx="88.69" cy="155.04" fill="var(--acc)" r="3.5">
+<title>1/7/2026: 21.9</title>
+</circle>
+<circle cx="133.38" cy="128.28" fill="var(--acc)" r="3.5">
+<title>1/21/2026: 22</title>
+</circle>
+<circle cx="178.07" cy="104.49" fill="var(--acc)" r="3.5">
+<title>2/4/2026: 22</title>
+</circle>
+<circle cx="222.76" cy="77.72" fill="var(--acc)" r="3.5">
+<title>2/18/2026: 22.1</title>
+</circle>
+<circle cx="267.44" cy="53.93" fill="var(--acc)" r="3.5">
+<title>3/4/2026: 22.2</title>
+</circle>
+<circle cx="312" cy="27.17" fill="var(--acc)" r="3.5">
+<title>3/18/2026: 22.3</title>
+</circle>

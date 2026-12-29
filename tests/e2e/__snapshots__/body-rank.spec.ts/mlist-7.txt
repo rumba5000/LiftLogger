@@ -1,0 +1,40 @@
+Quads
+16
+Chest
+14
+Biceps
+12
+Front delts
+11
+Triceps
+11
+Hamstrings
+11
+Calves
+11
+Glutes
+9
+Lats
+8
+Upper back
+8
+Lower back
+7
+Side delts
+6
+Forearms
+6
+Adductors
+5
+Rear delts
+4
+Traps
+4
+Abductors
+4
+Neck
+0
+Abs
+0
+Obliques
+0

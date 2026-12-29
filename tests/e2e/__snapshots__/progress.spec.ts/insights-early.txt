@@ -1,0 +1,3 @@
+Insights
+So far: 8 sessions, 18 exercises, 19 PRs since your first log.
+Insights compare patterns across weeks, so they need 21+ days between your first and latest logs, plus 6 sessions. Your logs cover 13 days (Mar 5 to today) with 8 sessions, so insights unlock around Mar 26. The week streak up top counts calendar weeks (Mon–Sun) with at least one session, so a few days that cross two week boundaries can already show a 3-week streak.

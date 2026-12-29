@@ -1,0 +1,11 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fixture generators > early is deterministic 1`] = `"cbe3dce10e890b68"`;
+
+exports[`fixture generators > empty is deterministic 1`] = `"5ce9b7caf38fa6af"`;
+
+exports[`fixture generators > fatigue is deterministic 1`] = `"de06bb9b49ef4993"`;
+
+exports[`fixture generators > mixed is deterministic 1`] = `"9d6bac5f20c55042"`;
+
+exports[`fixture generators > steady is deterministic 1`] = `"3f6d02656fb80bbb"`;

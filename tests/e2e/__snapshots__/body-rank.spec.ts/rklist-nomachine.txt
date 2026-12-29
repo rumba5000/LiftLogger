@@ -1,0 +1,28 @@
+Dumbbell Bicep Curl
+Advanced III
+Est. 1RM 60 lb per dumbbell · 0.33× bodyweight · Elite at 64.4
+Low confidence estimated standard · from a 12-rep set
+Barbell Bench Press - Medium Grip
+Intermediate III
+Est. 1RM 280 lb · 1.54× bodyweight · Advanced at 287.7
+High confidence checked standard · from a 8-rep set
+Barbell Squat
+Intermediate II
+Est. 1RM 331.5 lb · 1.82× bodyweight · Intermediate III at 356.3, Advanced at 388.4
+High confidence checked standard · from a 6-rep set
+Incline Dumbbell Press
+Intermediate I
+Est. 1RM 93.2 lb per dumbbell · 0.51× bodyweight · Intermediate II at 94.1, Advanced at 112.7
+Medium confidence checked standard · from a 10-rep set
+Hammer Curls
+Intermediate I
+Est. 1RM 43 lb per dumbbell · 0.24× bodyweight · Intermediate II at 44, Advanced at 52.8
+Low confidence estimated standard · from a 12-rep set
+Barbell Deadlift
+Intermediate I
+Est. 1RM 363.8 lb · 2.00× bodyweight · Intermediate II at 378.2, Advanced at 453.2
+High confidence checked standard
+T-Bar Row with Handle
+Novice II
+Est. 1RM 129 lb · 0.71× bodyweight · Novice III at 131.2, Intermediate at 144.2
+Low confidence estimated standard · from a 10-rep set

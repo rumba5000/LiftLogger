@@ -1,0 +1,43 @@
+Records and training weights
+Heaviest weight at each rep count. Tap one to open that day.
+4 reps
+205
+Feb 17
+5 reps
+210
+Mar 3
+6 reps
+210
+Mar 3
+7 reps
+210
+Mar 12
+8 reps
+210
+Mar 6
+% of est. 1RM (280 lb)
+95%
+265
+≈2 reps
+90%
+252.5
+≈3 reps
+85%
+237.5
+≈5 reps
+80%
+225
+≈7 reps
+75%
+210
+≈9 reps
+70%
+195
+≈11 reps
+65%
+182.5
+≈14 reps
+60%
+167.5
+≈17 reps
+Rounded to 2.5. Rep counts are typical reps to failure at that %, and vary by lift and person.

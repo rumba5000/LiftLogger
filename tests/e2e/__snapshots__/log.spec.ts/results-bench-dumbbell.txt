@@ -1,0 +1,26 @@
+Dumbbell Bench Press
+dumbbell · chest
+Dumbbell Squat To A Bench
+dumbbell · quads
+Decline Dumbbell Bench Press
+dumbbell · chest
+One Arm Dumbbell Bench Press
+dumbbell · chest
+One-Arm Flat Bench Dumbbell Flye
+dumbbell · chest
+Hammer Grip Incline DB Bench Press
+dumbbell · chest
+Dumbbell Bench Press with Neutral Grip
+dumbbell · chest
+Palms-Up Dumbbell Wrist Curl Over A Bench
+dumbbell · forearms
+Incline Dumbbell Bench With Palms Facing In
+dumbbell · chest
+Palms-Down Dumbbell Wrist Curl Over A Bench
+dumbbell · forearms
+Standing One-Arm Dumbbell Curl Over Incline Bench
+dumbbell · biceps
+Bent Over Dumbbell Rear Delt Raise With Head On Bench
+dumbbell · rear delts
+Add “bench” as custom
+no muscle tags

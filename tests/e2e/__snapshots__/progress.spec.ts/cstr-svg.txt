@@ -1,0 +1,56 @@
+<line stroke="var(--line)" x1="58" x2="312" y1="194" y2="194">
+</line>
+<text text-anchor="end" x="52" y="198">Nov II</text>
+<line stroke="var(--line)" x1="58" x2="312" y1="148.5" y2="148.5">
+</line>
+<text text-anchor="end" x="52" y="152.5">Nov III</text>
+<line stroke="var(--line)" x1="58" x2="312" y1="103" y2="103">
+</line>
+<text text-anchor="end" x="52" y="107">Int I</text>
+<line stroke="var(--line)" x1="58" x2="312" y1="57.5" y2="57.5">
+</line>
+<text text-anchor="end" x="52" y="61.5">Int II</text>
+<line stroke="var(--line)" x1="58" x2="312" y1="12" y2="12">
+</line>
+<text text-anchor="end" x="52" y="16">Int III</text>
+<text text-anchor="start" x="58" y="214">Dec 29</text>
+<text text-anchor="middle" x="185" y="214">Feb 5</text>
+<text text-anchor="end" x="312" y="214">Mar 16</text>
+<polyline fill="none" points="58,127.12 81.10,114.83 104.21,107.09 127.31,106.64 150.41,101.64 173.52,100.27 196.62,97.09 219.72,95.72 242.83,90.26 265.93,88.44 288.90,81.16 312,78.89" stroke-linejoin="round" stroke-width="2.5" stroke="var(--pur)">
+</polyline>
+<circle cx="58" cy="127.12" fill="var(--pur)" r="3.5">
+<title>12/29/2025: 7.3</title>
+</circle>
+<circle cx="81.10" cy="114.83" fill="var(--pur)" r="3.5">
+<title>1/5/2026: 7.6</title>
+</circle>
+<circle cx="104.21" cy="107.09" fill="var(--pur)" r="3.5">
+<title>1/12/2026: 7.7</title>
+</circle>
+<circle cx="127.31" cy="106.64" fill="var(--pur)" r="3.5">
+<title>1/19/2026: 7.7</title>
+</circle>
+<circle cx="150.41" cy="101.64" fill="var(--pur)" r="3.5">
+<title>1/26/2026: 7.9</title>
+</circle>
+<circle cx="173.52" cy="100.27" fill="var(--pur)" r="3.5">
+<title>2/2/2026: 7.9</title>
+</circle>
+<circle cx="196.62" cy="97.09" fill="var(--pur)" r="3.5">
+<title>2/9/2026: 8</title>
+</circle>
+<circle cx="219.72" cy="95.72" fill="var(--pur)" r="3.5">
+<title>2/16/2026: 8</title>
+</circle>
+<circle cx="242.83" cy="90.26" fill="var(--pur)" r="3.5">
+<title>2/23/2026: 8.1</title>
+</circle>
+<circle cx="265.93" cy="88.44" fill="var(--pur)" r="3.5">
+<title>3/2/2026: 8.1</title>
+</circle>
+<circle cx="288.90" cy="81.16" fill="var(--pur)" r="3.5">
+<title>3/9/2026: 8.3</title>
+</circle>
+<circle cx="312" cy="78.89" fill="var(--pur)" r="3.5">
+<title>3/16/2026: 8.4</title>
+</circle>

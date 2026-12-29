@@ -1,0 +1,46 @@
+Workout session
+Live bar with time, sets and volume, a Finish summary with PRs, and session notes.
+Keep screen awake
+Asks the phone to keep the screen on during a session.
+Rest timer
+Starts a countdown when you check off a set.
+Set types
+Mark sets as warmup, drop or failure. Sets already marked keep their type and stay excluded from stats when this is off.
+RIR
+Reps-in-reserve column. Ratings you already logged are kept and still used in 1RM estimates.
+Supersets
+Group linked exercises in routines. Your links are kept when this is off.
+Pinned exercise notes
+Notes under exercise names, like seat height.
+Plate calculator
+Plates button for per-side loading.
+Exercise pages
+Tap an exercise name for records, a chart and history.
+Insights
+Multi-week pattern card on the Progress tab.
+Top movers
+Lifts that gained or lost the most over the last 4 weeks.
+1RM details
+Tap points on the 1RM chart, see trend numbers, PR markers and a session list with reasons.
+Records and training weights
+Rep records and a % of 1RM table for the selected exercise.
+Effort mix
+Weekly sets split into hard, easy, unrated and warmup.
+Muscle distribution
+Sets per muscle compared with the previous period.
+Balance over time
+Weekly push:pull and quads:hamstrings ratios.
+Workout duration
+Minutes per session and sets per hour.
+Strength rank over time
+Your overall rank by week (needs the Rank tab).
+Monthly and yearly report
+Sessions, sets, volume, PRs and biggest gains by month or year.
+Rank tab
+Strength tiers and FFMI.
+FFMI mass rank
+Fat-free mass index card on the Rank tab.
+Focus and expiring cards
+Rank tab hints about your weakest muscle group and bests leaving the window.
+Confidence labels
+High, medium or low badges on ranked lifts.

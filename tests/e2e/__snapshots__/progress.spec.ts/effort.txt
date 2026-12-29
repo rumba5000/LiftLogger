@@ -1,0 +1,15 @@
+Effort mix
+Sets per week by how close to failure you logged them
+0
+26
+52
+78
+Dec 15
+Jan 5
+Jan 26
+Feb 16
+Mar 9
+Hard (RIR 0–3)
+Easy (RIR 4+)
+No RIR
+Warmup

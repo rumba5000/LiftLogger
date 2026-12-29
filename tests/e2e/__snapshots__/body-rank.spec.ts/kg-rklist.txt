@@ -1,0 +1,68 @@
+Barbell Bench Press - Medium Grip
+World Class III
+Est. 1RM 280 kg · 4.38× bodyweight
+High confidence checked standard · from a 8-rep set
+Butterfly
+World Class III
+Est. 1RM 255 kg · 3.98× bodyweight
+Low confidence machine (brand-dependent) · checked standard · from a 12-rep set
+Incline Dumbbell Press
+World Class III
+Est. 1RM 91 kg per dumbbell · 1.42× bodyweight
+Medium confidence checked standard · from a 9-rep set
+Wide-Grip Lat Pulldown
+World Class III
+Est. 1RM 229.3 kg · 3.58× bodyweight
+Low confidence machine (brand-dependent) · checked standard · from a 10-rep set
+T-Bar Row with Handle
+World Class III
+Est. 1RM 129 kg · 2.02× bodyweight
+Low confidence estimated standard · from a 10-rep set
+Hammer Curls
+World Class III
+Est. 1RM 49 kg per dumbbell · 0.77× bodyweight
+Low confidence estimated standard · from a 9-rep set
+Dumbbell Bicep Curl
+World Class III
+Est. 1RM 54.7 kg per dumbbell · 0.85× bodyweight
+Low confidence estimated standard · from a 9-rep set
+Triceps Pushdown
+World Class III
+Est. 1RM 88 kg · 1.38× bodyweight
+Low confidence machine (brand-dependent) · estimated standard · from a 11-rep set
+Machine Shoulder (Military) Press
+World Class III
+Est. 1RM 168 kg · 2.63× bodyweight
+Low confidence machine (brand-dependent) · checked standard · from a 9-rep set
+Lateral Raise Machine
+World Class III
+Est. 1RM 117.3 kg · 1.83× bodyweight
+Low confidence machine (brand-dependent) · checked standard · from a 14-rep set
+Barbell Squat
+World Class III
+Est. 1RM 333.3 kg · 5.21× bodyweight
+High confidence checked standard · from a 7-rep set
+Barbell Deadlift
+World Class III
+Est. 1RM 380 kg · 5.94× bodyweight
+High confidence checked standard
+Leg Press
+World Class III
+Est. 1RM 450 kg · 7.03× bodyweight
+Low confidence machine (brand-dependent) · checked standard · from a 12-rep set
+Seated Leg Curl
+World Class III
+Est. 1RM 238 kg · 3.72× bodyweight
+Low confidence machine (brand-dependent) · checked standard · from a 12-rep set
+Single-Leg Leg Extension
+World Class III
+Est. 1RM 179.2 kg · 2.80× bodyweight
+Low confidence machine (brand-dependent) · estimated standard · from a 11-rep set
+Standing Calf Raises
+World Class III
+Est. 1RM 352 kg · 5.50× bodyweight
+Low confidence machine (brand-dependent) · checked standard · from a 15-rep set
+Thigh Abductor
+World Class III
+Est. 1RM 245.3 kg · 3.83× bodyweight
+Low confidence machine (brand-dependent) · checked standard · from a 15-rep set
